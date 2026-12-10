@@ -93,7 +93,7 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Pages">
+  <nav class="tabs" role="tablist" aria-label="Pages" hidden>
     <button role="tab" id="tab-activity" aria-controls="view-activity" aria-selected="true">Commit &amp; push activity</button>
     <button role="tab" id="tab-reports" aria-controls="view-reports" aria-selected="false">Report assessment</button>
   </nav>
@@ -180,135 +180,7 @@
   </div>
 </div>
 
-<script>
-// ---------- Report assessment page (static; assessed 9 Dec 2026 from each repo's main branch) ----------
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
-
-  const CRITERIA = [
-    ['theme', 'Assigned theme'], ['goal', 'Associated goal'], ['context', '3.1 Agricultural context'], ['system', '3.2 Agricultural system'],
-    ['problem', '3.3 Problem characteristics'], ['causes', '3.4 Causes & factors'], ['stake', '3.5 Stakeholders'], ['practice', '3.6 Existing practices'],
-    ['evidence', '3.7 Evidence & data'], ['gaps', '3.8 Knowledge gaps'], ['refs', 'References & sources'], ['ai', 'Use of generative AI'],
-    ['q_src', 'Claims checkable at source'], ['q_fact', 'Facts vs assumptions'], ['q_noai', 'No jump to AI solution'], ['q_md', 'Clean Markdown on GitHub'],
-  ];
-  const Z = Object.fromEntries(CRITERIA.map(([k]) => [k, 0]));
-  const s = (vals, why = {}) => ({...Z, ...Object.fromEntries(CRITERIA.map(([k], i) => [k, vals[i] ?? 0])), why});
-
-  const GROUPS = [
-    {g: 2, theme: 'Supply Chain', repo: 'hanshaj001/Demand-And-Supply', file: 'Demand_and_supply.md', words: 2993,
-      sc: s([1,2,2,2,2,2,2,2,2,2,2,0, 2,2,2,1], {theme: 'Problem and goal stated; the theme name “Supply Chain” is not', ai: 'No disclosure of AI use', q_md: 'Supply-path diagram is empty (“The usual path is:” followed by &nbsp;)'}),
-      good: ['Five Nepal loss studies compared in one table, with a “how to read these numbers” note on why they differ (10% to 25%+)',
-        'Every cause tied to a Nepali trial or survey (ripeness stage, doko vs lined crates, no grading, heat, road closures)',
-        'Stakeholder table says why each group matters, e.g. wholesalers lose ~12% of revenue vs farmers ~4%',
-        'Names the biggest gap clearly: nobody has measured damage on arrival at Kalimati'],
-      fix: ['Add the “Use of generative AI” section', 'Fill in the empty farm-to-Kalimati path diagram', 'Name the theme and list the group members',
-        '“Proposed solutions” goes beyond this stage; keep it, but label it as input for UDAAN U0']},
-    {g: 3, theme: 'Crop Disease', repo: 'Piya00/BCSIT-Yellowing-and-Death-of-Rice-Plants', file: 'Agricultural_Research_Documentation.md', words: 4891,
-      sc: s([1,1,2,2,2,2,2,2,2,2,1,0, 1,2,2,1], {theme: 'Problem stated; theme name not', goal: 'Assigned goal (early identification of rice diseases) is not stated', refs: '7 references, 4 marked “[Year/URL not provided]”', ai: 'No disclosure of AI use', q_src: 'Disease descriptions (BLB, blast, sheath blight) carry no citations', q_md: 'PDF leftovers: page numbers and running headers in the text'}),
-      good: ['Most complete coverage: all eight dimensions, with numbered tables throughout',
-        'Says plainly that no pathogen is confirmed for the symptoms, and treats it as a question for field work',
-        'Cause table rates each possible cause by local evidence and research priority',
-        'Ready-to-use question lists for farmers and experts'],
-      fix: ['Complete the reference list (years, URLs) and cite the disease facts', 'State the assigned goal and theme', 'Add the “Use of generative AI” section',
-        'Strip the page numbers and headers left over from the PDF', '“Safal” is listed as an author but is not on the Group 3 roster']},
-    {g: 1, theme: 'Market Intelligence A', repo: 'Prali7/Market-Intelligence-A-', file: 'README.md', words: 3034,
-      sc: s([2,2,2,2,2,2,2,2,1,2,0,0, 1,1,2,1], {evidence: 'Only three studies; the price table is a sample', refs: 'No reference list; sources named only loosely (“Conference Proceedings”)', ai: 'No disclosure of AI use', q_src: 'Context and causes sections carry no sources', q_fact: 'Sample Kalimati prices could be read as real data', q_md: 'Images dumped at the end; title block repeated; methodology still reads as the handout'}),
-      good: ['Theme, problem and goal stated exactly as assigned, with group members listed', 'Follows the eight dimensions one by one',
-        'Nepal evidence: farmers get 44.61% of the consumer price for tomato; HVAP losses; where farmers get price information',
-        'Long, specific question lists for farmers, traders and experts'],
-      fix: ['Add a full reference list with authors, years and links', 'Replace the sample price table with dated Kalimati records',
-        'Use the brief’s own evidence: 7 layers of middlemen, July 2026 tomato dumping at Rs 8–12/kg', 'Rewrite the methodology as what the group did, not “what your group should do”',
-        'Place the images in their sections; add the “Use of generative AI” section']},
-    {g: 4, theme: 'Smart Greenhouse', repo: 'Lumineskz/naami-smart-greenhouse', file: '3 separate files', words: 622,
-      sc: s([0,0,1,1,1,1,1,1,0,0,0,0, 0,0,0,0], {context: 'One paragraph on plastic tunnels', system: 'Manual watering and ventilation only', problem: 'List of symptoms; no where, when or how often', causes: 'Temperature, humidity and watering named, no evidence', stake: 'Generic list, not specific to tunnel farmers', practice: 'Generic traditional and modern lists', q_noai: 'Ends with “Need for AI integration”', q_md: 'Drafting notes left in; file named “stakeholder analysis.md.md”'}),
-      good: ['Clear list of what goes wrong inside tunnels: temperature swings, high humidity, over- and under-watering', 'Separates traditional and modern practices and their limits'],
-      fix: ['Combine the three files into one report covering all twelve sections', 'State the theme and goal; add any evidence at all, starting with the brief’s cucumber mosaic virus study',
-        'Remove the drafting notes and the “Need for AI integration” section', 'Add references, knowledge gaps and the AI-use section']},
-    {g: 5, theme: 'Soil & Nutrient', repo: 'AishwaryaPrashant/SoilandNutrient', file: 'README.md (empty)', words: 0, sc: s([]),
-      fix: ['Four member branches exist but none has any content yet']},
-    {g: 6, theme: 'Smart Irrigation', repo: 'kishor-pandit/Smart-Irrigation', file: '— (empty repository)', words: 0, sc: s([]),
-      fix: ['The repository has no commits']},
-    {g: 7, theme: 'Dairy Production', repo: 'Kabita-shrestha/Dairy-Production-Improvement', file: '— (empty repository)', words: 0, sc: s([]),
-      fix: ['The repository has no commits', 'Check the owner: Kabita Shrestha is Group 8’s tech lead (Crop Pest), but this repo is named for Group 7’s theme']},
-    {g: 8, theme: 'Crop Pest', repo: null, file: '— (no repository listed)', words: 0, sc: s([]),
-      fix: ['No repository for Group 8 is listed in repo.md']},
-    {g: 9, theme: 'Livestock Health', repo: 'Rabgyen/LiveStockHealth', file: 'README.md', words: 10, sc: s([]),
-      fix: ['Only a one-line README: “NAAMI organization project on researching about livestock health”']},
-    {g: 10, theme: 'Market Intelligence B', repo: 'Laxmi40/Market_intelligence_B', file: 'Market_intelligence_B.md', words: 2, sc: s([]),
-      fix: ['The file contains only its title']},
-  ];
-  const MAX = CRITERIA.length * 2;
-  for (const x of GROUPS) { x.pts = CRITERIA.reduce((t, [k]) => t + x.sc[k], 0); x.pct = Math.round((100 * x.pts) / MAX); }
-  GROUPS.sort((a, b) => b.pts - a.pts || a.g - b.g);
-  const verdict = (x) => x.repo === null || x.words < 20 ? ['No report yet', 'v-none'] : x.pct >= 80 ? ['Meets criteria', 'v-meets']
-    : x.pct >= 60 ? ['Mostly meets', 'v-mostly'] : x.pct >= 30 ? ['Partly meets', 'v-partial'] : ['Early draft', 'v-partial'];
-  const repoCell = (x) => { const c = el('td'); if (x.repo) c.append(el('a', {href: `https://github.com/${x.repo}`, target: '_blank', rel: 'noopener', textContent: x.repo})); else c.textContent = '—';
-    c.append(el('div', {className: 'sub', textContent: x.file})); return c; };
-
-  // lede + tiles
-  const withReport = GROUPS.filter((x) => x.words >= 20);
-  const meets = GROUPS.filter((x) => x.pct >= 80);
-  const best = GROUPS[0];
-  $('r-lede').replaceChildren('Each group’s Agricultural Exploration Report, checked against the theme-assignment brief. ',
-    el('b', {textContent: `${withReport.length} of 10 groups`}), ' have a report; ', el('b', {textContent: `${meets.length}`}), meets.length === 1 ? ' meets the criteria. ' : ' meet the criteria. ',
-    'The best match is ', el('b', {textContent: `Group ${best.g} (${best.theme}), ${best.pct}%`}), '. No group has disclosed its use of generative AI.');
-  const tile = (h, big, sub) => el('div', {className: 'card'}, el('h3', {textContent: h}), el('span', {className: 'big', textContent: big}), el('p', {className: 'sub', textContent: sub}));
-  $('r-tiles').replaceChildren(
-    tile('Best match', `Group ${best.g}`, `${best.theme} · ${best.pct}%`),
-    tile('Reports submitted', `${withReport.length} / 10`, 'Groups with more than a title in their repo'),
-    tile('Meet the criteria', `${meets.length}`, 'Score of 80% or more'),
-    tile('Disclosed AI use', `0 / 10`, 'Required by the brief (slide 9)'));
-
-  // ranking
-  $('r-rank').replaceChildren(...GROUPS.map((x, i) => {
-    const [v, cls] = verdict(x);
-    const sc = el('td', {className: 'nowrap ' + cls}, el('span', {className: 'bar'}, el('i', {style: `width:${x.pct}%`})), `${x.pct}%`, el('span', {className: 'sub', textContent: `  ${x.pts}/${MAX}`}));
-    return el('tr', {}, el('td', {className: 'num', textContent: x.words >= 20 ? i + 1 : '—'}), el('td', {className: 'nowrap', textContent: `Group ${x.g}`}),
-      el('td', {textContent: x.theme}), repoCell(x), el('td', {className: 'num', textContent: x.words.toLocaleString()}), sc,
-      el('td', {className: cls}, el('span', {className: 'verdict', textContent: v})));
-  }));
-
-  // matrix
-  const thead = el('thead', {}, el('tr', {}, el('th', {textContent: 'Group'}), ...CRITERIA.map(([, n]) => el('th', {className: 'rot', textContent: n})), el('th', {className: 'num', textContent: 'Score'})));
-  const tbody = el('tbody', {}, ...GROUPS.map((x) => el('tr', {}, el('td', {className: 'nowrap', textContent: `G${x.g} · ${x.theme}`}),
-    ...CRITERIA.map(([k, n]) => { const v = x.sc[k]; const why = x.sc.why[k] || (v === 2 ? 'Met' : v === 1 ? 'Partly met' : 'Missing');
-      return el('td', {className: 'c', title: `${n}: ${why}`}, el('span', {className: 'cell s' + v, textContent: v === 2 ? '✓' : v === 1 ? '½' : '–'})); }),
-    el('td', {className: 'num', textContent: `${x.pct}%`}))));
-  $('r-matrix').replaceChildren(thead, tbody);
-
-  // cards
-  $('r-cards').replaceChildren(...GROUPS.map((x) => {
-    const [v, cls] = verdict(x);
-    const card = el('div', {className: 'card ' + cls}, el('div', {className: 'head-row'}, el('h2', {textContent: `Group ${x.g} · ${x.theme}`}), el('span', {className: 'verdict', textContent: `${v} · ${x.pct}%`})));
-    if (x.good) card.append(el('h4', {textContent: 'Does well'}), el('ul', {}, ...x.good.map((t) => el('li', {textContent: t}))));
-    card.append(el('h4', {textContent: x.good ? 'To fix' : 'Status'}), el('ul', {}, ...x.fix.map((t) => el('li', {textContent: t}))));
-    return card;
-  }));
-
-  $('r-method').replaceChildren(...[
-    'Criteria come from slides/Agricultural Problem Theme Assignment and Guided Exploration.md: the twelve report sections on slide 10, the source and AI rules on slide 9, and “do not jump to an AI solution” on slides 13 and 16.',
-    'Reports were read from the main branch of each repository in repo.md on 9 December 2026. All member branches had already been merged or held nothing extra.',
-    'This page is a snapshot written by hand. It does not change when you refresh the GitHub data; ask for a re-assessment after groups update their reports.',
-    'Scores judge how well a report fits the brief, not whether every fact in it is correct. Sources were not opened and checked one by one.',
-  ].map((t) => el('li', {textContent: t})));
-
-  // ---------- tabs (view kept in the URL hash alongside the activity filters) ----------
-  const show = (view) => {
-    const reports = view === 'reports';
-    $('view-reports').hidden = !reports; $('view-activity').hidden = reports;
-    $('tab-reports').setAttribute('aria-selected', reports); $('tab-activity').setAttribute('aria-selected', !reports);
-    document.querySelector('h1').textContent = reports ? 'Agricultural exploration reports' : 'GitHub commit & push activity';
-    $('lede').hidden = reports;
-    if (!reports) window.dispatchEvent(new Event('resize'));
-  };
-  const go = (view) => { const q = new URLSearchParams(location.hash.slice(1)); if (view === 'reports') q.set('view', view); else q.delete('view');
-    history.replaceState(null, '', q.toString() ? '#' + q : location.pathname); show(view); };
-  $('tab-activity').onclick = () => go('activity');
-  $('tab-reports').onclick = () => go('reports');
-  show(new URLSearchParams(location.hash.slice(1)).get('view'));
-})();
-</script>
+<script src="data/reports.js" onerror="this.remove()"></script>
 <script src="data/data.js"></script>
 <script>
 (() => {
