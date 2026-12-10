@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Activity Dashboard</title>
+<style>
+  :root {
+    --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e6e3de;
+    --c1: #2f6fdb; --c2: #e0802f; --ok: #2e7d4f; --radius: 10px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a19; --panel: #242321; --fg: #eceae6; --muted: #a29e97; --line: #3a3835; --c1: #6ea0f2; --c2: #f0a65f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+  h1 { font: 400 28px/1.2 var(--serif); margin: 0; }
+  .lede { margin: 6px 0 0; color: var(--muted); }
+  .lede b { color: var(--fg); font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; text-align: right; }
+  .btn { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  select, input[type=date] { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; min-width: 10rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .big { display: block; font: 400 30px/1.2 var(--serif); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .big.small { font-size: 20px; padding-top: 6px; }
+  .sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .note { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg text { fill: var(--muted); font: 12px var(--font); }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 8px; padding: 6px 10px; font-size: 12px; white-space: nowrap; display: none; }
+  .tip span { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: default; }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .num { text-align: right; }
+  .nowrap { white-space: nowrap; }
+  tr.group td { background: var(--bg); font-weight: 600; padding-top: 10px; }
+  tr.group td span { font-weight: 400; color: var(--muted); margin-left: 8px; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: var(--bg); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .tag { display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  .banner { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); }
+  a { color: inherit; }
+  /* page tabs */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
+  .tabs button[aria-selected=true] { color: var(--fg); border-bottom-color: var(--fg); }
+  .view { display: flex; flex-direction: column; gap: 20px; }
+  .view[hidden] { display: none; }
+  /* report assessment */
+  .bar { position: relative; height: 8px; width: 120px; border-radius: 4px; background: var(--line); display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+  .v-meets { --v: #2e7d4f; } .v-mostly { --v: #8a6d00; } .v-partial { --v: #c0602a; } .v-none { --v: var(--muted); }
+  @media (prefers-color-scheme: dark) { .v-meets { --v: #5fbf86; } .v-mostly { --v: #d9b64a; } .v-partial { --v: #ec955f; } }
+  .verdict { color: var(--v); font-weight: 600; white-space: nowrap; }
+  .bar i { background: var(--v); }
+  table.matrix th.rot { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: 6px 4px; font-weight: 500; text-align: left; }
+  table.matrix td.c { text-align: center; padding: 6px 4px; width: 30px; }
+  .cell { display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+  .cell.s2 { background: #2e7d4f; color: #fff; } .cell.s1 { background: #e3b341; color: #1f1e1c; } .cell.s0 { background: var(--line); color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; } .card li { margin: 3px 0; }
+  .card h4 { margin: 12px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>GitHub commit &amp; push activity</h1>
+      <p class="lede" id="lede">Loading…</p>
+    </div>
+    <div class="meta">
+      <div id="fetched">—</div>
+      <button class="btn" id="refresh" hidden>Refresh from GitHub</button>
+      <div id="refresh-msg"></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" id="tab-activity" aria-controls="view-activity" aria-selected="true">Commit &amp; push activity</button>
+    <button role="tab" id="tab-reports" aria-controls="view-reports" aria-selected="false">Report assessment</button>
+  </nav>
+
+  <div class="view" id="view-reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+    <p class="lede" id="r-lede"></p>
+    <section class="tiles" id="r-tiles"></section>
+    <section class="card">
+      <h2>Ranking against the theme-assignment criteria</h2>
+      <p class="note">Score = points earned out of 32: the 12 required report sections from the brief (slide 10) and 4 quality rules (slides 9, 13 and 16), each rated 2 = met, 1 = partly, 0 = missing.</p>
+      <div class="scroll"><table>
+        <thead><tr><th class="num">Rank</th><th>Group</th><th>Theme</th><th>Repository</th><th class="num">Words</th><th>Score</th><th>Verdict</th></tr></thead>
+        <tbody id="r-rank"></tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <h2>Criteria by group</h2>
+      <p class="note"><span class="cell s2">✓</span> met &nbsp; <span class="cell s1">½</span> partly &nbsp; <span class="cell s0">–</span> missing. Hover a cell for the reason.</p>
+      <div class="scroll"><table class="matrix" id="r-matrix"></table></div>
+    </section>
+    <section>
+      <h2 style="margin-bottom:10px">What each report does well and what to fix</h2>
+      <div class="grid2" id="r-cards"></div>
+    </section>
+    <section class="card">
+      <h2>How this was assessed</h2>
+      <ul class="note" id="r-method"></ul>
+    </section>
+  </div>
+
+  <div class="view" id="view-activity" role="tabpanel" aria-labelledby="tab-activity">
+  <div class="banner" id="nodata" hidden>
+    No data found. Run <code>python3 fetch_github_activity.py</code> in this folder, then reload this page.
+  </div>
+
+  <section class="filters" aria-label="Filters">
+    <label>Repository<select id="f-repo"></select></label>
+    <label>Collaborator<select id="f-who"></select></label>
+    <label>Branch<select id="f-branch"></select></label>
+    <label>From<input type="date" id="f-from"></label>
+    <label>To<input type="date" id="f-to"></label>
+    <button class="btn" id="reset">Reset filters</button>
+  </section>
+
+  <section class="tiles">
+    <div class="card"><h3>Total commits</h3><span class="big" id="t-commits">—</span><p class="sub">Unique commits on any branch</p></div>
+    <div class="card"><h3>Total pushes</h3><span class="big" id="t-pushes">—</span><p class="sub">Pushes and branch-creating pushes</p></div>
+    <div class="card"><h3>Active contributors</h3><span class="big" id="t-people">—</span><p class="sub">People who committed or pushed</p></div>
+    <div class="card"><h3>Latest activity</h3><span class="big small" id="t-latest">—</span><p class="sub" id="t-latest-repo">—</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Commits and pushes by repository</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Commits</span><span><i class="sw" style="background:var(--c2)"></i>Pushes</span></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Repository summary</h2>
+    <p class="note">Click a row to filter the page to that repository.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Repository</th><th class="num">Branches</th><th class="num">Collaborators</th><th class="num">Commits</th><th class="num">Pushes</th><th class="num">Contributors</th><th>Latest commit</th><th>Latest push</th><th>Latest activity</th></tr></thead>
+      <tbody id="repo-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Commits by repository and branch</h2>
+    <p class="note">A commit that is on several branches appears under each of them. Latest push is the newest push to that branch.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Contributor</th><th>Commit message</th><th>Commit date</th><th>Latest push</th><th>SHA</th></tr></thead>
+      <tbody id="commit-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Push activity</h2>
+    <p class="note">Every push GitHub recorded, newest first. “New branch” is the push that created the branch.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Repository</th><th>Branch</th><th>Pushed by</th><th>Type</th><th>Push date</th><th>Head SHA</th></tr></thead>
+      <tbody id="push-rows"></tbody>
+    </table></div>
+  </section>
+  </div>
+</div>
+
+<script>
+// ---------- Report assessment page (static; assessed 9 Dec 2026 from each repo's main branch) ----------
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
+
+  const CRITERIA = [
+    ['theme', 'Assigned theme'], ['goal', 'Associated goal'], ['context', '3.1 Agricultural context'], ['system', '3.2 Agricultural system'],
+    ['problem', '3.3 Problem characteristics'], ['causes', '3.4 Causes & factors'], ['stake', '3.5 Stakeholders'], ['practice', '3.6 Existing practices'],
+    ['evidence', '3.7 Evidence & data'], ['gaps', '3.8 Knowledge gaps'], ['refs', 'References & sources'], ['ai', 'Use of generative AI'],
+    ['q_src', 'Claims checkable at source'], ['q_fact', 'Facts vs assumptions'], ['q_noai', 'No jump to AI solution'], ['q_md', 'Clean Markdown on GitHub'],
+  ];
+  const Z = Object.fromEntries(CRITERIA.map(([k]) => [k, 0]));
+  const s = (vals, why = {}) => ({...Z, ...Object.fromEntries(CRITERIA.map(([k], i) => [k, vals[i] ?? 0])), why});
+
+  const GROUPS = [
+    {g: 2, theme: 'Supply Chain', repo: 'hanshaj001/Demand-And-Supply', file: 'Demand_and_supply.md', words: 2993,
+      sc: s([1,2,2,2,2,2,2,2,2,2,2,0, 2,2,2,1], {theme: 'Problem and goal stated; the theme name “Supply Chain” is not', ai: 'No disclosure of AI use', q_md: 'Supply-path diagram is empty (“The usual path is:” followed by &nbsp;)'}),
+      good: ['Five Nepal loss studies compared in one table, with a “how to read these numbers” note on why they differ (10% to 25%+)',
+        'Every cause tied to a Nepali trial or survey (ripeness stage, doko vs lined crates, no grading, heat, road closures)',
+        'Stakeholder table says why each group matters, e.g. wholesalers lose ~12% of revenue vs farmers ~4%',
+        'Names the biggest gap clearly: nobody has measured damage on arrival at Kalimati'],
+      fix: ['Add the “Use of generative AI” section', 'Fill in the empty farm-to-Kalimati path diagram', 'Name the theme and list the group members',
+        '“Proposed solutions” goes beyond this stage; keep it, but label it as input for UDAAN U0']},
+    {g: 3, theme: 'Crop Disease', repo: 'Piya00/BCSIT-Yellowing-and-Death-of-Rice-Plants', file: 'Agricultural_Research_Documentation.md', words: 4891,
+      sc: s([1,1,2,2,2,2,2,2,2,2,1,0, 1,2,2,1], {theme: 'Problem stated; theme name not', goal: 'Assigned goal (early identification of rice diseases) is not stated', refs: '7 references, 4 marked “[Year/URL not provided]”', ai: 'No disclosure of AI use', q_src: 'Disease descriptions (BLB, blast, sheath blight) carry no citations', q_md: 'PDF leftovers: page numbers and running headers in the text'}),
+      good: ['Most complete coverage: all eight dimensions, with numbered tables throughout',
+        'Says plainly that no pathogen is confirmed for the symptoms, and treats it as a question for field work',
+        'Cause table rates each possible cause by local evidence and research priority',
+        'Ready-to-use question lists for farmers and experts'],
+      fix: ['Complete the reference list (years, URLs) and cite the disease facts', 'State the assigned goal and theme', 'Add the “Use of generative AI” section',
+        'Strip the page numbers and headers left over from the PDF', '“Safal” is listed as an author but is not on the Group 3 roster']},
+    {g: 1, theme: 'Market Intelligence A', repo: 'Prali7/Market-Intelligence-A-', file: 'README.md', words: 3034,
+      sc: s([2,2,2,2,2,2,2,2,1,2,0,0, 1,1,2,1], {evidence: 'Only three studies; the price table is a sample', refs: 'No reference list; sources named only loosely (“Conference Proceedings”)', ai: 'No disclosure of AI use', q_src: 'Context and causes sections carry no sources', q_fact: 'Sample Kalimati prices could be read as real data', q_md: 'Images dumped at the end; title block repeated; methodology still reads as the handout'}),
+      good: ['Theme, problem and goal stated exactly as assigned, with group members listed', 'Follows the eight dimensions one by one',
+        'Nepal evidence: farmers get 44.61% of the consumer price for tomato; HVAP losses; where farmers get price information',
+        'Long, specific question lists for farmers, traders and experts'],
+      fix: ['Add a full reference list with authors, years and links', 'Replace the sample price table with dated Kalimati records',
+        'Use the brief’s own evidence: 7 layers of middlemen, July 2026 tomato dumping at Rs 8–12/kg', 'Rewrite the methodology as what the group did, not “what your group should do”',
+        'Place the images in their sections; add the “Use of generative AI” section']},
+    {g: 4, theme: 'Smart Greenhouse', repo: 'Lumineskz/naami-smart-greenhouse', file: '3 separate files', words: 622,
+      sc: s([0,0,1,1,1,1,1,1,0,0,0,0, 0,0,0,0], {context: 'One paragraph on plastic tunnels', system: 'Manual watering and ventilation only', problem: 'List of symptoms; no where, when or how often', causes: 'Temperature, humidity and watering named, no evidence', stake: 'Generic list, not specific to tunnel farmers', practice: 'Generic traditional and modern lists', q_noai: 'Ends with “Need for AI integration”', q_md: 'Drafting notes left in; file named “stakeholder analysis.md.md”'}),
+      good: ['Clear list of what goes wrong inside tunnels: temperature swings, high humidity, over- and under-watering', 'Separates traditional and modern practices and their limits'],
+      fix: ['Combine the three files into one report covering all twelve sections', 'State the theme and goal; add any evidence at all, starting with the brief’s cucumber mosaic virus study',
+        'Remove the drafting notes and the “Need for AI integration” section', 'Add references, knowledge gaps and the AI-use section']},
+    {g: 5, theme: 'Soil & Nutrient', repo: 'AishwaryaPrashant/SoilandNutrient', file: 'README.md (empty)', words: 0, sc: s([]),
+      fix: ['Four member branches exist but none has any content yet']},
+    {g: 6, theme: 'Smart Irrigation', repo: 'kishor-pandit/Smart-Irrigation', file: '— (empty repository)', words: 0, sc: s([]),
+      fix: ['The repository has no commits']},
+    {g: 7, theme: 'Dairy Production', repo: 'Kabita-shrestha/Dairy-Production-Improvement', file: '— (empty repository)', words: 0, sc: s([]),
+      fix: ['The repository has no commits', 'Check the owner: Kabita Shrestha is Group 8’s tech lead (Crop Pest), but this repo is named for Group 7’s theme']},
+    {g: 8, theme: 'Crop Pest', repo: null, file: '— (no repository listed)', words: 0, sc: s([]),
+      fix: ['No repository for Group 8 is listed in repo.md']},
+    {g: 9, theme: 'Livestock Health', repo: 'Rabgyen/LiveStockHealth', file: 'README.md', words: 10, sc: s([]),
+      fix: ['Only a one-line README: “NAAMI organization project on researching about livestock health”']},
+    {g: 10, theme: 'Market Intelligence B', repo: 'Laxmi40/Market_intelligence_B', file: 'Market_intelligence_B.md', words: 2, sc: s([]),
+      fix: ['The file contains only its title']},
+  ];
+  const MAX = CRITERIA.length * 2;
+  for (const x of GROUPS) { x.pts = CRITERIA.reduce((t, [k]) => t + x.sc[k], 0); x.pct = Math.round((100 * x.pts) / MAX); }
+  GROUPS.sort((a, b) => b.pts - a.pts || a.g - b.g);
+  const verdict = (x) => x.repo === null || x.words < 20 ? ['No report yet', 'v-none'] : x.pct >= 80 ? ['Meets criteria', 'v-meets']
+    : x.pct >= 60 ? ['Mostly meets', 'v-mostly'] : x.pct >= 30 ? ['Partly meets', 'v-partial'] : ['Early draft', 'v-partial'];
+  const repoCell = (x) => { const c = el('td'); if (x.repo) c.append(el('a', {href: `https://github.com/${x.repo}`, target: '_blank', rel: 'noopener', textContent: x.repo})); else c.textContent = '—';
+    c.append(el('div', {className: 'sub', textContent: x.file})); return c; };
+
+  // lede + tiles
+  const withReport = GROUPS.filter((x) => x.words >= 20);
+  const meets = GROUPS.filter((x) => x.pct >= 80);
+  const best = GROUPS[0];
+  $('r-lede').replaceChildren('Each group’s Agricultural Exploration Report, checked against the theme-assignment brief. ',
+    el('b', {textContent: `${withReport.length} of 10 groups`}), ' have a report; ', el('b', {textContent: `${meets.length}`}), meets.length === 1 ? ' meets the criteria. ' : ' meet the criteria. ',
+    'The best match is ', el('b', {textContent: `Group ${best.g} (${best.theme}), ${best.pct}%`}), '. No group has disclosed its use of generative AI.');
+  const tile = (h, big, sub) => el('div', {className: 'card'}, el('h3', {textContent: h}), el('span', {className: 'big', textContent: big}), el('p', {className: 'sub', textContent: sub}));
+  $('r-tiles').replaceChildren(
+    tile('Best match', `Group ${best.g}`, `${best.theme} · ${best.pct}%`),
+    tile('Reports submitted', `${withReport.length} / 10`, 'Groups with more than a title in their repo'),
+    tile('Meet the criteria', `${meets.length}`, 'Score of 80% or more'),
+    tile('Disclosed AI use', `0 / 10`, 'Required by the brief (slide 9)'));
+
+  // ranking
+  $('r-rank').replaceChildren(...GROUPS.map((x, i) => {
+    const [v, cls] = verdict(x);
+    const sc = el('td', {className: 'nowrap ' + cls}, el('span', {className: 'bar'}, el('i', {style: `width:${x.pct}%`})), `${x.pct}%`, el('span', {className: 'sub', textContent: `  ${x.pts}/${MAX}`}));
+    return el('tr', {}, el('td', {className: 'num', textContent: x.words >= 20 ? i + 1 : '—'}), el('td', {className: 'nowrap', textContent: `Group ${x.g}`}),
+      el('td', {textContent: x.theme}), repoCell(x), el('td', {className: 'num', textContent: x.words.toLocaleString()}), sc,
+      el('td', {className: cls}, el('span', {className: 'verdict', textContent: v})));
+  }));
+
+  // matrix
+  const thead = el('thead', {}, el('tr', {}, el('th', {textContent: 'Group'}), ...CRITERIA.map(([, n]) => el('th', {className: 'rot', textContent: n})), el('th', {className: 'num', textContent: 'Score'})));
+  const tbody = el('tbody', {}, ...GROUPS.map((x) => el('tr', {}, el('td', {className: 'nowrap', textContent: `G${x.g} · ${x.theme}`}),
+    ...CRITERIA.map(([k, n]) => { const v = x.sc[k]; const why = x.sc.why[k] || (v === 2 ? 'Met' : v === 1 ? 'Partly met' : 'Missing');
+      return el('td', {className: 'c', title: `${n}: ${why}`}, el('span', {className: 'cell s' + v, textContent: v === 2 ? '✓' : v === 1 ? '½' : '–'})); }),
+    el('td', {className: 'num', textContent: `${x.pct}%`}))));
+  $('r-matrix').replaceChildren(thead, tbody);
+
+  // cards
+  $('r-cards').replaceChildren(...GROUPS.map((x) => {
+    const [v, cls] = verdict(x);
+    const card = el('div', {className: 'card ' + cls}, el('div', {className: 'head-row'}, el('h2', {textContent: `Group ${x.g} · ${x.theme}`}), el('span', {className: 'verdict', textContent: `${v} · ${x.pct}%`})));
+    if (x.good) card.append(el('h4', {textContent: 'Does well'}), el('ul', {}, ...x.good.map((t) => el('li', {textContent: t}))));
+    card.append(el('h4', {textContent: x.good ? 'To fix' : 'Status'}), el('ul', {}, ...x.fix.map((t) => el('li', {textContent: t}))));
+    return card;
+  }));
+
+  $('r-method').replaceChildren(...[
+    'Criteria come from slides/Agricultural Problem Theme Assignment and Guided Exploration.md: the twelve report sections on slide 10, the source and AI rules on slide 9, and “do not jump to an AI solution” on slides 13 and 16.',
+    'Reports were read from the main branch of each repository in repo.md on 9 December 2026. All member branches had already been merged or held nothing extra.',
+    'This page is a snapshot written by hand. It does not change when you refresh the GitHub data; ask for a re-assessment after groups update their reports.',
+    'Scores judge how well a report fits the brief, not whether every fact in it is correct. Sources were not opened and checked one by one.',
+  ].map((t) => el('li', {textContent: t})));
+
+  // ---------- tabs (view kept in the URL hash alongside the activity filters) ----------
+  const show = (view) => {
+    const reports = view === 'reports';
+    $('view-reports').hidden = !reports; $('view-activity').hidden = reports;
+    $('tab-reports').setAttribute('aria-selected', reports); $('tab-activity').setAttribute('aria-selected', !reports);
+    document.querySelector('h1').textContent = reports ? 'Agricultural exploration reports' : 'GitHub commit & push activity';
+    $('lede').hidden = reports;
+    if (!reports) window.dispatchEvent(new Event('resize'));
+  };
+  const go = (view) => { const q = new URLSearchParams(location.hash.slice(1)); if (view === 'reports') q.set('view', view); else q.delete('view');
+    history.replaceState(null, '', q.toString() ? '#' + q : location.pathname); show(view); };
+  $('tab-activity').onclick = () => go('activity');
+  $('tab-reports').onclick = () => go('reports');
+  show(new URLSearchParams(location.hash.slice(1)).get('view'));
+})();
+</script>
+<script src="data/data.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const D = window.GH_DATA;
+  if (!D) { $('nodata').hidden = false; $('lede').textContent = 'No data loaded.'; return; }
+
+  // ---------- helpers ----------
+  const pad = (n) => String(n).padStart(2, '0');
+  const localDay = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const fmt = (iso) => iso ? new Date(iso).toLocaleString(undefined, {month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '—';
+  const short = (repo) => (repo || '').split('/')[1] || repo;
+  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
+  const td = (text, className = '') => el('td', {textContent: text ?? '—', className});
+  const max = (arr) => arr.reduce((m, v) => (v && (!m || v > m) ? v : m), null);
+  const byCI = (a, b) => a.localeCompare(b, undefined, {sensitivity: 'base'});
+  const ghLink = (repo, path = '') => { const a = el('a', {href: `https://github.com/${repo}${path}`, target: '_blank', rel: 'noopener', textContent: repo}); return a; };
+
+  const lastPush = new Map();
+  for (const p of D.pushes) { const k = p.repo + '@' + p.branch; if (!lastPush.has(k) || p.date > lastPush.get(k)) lastPush.set(k, p.date); }
+  const collabCount = new Map(D.repos.map((r) => [r.repo, r.collaborators]));
+
+  // ---------- state (kept in the URL hash so a reload keeps your filters) ----------
+  const state = Object.assign({repo: '', who: '', branch: '', from: '', to: ''}, Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+  delete state.view; // the page tab is owned by the tab script, not by the filters
+  const save = () => { const view = new URLSearchParams(location.hash.slice(1)).get('view');
+    const q = new URLSearchParams(Object.entries(state).filter(([, v]) => v)); if (view) q.set('view', view); history.replaceState(null, '', q.toString() ? '#' + q : location.pathname); };
+  const set = (patch) => { Object.assign(state, patch); save(); render(); };
+
+  const match = (row, person) => (!state.repo || row.repo === state.repo) && (!state.branch || row.branch === state.branch)
+    && (!state.who || person === state.who) && (!state.from || localDay(row.date) >= state.from) && (!state.to || localDay(row.date) <= state.to);
+
+  // ---------- filters ----------
+  const fillSelect = (sel, label, values, key, labelFn = (v) => v) => {
+    const vals = [...values]; if (state[key] && !vals.includes(state[key])) vals.push(state[key]);
+    sel.replaceChildren(new Option(label, ''), ...vals.map((v) => new Option(labelFn(v), v)));
+    sel.value = state[key];
+    sel.onchange = () => set({[key]: sel.value});
+  };
+  const allDays = [...D.commits, ...D.pushes].map((x) => localDay(x.date));
+  for (const k of ['from', 'to']) {
+    const inp = $('f-' + k);
+    if (allDays.length) { inp.min = allDays.reduce((a, b) => (a < b ? a : b)); inp.max = localDay(new Date().toISOString()); }
+    inp.onchange = () => { if (!inp.value || inp.validity.valid) set({[k]: inp.value}); };
+  }
+  $('reset').onclick = () => set({repo: '', who: '', branch: '', from: '', to: ''});
+
+  // ---------- render ----------
+  function render() {
+    const inRepo = (x) => !state.repo || x.repo === state.repo;
+    fillSelect($('f-repo'), 'All repositories', D.repos.map((r) => r.repo).sort((a, b) => byCI(short(a), short(b))), 'repo', (v) => `${short(v)}  (${v.split('/')[0]})`);
+    fillSelect($('f-who'), 'All collaborators', [...new Set([...D.collaborators.filter(inRepo).map((c) => c.collaborator), ...D.commits.filter(inRepo).map((c) => c.author), ...D.pushes.filter(inRepo).map((p) => p.actor)].filter(Boolean))].sort(byCI), 'who');
+    fillSelect($('f-branch'), 'All branches', [...new Set([...D.commits, ...D.pushes].filter(inRepo).map((x) => x.branch))].sort(byCI), 'branch');
+    $('f-from').value = state.from; $('f-to').value = state.to;
+
+    const commits = D.commits.filter((c) => match(c, c.author))
+      .sort((a, b) => byCI(a.repo, b.repo) || byCI(a.branch, b.branch) || (a.date < b.date ? 1 : -1));
+    const pushes = D.pushes.filter((p) => match(p, p.actor)).sort((a, b) => (a.date < b.date ? 1 : -1));
+    const repos = D.repos.filter(inRepo);
+
+    // summary per repo
+    const summary = repos.map((r) => {
+      const c = commits.filter((x) => x.repo === r.repo), p = pushes.filter((x) => x.repo === r.repo);
+      const lc = max(c.map((x) => x.date)), lp = max(p.map((x) => x.date));
+      return {repo: r.repo, branches: r.branches, collaborators: collabCount.get(r.repo), commits: new Set(c.map((x) => x.sha)).size, pushes: p.length,
+        contributors: new Set([...c.map((x) => x.author), ...p.map((x) => x.actor)].filter(Boolean)).size,
+        latest_commit: lc, latest_push: lp, latest: max([lc, lp])};
+    }).sort((a, b) => ((b.latest || '') > (a.latest || '') ? 1 : (b.latest || '') < (a.latest || '') ? -1 : byCI(a.repo, b.repo)));
+
+    // totals
+    const events = [...commits, ...pushes];
+    const last = events.reduce((m, e) => (!m || e.date > m.date ? e : m), null);
+    const totals = {
+      commits: new Set(commits.map((c) => c.repo + '@' + c.sha)).size, pushes: pushes.length,
+      people: new Set([...commits.map((c) => c.author), ...pushes.map((p) => p.actor)].filter(Boolean)).size,
+      active: new Set(events.map((e) => e.repo)).size,
+    };
+    $('t-commits').textContent = totals.commits.toLocaleString();
+    $('t-pushes').textContent = totals.pushes.toLocaleString();
+    $('t-people').textContent = totals.people.toLocaleString();
+    $('t-latest').textContent = last ? fmt(last.date) : '—';
+    $('t-latest-repo').textContent = last ? `${last.repo} · ${last.branch}` : 'No activity in this range';
+    $('lede').replaceChildren(
+      el('b', {textContent: totals.commits}), ' commits and ', el('b', {textContent: totals.pushes}), ' pushes across ',
+      el('b', {textContent: totals.active}), ' of ', el('b', {textContent: repos.length}), ' repositories where ramesh-lama is a collaborator, by ',
+      el('b', {textContent: totals.people}), ' contributors. ',
+      last ? 'Latest activity: ' : 'No activity in this range.', ...(last ? [el('b', {textContent: `${short(last.repo)}, ${fmt(last.date)}`}), '.'] : []));
+
+    drawChart(summary);
+
+    // repo table
+    $('repo-rows').replaceChildren(...(summary.length ? summary.map((r) => {
+      const tr = el('tr', {className: 'click', title: 'Filter to this repository'});
+      tr.onclick = () => set({repo: state.repo === r.repo ? '' : r.repo, branch: ''});
+      tr.append(td(r.repo), td(r.branches, 'num'), td(r.collaborators, 'num'), td(r.commits, 'num'), td(r.pushes, 'num'), td(r.contributors, 'num'),
+        td(fmt(r.latest_commit), 'nowrap'), td(fmt(r.latest_push), 'nowrap'), td(fmt(r.latest), 'nowrap'));
+      return tr;
+    }) : [emptyRow(9, 'No repositories match these filters.')]));
+
+    // commits grouped by repo > branch
+    const rows = [];
+    const groups = new Map();
+    for (const c of commits) { const k = c.repo + '\u0000' + c.branch; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+    for (const list of groups.values()) {
+      const {repo, branch} = list[0];
+      const head = td(''); head.colSpan = 5;
+      head.append(ghLink(repo, `/tree/${encodeURIComponent(branch)}`), `  ›  ${branch}`,
+        el('span', {textContent: `${list.length} ${list.length === 1 ? 'commit' : 'commits'} · latest push ${fmt(lastPush.get(repo + '@' + branch))}`}));
+      head.firstChild.textContent = repo;
+      rows.push(el('tr', {className: 'group'}, head));
+      for (const c of list) {
+        const who = td(c.author); if (c.author_name && c.author_name !== c.author) who.title = c.author_name;
+        const sha = td(''); sha.className = 'mono';
+        sha.append(el('a', {href: `https://github.com/${c.repo}/commit/${c.sha}`, target: '_blank', rel: 'noopener', textContent: c.sha}));
+        rows.push(el('tr', {}, who, td(c.message), td(fmt(c.date), 'nowrap'), td(fmt(lastPush.get(c.repo + '@' + c.branch)), 'nowrap'), sha));
+      }
+    }
+    $('commit-rows').replaceChildren(...(rows.length ? rows : [emptyRow(5, 'No commits match these filters.')]));
+
+    // pushes
+    const label = {push: 'Push', force_push: 'Force push', branch_creation: 'New branch'};
+    $('push-rows').replaceChildren(...(pushes.length ? pushes.map((p) => el('tr', {},
+      td(p.repo), td(p.branch), td(p.actor), el('td', {}, el('span', {className: 'tag', textContent: label[p.type] || p.type})),
+      td(fmt(p.date), 'nowrap'), td(p.after, 'mono'))) : [emptyRow(6, 'No pushes match these filters.')]));
+  }
+
+  function emptyRow(cols, text) { const c = td(text, 'empty'); c.colSpan = cols; return el('tr', {}, c); }
+
+  // ---------- chart (plain SVG) ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  let lastSummary = [];
+  function drawChart(rows) {
+    lastSummary = rows;
+    const box = $('chart'), tip = $('tip');
+    box.querySelectorAll('svg, .empty').forEach((n) => n.remove());
+    if (!rows.length) { box.append(el('p', {className: 'empty', textContent: 'No repositories match these filters.'})); return; }
+    const W = box.clientWidth || 700, band = 34, top = 6, bottom = 24, H = top + bottom + rows.length * band;
+    const svg = svgEl('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Bar chart of commits and pushes per repository'});
+    box.prepend(svg);
+    const probe = svgEl('text'); svg.append(probe);
+    let left = 0; for (const r of rows) { probe.textContent = short(r.repo); left = Math.max(left, probe.getComputedTextLength()); }
+    probe.remove();
+    left = Math.min(left + 14, W * 0.45);
+    const right = 28;
+    const vmax = Math.max(1, ...rows.map((r) => Math.max(r.commits, r.pushes)));
+    const step = Math.max(1, Math.ceil(vmax / Math.max(2, Math.floor((W - left - right) / 70))));
+    const top_ = Math.ceil(vmax / step) * step;
+    const x = (v) => left + (v / top_) * (W - left - right);
+    for (let v = 0; v <= top_; v += step) {
+      svg.append(svgEl('line', {x1: x(v), x2: x(v), y1: top, y2: H - bottom, stroke: 'var(--line)'}));
+      const t = svgEl('text', {x: x(v), y: H - 6, 'text-anchor': 'middle'}); t.textContent = v; svg.append(t);
+    }
+    const bandH = (H - top - bottom) / rows.length, barH = (bandH * 0.78) / 2 - 1;
+    rows.forEach((r, i) => {
+      const y0 = top + i * bandH + bandH * 0.11;
+      const lab = svgEl('text', {x: left - 8, y: y0 + barH + 1, 'text-anchor': 'end', 'dominant-baseline': 'middle'}); lab.textContent = short(r.repo); svg.append(lab);
+      [['commits', 'Commits', 'var(--c1)'], ['pushes', 'Pushes', 'var(--c2)']].forEach(([k, name, color], j) => {
+        const y = y0 + j * (barH + 2), v = r[k];
+        const rect = svgEl('rect', {x: x(0), y, width: Math.max(0, x(v) - x(0)), height: barH, rx: 2, fill: color});
+        rect.addEventListener('pointermove', (ev) => {
+          const b = box.getBoundingClientRect();
+          tip.replaceChildren(el('div', {textContent: r.repo}), el('div', {textContent: `${name}: ${v}`}), el('span', {textContent: 'Latest activity: ' + fmt(r.latest)}));
+          tip.style.display = 'block';
+          tip.style.left = Math.min(ev.clientX - b.left + 12, box.clientWidth - tip.offsetWidth - 4) + 'px';
+          tip.style.top = (ev.clientY - b.top + 12) + 'px';
+        });
+        rect.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+        rect.style.cursor = 'pointer';
+        rect.addEventListener('click', () => set({repo: state.repo === r.repo ? '' : r.repo, branch: ''}));
+        svg.append(rect);
+        const t = svgEl('text', {x: x(v) + 4, y: y + barH / 2, 'dominant-baseline': 'middle'}); t.textContent = v; svg.append(t);
+      });
+    });
+  }
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawChart(lastSummary), 120); });
+
+  // ---------- header: data age and refresh (refresh needs serve.py) ----------
+  $('fetched').textContent = 'Data fetched ' + fmt(D.generated_at);
+  if (location.protocol.startsWith('http')) {
+    fetch('/api/status').then((r) => r.ok && r.json()).then((s) => {
+      if (!s || !s.server) return;
+      const btn = $('refresh'); btn.hidden = false;
+      btn.onclick = async () => {
+        btn.disabled = true; $('refresh-msg').textContent = 'Fetching from GitHub… (about a minute)';
+        try {
+          const res = await fetch('/api/refresh', {method: 'POST'}); const j = await res.json();
+          if (j.ok) location.reload(); else { $('refresh-msg').textContent = 'Refresh failed: ' + (j.error || j.log || res.status); btn.disabled = false; }
+        } catch (e) { $('refresh-msg').textContent = 'Refresh failed: ' + e.message; btn.disabled = false; }
+      };
+    }).catch(() => {});
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

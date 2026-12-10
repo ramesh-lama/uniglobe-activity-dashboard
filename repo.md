@@ -1,0 +1,9 @@
+https://github.com/hanshaj001/Demand-And-Supply
+https://github.com/Lumineskz/naami-smart-greenhouse
+https://github.com/Laxmi40/Market_intelligence_B
+https://github.com/Rabgyen/LiveStockHealth
+https://github.com/Piya00/BCSIT-Yellowing-and-Death-of-Rice-Plants
+https://github.com/AishwaryaPrashant/SoilandNutrient
+https://github.com/Kabita-shrestha/Dairy-Production-Improvement
+https://github.com/Prali7/Market-Intelligence-A-
+https://github.com/kishor-pandit/Smart-Irrigation

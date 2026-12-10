@@ -1,0 +1,7 @@
+# Publish only what the site needs; everything else stays local.
+/*
+!/.gitignore
+!/.github/
+!/dashboard.html
+!/fetch_github_activity.py
+!/repo.md
