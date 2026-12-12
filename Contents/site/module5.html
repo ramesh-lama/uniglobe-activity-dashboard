@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 Agentic AI</title>
+<meta name="claude:search" content="A student workshop guide for Module 5 of a Smart Irrigation course: building an agentic AI system for rice irrigation decisions. Six tasks cover turning a request into a goal and plan, wrapping earlier analysis and a predictive model as tools, tool calling, an agent loop, recommendations with human approval, and testing scenarios, plus a tech stack, repository layout, final demonstration and success criteria. It opens with an agent-loop diagram. Also a syllabus, lab or course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="5">
+<header class="band"><div class="wrap">
+<div><p class="kick">Workshop · Smart Irrigation in Nepal's Terai</p><h1>Module 5: Agentic AI</h1><p class="lead">Build a Smart Irrigation Agent that plans an irrigation assessment, calls tools built from your Modules 1–4 work, observes the results, and recommends a next step that the farmer approves.</p>
+<p class="q"><b>The problem</b>How can we build an AI system that uses our agricultural knowledge, analytical results, predictions, and available tools to work toward a smart irrigation goal?</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Diagram of an agent loop: a farmer request starts a cycle of plan, call a tool, observe and update state; the tools come from Modules 1 to 4 and water records; the loop ends in a recommendation that needs farmer approval before any simulated irrigation action">
+<rect x="40" y="36" width="160" height="54" rx="8" fill="#e6efe6"/>
+<text x="54" y="58" class="lbd">Farmer request</text><text x="54" y="78" fill="#14211a" style="font:italic 13px Figtree,sans-serif">“Assess this field”</text>
+<path d="M200 63 C230 63 236 95 250 95" stroke="#e6efe6" stroke-width="2" fill="none"/>
+<circle cx="290" cy="165" r="70" stroke="#f2b705" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<g class="lbs"><text x="40" y="214">Repeat until done,</text><text x="40" y="232">blocked, or a</text><text x="40" y="250">human is needed</text></g>
+<g fill="#e6efe6"><rect x="250" y="82" width="80" height="26" rx="13"/><rect x="320" y="152" width="80" height="26" rx="13"/><rect x="250" y="222" width="80" height="26" rx="13"/><rect x="168" y="152" width="104" height="26" rx="13"/></g>
+<g class="lbd" text-anchor="middle" style="font-size:14px"><text x="290" y="100">Plan</text><text x="360" y="170">Call tool</text><text x="290" y="240">Observe</text><text x="220" y="170">Update state</text></g>
+<text x="430" y="44" class="lbs">Tools from your earlier work</text>
+<rect x="430" y="54" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="72" class="lb">Field context</text><text x="550" y="72" class="lbh" text-anchor="end" style="font-size:13px">M1</text><path d="M400 165 L430 67" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/><rect x="430" y="88" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="106" class="lb">Conditions</text><text x="550" y="106" class="lbh" text-anchor="end" style="font-size:13px">M2</text><path d="M400 165 L430 101" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/><rect x="430" y="122" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="140" class="lb">History</text><text x="550" y="140" class="lbh" text-anchor="end" style="font-size:13px">M2</text><path d="M400 165 L430 135" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/><rect x="430" y="156" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="174" class="lb">Factors</text><text x="550" y="174" class="lbh" text-anchor="end" style="font-size:13px">M3</text><path d="M400 165 L430 169" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/><rect x="430" y="190" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="208" class="lb">Prediction</text><text x="550" y="208" class="lbh" text-anchor="end" style="font-size:13px">M4</text><path d="M400 165 L430 203" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/><rect x="430" y="224" width="130" height="26" rx="13" fill="#2c6a3e"/><text x="442" y="242" class="lb">Water</text><text x="550" y="242" class="lbh" text-anchor="end" style="font-size:13px">records</text><path d="M400 165 L430 237" stroke="#e6efe6" stroke-width="1.2" opacity=".6"/>
+<path d="M290 248 V282" stroke="#e6efe6" stroke-width="2"/>
+<rect x="200" y="282" width="180" height="48" rx="8" fill="#2c6a3e"/>
+<text x="214" y="302" class="lb">Recommendation</text><text x="214" y="320" class="lbs">evidence + uncertainty</text>
+<path d="M380 306 H398" stroke="#e6efe6" stroke-width="2"/>
+<rect x="400" y="282" width="160" height="48" rx="8" fill="#f2b705"/>
+<text x="414" y="302" class="lbd">Farmer approves?</text><text x="414" y="320" fill="#14211a" style="font:600 13px Figtree,sans-serif">then simulated action</text>
+<text x="40" y="352" class="lbs">Illustration only. No real pumps are controlled in the workshop</text>
+</svg><figcaption>The agent loops through plan, tool, observation and state; the farmer approves any action.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener"><b>M1</b>Agriculture understanding</a></li><li><a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener"><b>M2</b>Descriptive statistics</a></li><li><a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener"><b>M3</b>Diagnostic analytics</a></li><li><a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener"><b>M4</b>Predictive analytics</a></li><li class="on" aria-current="step"><b>M5</b>Agentic AI</li><li><a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener"><b>M6</b>RAG</a></li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#1-the-problem-knowing-when-irrigation-may-be-needed-is-not-enough">The problem</a><a href="#2-your-mission">Your mission</a><a href="#3-what-knowledge-from-modules-1-4-will-the-agent-use">Building on Modules 1–4</a><a href="#4-define-the-smart-irrigation-agent-s-goal">Agent's goal</a><a href="#5-workshop-implementation-tasks">Tasks</a><a href="#6-suggested-technology-stack">Tech stack</a><a href="#7-expected-repository-structure">Repository</a><a href="#8-final-challenge-demonstrate-your-smart-irrigation-agent">Final challenge</a><a href="#9-success-criteria">Success criteria</a><a href="#10-looking-ahead-module-6-rag">Looking ahead</a></div></nav>
+<main class="band"><div class="wrap">
+<article><h2 id="1-the-problem-knowing-when-irrigation-may-be-needed-is-not-enough">1. The problem: Knowing when irrigation may be needed is not enough</h2>
+<p>In Module 1, you explored the agricultural system behind rice cultivation in Nepal's Terai during the monsoon season. You investigated the crop, its growth stages, farmers, soil, rainfall, water availability, irrigation practices, and the people involved.</p>
+<p>In Module 2, you learned to describe the irrigation situation using quantitative evidence. You examined measurements and patterns such as rainfall, soil moisture, irrigation frequency, waiting time, and differences between locations—depending on the data available to your group.</p>
+<p>In Module 3, you investigated why irrigation needs and delays may differ. You explored relationships between agricultural and environmental conditions, considered possible contributing factors, and distinguished evidence of association from evidence of cause.</p>
+<p>In Module 4, you used available data to predict what may happen. For example, your group may have developed a model to estimate irrigation demand, the likelihood of water stress, or the risk that irrigation will be needed under particular conditions.</p>
+<p>You now have agricultural understanding, descriptive evidence, diagnostic findings, and predictive capability.</p>
+<p>But imagine a farmer or agricultural extension officer faces this situation:</p>
+<blockquote>
+<p>Rainfall has been limited in recent days. The rice crop is at a particular growth stage. Soil-moisture readings are changing, and the predictive model indicates an increased risk of water stress. The farmer needs to decide what to do next.</p>
+</blockquote>
+<p>A prediction may indicate that irrigation is likely to be needed. But someone still has to:</p>
+<ul>
+<li>Check the current field conditions and relevant data.</li>
+<li>Consider the crop stage and agricultural context.</li>
+<li>Examine the prediction and its uncertainty.</li>
+<li>Check whether water is available.</li>
+<li>Decide whether irrigation should be scheduled now or monitored further.</li>
+<li>Determine an appropriate action and communicate it to the farmer.</li>
+<li>Check what happened after the action.</li>
+</ul>
+<p>A predictive model does not automatically coordinate these steps. A dashboard may display measurements and predictions, but it does not necessarily plan and carry out a sequence of tasks.</p>
+<p><strong>The problem: How can we build an AI system that uses our agricultural knowledge, analytical results, predictions, and available tools to work toward a smart irrigation goal?</strong></p>
+<p>This is the challenge of Agentic AI.</p>
+<hr />
+<h2 id="2-your-mission">2. Your mission</h2>
+<p>You are a team developing a <strong>Smart Irrigation Agent</strong> for rice farming in Nepal's Terai.</p>
+<p>Your task is to build an AI agent that receives an irrigation-related goal, examines the available information, decides which tools to use, observes their results, and determines the next step.</p>
+<p>The agent should be able to:</p>
+<ol>
+<li>Understand the farmer's or extension officer's request.</li>
+<li>Examine relevant field, weather, crop, and water information.</li>
+<li>Use the group's Module 2 descriptive analysis to understand current conditions and patterns.</li>
+<li>Use Module 3 findings to consider relevant factors and limitations.</li>
+<li>Call the Module 4 predictive model when a prediction is needed.</li>
+<li>Check irrigation availability and other operational constraints.</li>
+<li>Recommend an appropriate next step and explain the evidence.</li>
+<li>Request human approval before any consequential irrigation action.</li>
+<li>Record the decision and, where data is available, review the outcome.</li>
+</ol>
+<p><strong>Your goal is not to build another chatbot. Your goal is to build an agent that can work through an irrigation task using reasoning, tools, observations, and controlled actions.</strong></p>
+<hr />
+<h2 id="3-what-knowledge-from-modules-1-4-will-the-agent-use">3. What knowledge from Modules 1–4 will the agent use?</h2>
+<p>Your agent should build on the work your group has already completed. Do not treat this module as a new, unrelated project.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Previous module</th>
+<th>Knowledge or capability produced</th>
+<th>How the agent uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module 1 — Agricultural Understanding</td>
+<td>Rice crop stages, agricultural context, soil, rainfall, water sources, irrigation practices, stakeholders, and constraints</td>
+<td>Interprets field conditions in their agricultural context</td>
+</tr>
+<tr>
+<td>Module 2 — Descriptive Analytics</td>
+<td>Measurements, summaries, distributions, comparisons, and observed patterns</td>
+<td>Examines current and historical conditions</td>
+</tr>
+<tr>
+<td>Module 3 — Diagnostic Analytics</td>
+<td>Investigated relationships, possible contributing factors, and evidence limitations</td>
+<td>Considers what may be associated with irrigation needs or delays</td>
+</tr>
+<tr>
+<td>Module 4 — Predictive Analytics</td>
+<td>A predictive model or documented prediction procedure, its input variables, outputs, and limitations</td>
+<td>Estimates future irrigation need or water-stress risk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the actual artifacts and evidence produced by your group. Do not invent missing measurements, agricultural rules, or predictive results. If a dataset or model is not available, identify that gap and use a clearly labelled demonstration dataset only for testing.</p>
+<hr />
+<h2 id="4-define-the-smart-irrigation-agent-s-goal">4. Define the Smart Irrigation Agent's goal</h2>
+<p>The agent's overall goal is:</p>
+<blockquote>
+<p><strong>Assess whether rice fields may require irrigation, use available agricultural evidence and predictions to recommend an appropriate next step, and support the farmer in making a timely, informed irrigation decision.</strong></p>
+</blockquote>
+<p>The agent must not assume that a high predicted risk automatically means that irrigation can or should be started. It must consider water availability, crop context, data quality, and farmer approval.</p>
+<h4>Example situation</h4>
+<p>The following values are illustrative only. They are not real field observations or validated irrigation thresholds.</p>
+<ul>
+<li>Crop: rice.</li>
+<li>Location: a selected rice-growing area in Nepal's Terai.</li>
+<li>Crop stage: supplied by the field record.</li>
+<li>Recent rainfall: supplied by the weather data.</li>
+<li>Soil moisture: supplied by a sensor or sample dataset.</li>
+<li>Water availability: supplied by the farmer or irrigation record.</li>
+<li>Prediction: output from the group's Module 4 model.</li>
+</ul>
+<p>The agent receives a request:</p>
+<blockquote>
+<p>"Assess the irrigation situation for this field and recommend what the farmer should do next."</p>
+</blockquote>
+<p>It should not immediately issue a pump command. It should investigate the available information and explain its recommendation.</p>
+<hr />
+<h2 id="5-workshop-implementation-tasks">5. Workshop implementation tasks</h2>
+<p>Complete the tasks in sequence. Each task adds a capability to the same Smart Irrigation Agent. Demonstrate each checkpoint before moving forward.</p>
+<h3 id="task-1-convert-an-irrigation-request-into-a-goal-and-plan">Task 1 — Convert an irrigation request into a goal and plan</h3>
+<p><strong>Problem:</strong> A farmer's request may describe a situation, not a sequence of technical steps. How can an agent identify the goal and plan the work?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Write three example requests related to irrigation.</li>
+<li>Select one request as the main workshop challenge.</li>
+<li>Ask an LLM to identify the objective and the information needed.</li>
+<li>Break the objective into smaller subtasks.</li>
+<li>Define what a successful result should contain.</li>
+</ol>
+<p>Example subtasks:</p>
+<ul>
+<li>Obtain field and crop information.</li>
+<li>Check recent rainfall and soil-moisture observations.</li>
+<li>Review water availability.</li>
+<li>Run the irrigation-risk prediction.</li>
+<li>Interpret the result using agricultural context.</li>
+<li>Prepare a recommendation for the farmer.</li>
+</ul>
+<p><strong>Implementation file:</strong> <code>agent_planner.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The agent receives a natural-language irrigation request.</li>
+<li>It identifies the goal.</li>
+<li>It produces an ordered, understandable plan.</li>
+<li>It identifies information that is missing.</li>
+</ul>
+<p class="out"><strong>Create:</strong> <code>Task1_Goal_and_Plan.md</code></p>
+<h3 id="task-2-turn-existing-analytical-work-into-tools">Task 2 — Turn existing analytical work into tools</h3>
+<p><strong>Problem:</strong> The agent cannot use your previous module outputs merely because they exist in Markdown files or notebooks. How can it access and use the capabilities developed by your group?</p>
+<p>Create callable Python functions that expose selected capabilities from Modules 1–4.</p>
+<p>Suggested tools:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Based on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_field_context()</code></td>
+<td>Return crop, crop stage, field, soil, and irrigation context</td>
+<td>Module 1</td>
+</tr>
+<tr>
+<td><code>get_current_conditions()</code></td>
+<td>Return available rainfall, soil-moisture, and other observations</td>
+<td>Module 2 and available data</td>
+</tr>
+<tr>
+<td><code>analyze_irrigation_history()</code></td>
+<td>Summarize irrigation measurements and patterns</td>
+<td>Module 2</td>
+</tr>
+<tr>
+<td><code>review_contributing_factors()</code></td>
+<td>Return documented diagnostic findings and limitations</td>
+<td>Module 3</td>
+</tr>
+<tr>
+<td><code>predict_irrigation_risk()</code></td>
+<td>Run the group's predictive model or prediction procedure</td>
+<td>Module 4</td>
+</tr>
+<tr>
+<td><code>check_water_availability()</code></td>
+<td>Return available water or irrigation constraints</td>
+<td>Field or demonstration records</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are example tool interfaces. Implement only the tools supported by your group's actual data and work. A tool must not return fabricated information when data is missing.</p>
+<p><strong>Implementation file:</strong> <code>irrigation_tools.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>Each implemented function can be called independently.</li>
+<li>Each returns structured results.</li>
+<li>Missing or invalid inputs are reported clearly.</li>
+<li>The prediction tool uses the actual Module 4 model where available.</li>
+</ul>
+<p class="out"><strong>Create:</strong> <code>Task2_Agent_Tools.md</code></p>
+<h3 id="task-3-enable-the-agent-to-select-and-use-tools">Task 3 — Enable the agent to select and use tools</h3>
+<p><strong>Problem:</strong> A fixed script always follows the same sequence. Can an agent decide which tool is appropriate for the current task?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Connect your LLM to the available Python tools.</li>
+<li>Describe each tool's purpose, input, and output.</li>
+<li>Give the agent an irrigation request.</li>
+<li>Allow the agent to select a relevant tool.</li>
+<li>Execute the selected tool.</li>
+<li>Return the result to the agent.</li>
+<li>Let the agent decide what information or tool is needed next.</li>
+</ol>
+<p>For example, if soil-moisture information is missing, the agent should identify the gap rather than invent a value. If the prediction requires rainfall and crop-stage inputs, it should check that those inputs are available before calling the model.</p>
+<p><strong>Implementation file:</strong> <code>agent_tool_calling.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The agent selects tools based on the request and available information.</li>
+<li>Tool inputs are valid.</li>
+<li>Tool results are returned to the agent.</li>
+<li>The agent can choose a different next step based on a tool result.</li>
+</ul>
+<p class="out"><strong>Create:</strong> <code>Task3_Tool_Use.md</code></p>
+<h3 id="task-4-implement-the-agent-loop">Task 4 — Implement the agent loop</h3>
+<p><strong>Problem:</strong> Completing an irrigation assessment may require several actions. How can the agent continue working, observe results, and decide what to do next?</p>
+<p>Implement an agent loop:</p>
+<ol>
+<li>Receive the goal.</li>
+<li>Review the current state and plan.</li>
+<li>Decide the next action.</li>
+<li>Select and call a tool, or ask for missing information.</li>
+<li>Observe the result.</li>
+<li>Update the task state.</li>
+<li>Continue until the goal is completed, blocked, or requires human input.</li>
+</ol>
+<p><strong>Implementation file:</strong> <code>smart_irrigation_agent.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The agent completes more than one step.</li>
+<li>Later actions depend on earlier results.</li>
+<li>The agent can recognize when information is missing.</li>
+<li>The agent can stop when it has enough evidence or cannot safely continue.</li>
+<li>The execution history shows the actions and observations.</li>
+</ul>
+<p class="out"><strong>Create:</strong> <code>Task4_Agent_Loop.md</code></p>
+<h3 id="task-5-make-a-recommendation-with-evidence-and-human-oversight">Task 5 — Make a recommendation with evidence and human oversight</h3>
+<p><strong>Problem:</strong> A tool output or model prediction should not automatically trigger a real-world irrigation action. How can the agent make a useful recommendation while keeping the farmer in control?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Ask the agent to summarize the field conditions.</li>
+<li>Include the Module 4 prediction and its limitations.</li>
+<li>Include relevant agricultural context and documented findings.</li>
+<li>Check whether water is available.</li>
+<li>Produce a recommendation with supporting observations and uncertainties.</li>
+<li>Ask the farmer or authorized operator to approve any consequential action.</li>
+<li>Record the approval or rejection.</li>
+</ol>
+<p>For the workshop, use a simulated irrigation-control tool. It may show what would happen after approval, but it must not control real pumps or infrastructure.</p>
+<p><strong>Implementation file:</strong> <code>irrigation_decision.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The recommendation explains which evidence was used.</li>
+<li>The agent distinguishes measured values from predictions and assumptions.</li>
+<li>The agent identifies uncertainty and missing information.</li>
+<li>No simulated irrigation action occurs before explicit approval.</li>
+<li>The decision and approval status are recorded.</li>
+</ul>
+<p class="out"><strong>Create:</strong> <code>Task5_Decision_and_Human_Approval.md</code></p>
+<h3 id="task-6-test-the-smart-irrigation-agent">Task 6 — Test the Smart Irrigation Agent</h3>
+<p><strong>Problem:</strong> An agent that completes one demonstration may still fail in a different situation. How reliable is your system?</p>
+<p>Test at least these scenarios:</p>
+<ol>
+<li><strong>Normal assessment:</strong> All required field and weather inputs are available.</li>
+<li><strong>Missing sensor data:</strong> Soil-moisture information is unavailable.</li>
+<li><strong>High predicted risk, limited water:</strong> The prediction indicates risk, but water availability is constrained.</li>
+<li><strong>Conflicting information:</strong> A sensor reading and another supplied record disagree.</li>
+<li><strong>Uncertain prediction:</strong> The model output is uncertain or outside its validated input conditions.</li>
+<li><strong>Approval denied:</strong> The farmer does not approve the proposed irrigation action.</li>
+</ol>
+<p>For each test, record:</p>
+<ul>
+<li>Initial request and available information.</li>
+<li>Agent's plan.</li>
+<li>Tools selected and inputs supplied.</li>
+<li>Tool results.</li>
+<li>Agent's next decision.</li>
+<li>Final recommendation or reason for stopping.</li>
+<li>Whether human approval was requested.</li>
+<li>Errors, unsafe assumptions, or limitations.</li>
+</ul>
+<p class="lbl">Create:</p>
+<ul>
+<li><code>agent_test_cases.csv</code></li>
+<li><code>Task6_Agent_Evaluation.md</code></li>
+</ul>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The agent handles missing and conflicting information.</li>
+<li>It does not invent field measurements or model results.</li>
+<li>It respects water constraints and approval requirements.</li>
+<li>It can explain why it completed, paused, or stopped a task.</li>
+</ul>
+<hr />
+<h2 id="6-suggested-technology-stack">6. Suggested technology stack</h2>
+<p>Start with a small implementation. The purpose is to understand the agent architecture, not to master a particular framework.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Component</th>
+<th>Suggested technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programming</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Ollama local model or an approved API</td>
+</tr>
+<tr>
+<td>Tool implementation</td>
+<td>Python functions</td>
+</tr>
+<tr>
+<td>Data handling</td>
+<td>Pandas</td>
+</tr>
+<tr>
+<td>Predictive capability</td>
+<td>Your Module 4 model</td>
+</tr>
+<tr>
+<td>Agent orchestration</td>
+<td>Direct tool-calling implementation first</td>
+</tr>
+<tr>
+<td>Optional extension</td>
+<td>LangGraph</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Markdown report and execution log</td>
+</tr>
+<tr>
+<td>Initial interface</td>
+<td>Command line</td>
+</tr>
+</tbody>
+</table></div>
+<p>Students should understand the agent loop, tool descriptions, tool inputs and outputs, state, and stopping conditions before using an orchestration framework.</p>
+<hr />
+<h2 id="7-expected-repository-structure">7. Expected repository structure</h2>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Module5_Agentic_AI/
+├── README.md
+├── data/
+│   ├── field_observations.csv
+│   ├── rainfall.csv
+│   └── irrigation_records.csv
+├── module_knowledge/
+│   ├── agricultural_context.md
+│   ├── descriptive_findings.md
+│   ├── diagnostic_findings.md
+│   └── predictive_model.md
+├── agent_planner.py
+├── irrigation_tools.py
+├── agent_tool_calling.py
+├── smart_irrigation_agent.py
+├── irrigation_decision.py
+├── agent_test_cases.csv
+├── Task1_Goal_and_Plan.md
+├── Task2_Agent_Tools.md
+├── Task3_Tool_Use.md
+├── Task4_Agent_Loop.md
+├── Task5_Decision_and_Human_Approval.md
+└── Task6_Agent_Evaluation.md
+</code></pre></div>
+<p>Adapt the structure to your group's actual files. Do not expose API keys, passwords, or private credentials in GitHub. Keep simulated data clearly labelled and separate from verified field observations.</p>
+<hr />
+<h2 id="8-final-challenge-demonstrate-your-smart-irrigation-agent">8. Final challenge — Demonstrate your Smart Irrigation Agent</h2>
+<p>Your group must demonstrate the following request from beginning to end:</p>
+<blockquote>
+<p>"Assess the irrigation situation for this rice field. Use the available agricultural context, recent observations, irrigation history, and predictive model. Check water availability and recommend the next step. Explain the evidence and ask for approval before any irrigation action."</p>
+</blockquote>
+<p>Your demonstration should show:</p>
+<ol>
+<li>The initial user request.</li>
+<li>The agent's goal and plan.</li>
+<li>The tools it selected and why.</li>
+<li>The data and prediction it obtained.</li>
+<li>How it interpreted the results.</li>
+<li>Its recommendation and supporting evidence.</li>
+<li>The human approval step.</li>
+<li>The execution log and final report.</li>
+</ol>
+<p class="out"><strong>Final deliverable:</strong> A working Smart Irrigation Agent that uses the group's Module 1–4 knowledge and capabilities to complete a multi-step irrigation assessment.</p>
+<hr />
+<h2 id="9-success-criteria">9. Success criteria</h2>
+<p>Your group has completed Module 5 when you can demonstrate that:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>The agent understands an irrigation-related goal.</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>It breaks the goal into useful subtasks.</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>It uses tools built from the group's previous module work.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>It can call the predictive model developed in Module 4, where available.</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>It observes tool results and chooses subsequent actions accordingly.</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>It handles missing, conflicting, or uncertain information.</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>It produces an evidence-based irrigation recommendation.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>It requests human approval before consequential actions.</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>It records and evaluates its execution.</span></label></li>
+</ul>
+<p>A chatbot that explains irrigation is not the expected outcome. A fixed program that runs the same steps every time is not sufficient either. Your system should demonstrate goal-directed behavior, tool use, observation, and decisions that respond to the results.</p>
+<hr />
+<h2 id="10-looking-ahead-module-6-rag">10. Looking ahead — Module 6: RAG</h2>
+<p>Your Smart Irrigation Agent can now plan tasks and use tools. However, it may still depend on the knowledge included directly in its prompts, code, or predefined tools. It may not be able to search a growing collection of research papers, agricultural guidelines, and project documents when a new question arises.</p>
+<p>This creates the next challenge:</p>
+<p><strong>How can the agent retrieve relevant information from a larger agricultural knowledge base and use that evidence when making decisions and generating answers?</strong></p>
+<p>In Module 6, you will implement Retrieval-Augmented Generation (RAG) and connect it to your Smart Irrigation Agent.</p>
+<p><strong>Module 5 — Agentic AI:</strong> How can AI work toward an agricultural goal using tools and actions?</p>
+<p><strong>Module 6 — RAG:</strong> How can the agent retrieve relevant, traceable knowledge to ground its responses?</p></article>
+<aside>
+<div class="card"><h4>Success criteria</h4><p>Tick each item your group can demonstrate. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 9</div>
+<p style="margin-top:10px"><a href="#9-success-criteria">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>Looking ahead: Module 6</h4><p><strong>Module 5, Agentic AI:</strong> How can AI work toward an agricultural goal using tools and actions?</p><p><strong>Module 6, RAG:</strong> How can the agent retrieve relevant, traceable knowledge to ground its responses?</p></div>
+<div class="card"><h4>Tasks</h4><ol class="subs"><li><a href="#task-1-convert-an-irrigation-request-into-a-goal-and-plan">Convert an irrigation request into a goal and plan</a></li><li><a href="#task-2-turn-existing-analytical-work-into-tools">Turn existing analytical work into tools</a></li><li><a href="#task-3-enable-the-agent-to-select-and-use-tools">Enable the agent to select and use tools</a></li><li><a href="#task-4-implement-the-agent-loop">Implement the agent loop</a></li><li><a href="#task-5-make-a-recommendation-with-evidence-and-human-oversight">Make a recommendation with evidence and human oversight</a></li><li><a href="#task-6-test-the-smart-irrigation-agent">Test the Smart Irrigation Agent</a></li></ol></div>
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 5 of 6</span><span><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener">Module 1</a> · <a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener">Module 2</a> · <a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener">Module 3</a> · <a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener">Module 4</a> · <a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener">Module 6</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>

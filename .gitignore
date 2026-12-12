@@ -5,3 +5,5 @@
 !/dashboard.html
 !/fetch_github_activity.py
 !/repo.md
+!/Contents/
+.DS_Store

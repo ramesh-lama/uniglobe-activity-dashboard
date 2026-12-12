@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 Diagnostic analytics</title>
+<meta name="claude:search" content="A student guide for Module 3 of a Smart Irrigation course: diagnostic analytics through comparative and stratified analysis, correlation and association, and root cause analysis with Five Whys and fishbone diagrams. It covers the learning progression, advanced extensions, the diagnostic knowledge base, required deliverables and a completion checklist. It opens with a fishbone diagram. Also a syllabus or course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="3">
+<header class="band"><div class="wrap">
+<div><p class="kick">Smart Irrigation for rice farming in Nepal's Terai</p><h1>Module 3: Diagnostic analytics</h1><p class="lead">Investigate why irrigation access and waiting times differ, through comparative analysis, correlation and association, and root cause analysis, while keeping association apart from cause.</p>
+<p class="q"><b>The problem to investigate</b>Why do irrigation access, waiting times, or other observed irrigation conditions differ among farmers or locations in the selected study area, and what evidence helps explain these differences?</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Fishbone diagram with long irrigation waiting times at the head and six branches of possible contributing factors">
+<line x1="30" y1="180" x2="440" y2="180" stroke="#e6efe6" stroke-width="4"/>
+<path d="M440 140 H590 V220 H440 L420 180Z" fill="#f2b705"/>
+<text x="452" y="174" class="lbd">Long irrigation</text><text x="452" y="196" class="lbd">waiting times</text>
+<g stroke="#e6efe6" stroke-width="2.5">
+<line x1="90" y1="60" x2="150" y2="180"/><line x1="230" y1="60" x2="290" y2="180"/><line x1="370" y1="60" x2="430" y2="180"/>
+<line x1="90" y1="300" x2="150" y2="180"/><line x1="230" y1="300" x2="290" y2="180"/><line x1="370" y1="300" x2="430" y2="180"/>
+</g>
+<g class="lb" text-anchor="end">
+<text x="40" y="46" class="lbh" text-anchor="start">Infrastructure</text>
+<text x="40" y="328" class="lbh" text-anchor="start">Cost</text>
+<text x="102" y="100">pumps</text>
+<text x="117" y="130">tubewells</text>
+<text x="99" y="266">rental, fuel</text>
+<text x="114" y="236">maintenance</text>
+<text x="180" y="46" class="lbh" text-anchor="start">Water availability</text>
+<text x="180" y="328" class="lbh" text-anchor="start">Labour and distance</text>
+<text x="242" y="100">rainfall</text>
+<text x="257" y="130">groundwater</text>
+<text x="239" y="266">labour</text>
+<text x="254" y="236">distance</text>
+<text x="320" y="46" class="lbh" text-anchor="start">Electricity</text>
+<text x="320" y="328" class="lbh" text-anchor="start">Coordination</text>
+<text x="382" y="100">supply</text>
+<text x="397" y="130">interruptions</text>
+<text x="379" y="266">queues</text>
+<text x="394" y="236">irrigation turns</text>
+</g>
+<text x="440" y="250" class="lbs">Candidate factors,</text><text x="440" y="268" class="lbs">to be checked against evidence</text>
+</svg><figcaption>A fishbone organises candidate causes; it does not prove any of them.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li><a href="Module1.html"><b>M1</b>Agriculture understanding</a></li><li><a href="Module2.html"><b>M2</b>Descriptive statistics</a></li><li class="on" aria-current="step"><b>M3</b>Diagnostic analytics</li><li><a href="Module4.html"><b>M4</b>Predictive analytics</a></li><li><a href="Module5.html"><b>M5</b>Agentic AI</a></li><li><a href="Module6.html"><b>M6</b>RAG</a></li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#1-problem-brief">Problem</a><a href="#2-guided-exploration-three-basic-components">Guided exploration</a><a href="#3-learning-progression-encounter-understand-generalize">Learning progression</a><a href="#4-advanced-diagnostic-techniques-future-facing-extensions">Advanced diagnostic techniques</a><a href="#5-student-investigation-method">Student investigation method</a><a href="#6-diagnostic-knowledge-base">Diagnostic knowledge base</a><a href="#7-student-activities">Student activities</a><a href="#8-required-student-artifacts">Required student artifacts</a><a href="#9-completion-criteria">Completion criteria</a><a href="#10-connection-to-the-remaining-modules">Connection to the remaining modules</a><a href="#11-starter-references-and-learning-resources">Starter references and learning resources</a><a href="#12-final-teaching-principle">Final teaching principle</a></div></nav>
+<main class="band"><div class="wrap">
+<article><h2 id="1-problem-brief">1. Problem brief</h2>
+<h3 id="1-1-initial-problem-statement-to-investigate">1.1 Initial problem statement to investigate</h3>
+<p>In the selected study area, farmers may experience different levels of irrigation access, waiting time, cost, or reliability. These differences may be associated with several interacting conditions, such as irrigation-source availability, pump ownership or rental, electricity reliability, water-sharing arrangements, distance, farm characteristics, rainfall conditions, and crop requirements.</p>
+<p class="lbl">The problem to investigate:</p>
+<p>Why do irrigation access, waiting times, or other observed irrigation conditions differ among farmers or locations in the selected study area, and what evidence helps explain these differences?
+Students must begin with actual findings from Module 2. They must not assume that any listed factor is a cause. They must investigate possible explanations and distinguish observed differences, associations, and evidence-supported causes.</p>
+<h3 id="1-2-goal-of-module-3">1.2 Goal of Module 3</h3>
+<p>Develop students' ability to investigate why observed patterns or differences occur by comparing relevant groups, examining relationships between variables, and systematically exploring possible contributing factors.</p>
+<p>The three basic components of this module are:</p>
+<ol>
+<li><strong>Comparative and stratified analysis</strong></li>
+<li><strong>Correlation and association analysis</strong></li>
+<li><strong>Root Cause Analysis (RCA)</strong></li>
+</ol>
+<p>Students will encounter these components through the Smart Irrigation problem, understand why and how they are used, and generalize the underlying analytical reasoning to other domains.</p>
+<h3 id="1-3-scope-and-boundary">1.3 Scope and boundary</h3>
+<p>This module focuses on basic diagnostic thinking and investigation. Students are not expected to prove every causal relationship or master advanced statistical methods.</p>
+<p>The purpose is to understand:</p>
+<ul>
+<li>Where and among whom differences occur.</li>
+<li>Which variables appear to be related.</li>
+<li>What possible factors may contribute to the observed problem.</li>
+<li>What evidence supports or challenges each explanation.</li>
+<li>What remains unknown and requires further investigation.</li>
+</ul>
+<p>Advanced techniques are introduced as extensions for future Agentic AI applications. They are not required for basic mastery.</p>
+<hr />
+<h2 id="2-guided-exploration-three-basic-components">2. Guided exploration: three basic components</h2>
+<p>Students should encounter the need for each component through a specific question arising from their Module 2 findings. The questions below guide investigation; they are not answers to copy.</p>
+<h3 id="2-1-comparative-and-stratified-analysis">2.1 Comparative and stratified analysis</h3>
+<p><strong>Problem to encounter:</strong> The Module 2 findings show that irrigation waiting times, access, costs, or practices are not the same for every farmer. How can students understand where the differences occur and which groups experience them?</p>
+<p><strong>Focus:</strong> Compare relevant groups or conditions to identify meaningful differences and patterns.</p>
+<p>Explore:</p>
+<ul>
+<li>Do farmers who own pumps experience different waiting times from farmers who rent pumps?</li>
+<li>Do irrigation conditions differ across water sources, such as canals and tubewells, in the selected locality?</li>
+<li>Do farmers in different villages or municipalities report different access conditions?</li>
+<li>Do irrigation practices differ by farm size, crop stage, or other relevant characteristics?</li>
+<li>Are differences consistent across seasons or observation periods?</li>
+<li>Are the groups being compared sufficiently similar in definitions, measurement, time period, and data collection?</li>
+<li>How many observations are available in each group?</li>
+<li>Could an overall average hide important differences between subgroups?</li>
+</ul>
+<p class="lbl">Concepts and techniques to encounter:</p>
+<ul>
+<li>Grouping and stratification.</li>
+<li>Subgroup summaries.</li>
+<li>Cross-tabulation.</li>
+<li>Comparing counts, proportions, percentages, means, and medians.</li>
+<li>Comparing distributions and variability.</li>
+<li>Reporting sample or group sizes.</li>
+<li>Recognizing differences in coverage and data quality.</li>
+</ul>
+<p class="lbl">Student investigation task:</p>
+<p>Select one descriptive finding from Module 2. Divide the relevant observations into meaningful groups and compare them using suitable summaries. Explain which groups differ, how they differ, and what additional information may be needed to understand the difference.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that an overall summary may conceal differences among groups. Stratification helps reveal where a problem is concentrated and which groups may be affected differently.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Compare student performance across schools or grade levels.</li>
+<li>Compare patient waiting times across hospital departments.</li>
+<li>Compare customer complaints across service branches.</li>
+<li>Compare business performance across regions or customer groups.</li>
+</ul>
+<p class="out"><strong>Important limitation:</strong> A difference between groups does not, by itself, explain why the difference exists or prove that group membership caused it.</p>
+<h3 id="2-2-correlation-and-association-analysis">2.2 Correlation and association analysis</h3>
+<p><strong>Problem to encounter:</strong> Students have identified differences among farmers or locations. They now need to investigate whether two or more variables tend to vary together.</p>
+<p><strong>Focus:</strong> Explore relationships and associations between variables.</p>
+<p>Explore:</p>
+<ul>
+<li>Is lower rainfall associated with increased reported irrigation demand?</li>
+<li>Is pump ownership associated with shorter irrigation waiting times?</li>
+<li>Is distance from a water source associated with irrigation access or cost?</li>
+<li>Is farm size associated with irrigation practices?</li>
+<li>Are electricity interruptions associated with delays in pump operation?</li>
+<li>Do the observed relationships appear strong, weak, positive, negative, or unclear?</li>
+<li>Could another variable influence both variables being examined?</li>
+<li>Are the variables measured consistently and are there enough observations to examine the relationship?</li>
+</ul>
+<p class="lbl">Concepts and techniques to encounter:</p>
+<ul>
+<li>Variable relationships.</li>
+<li>Positive, negative, and no clear correlation.</li>
+<li>Correlation versus causation.</li>
+<li>Scatter plots and grouped comparisons.</li>
+<li>Pearson correlation for suitable numerical data.</li>
+<li>Spearman rank correlation for suitable ranked or monotonic relationships.</li>
+<li>Association between categorical variables, using appropriate tables or measures.</li>
+<li>Direction and strength of association.</li>
+<li>Confounding and limitations in interpretation.</li>
+</ul>
+<p>Students should select a method appropriate to the variable types, data structure, and question. They are not expected to calculate every measure.</p>
+<p class="lbl">Student investigation task:</p>
+<p>Select two relevant variables from the Smart Irrigation problem. Explain why a relationship might exist, examine the available observations using a suitable method, and describe what the result indicates. Identify at least one alternative explanation or other variable that may influence the relationship.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that correlation or association indicates that variables vary together. It does not establish that one variable causes the other. A relationship may be influenced by other conditions, the way data were collected, or the population being studied.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Relationship between study time and examination results.</li>
+<li>Relationship between exercise frequency and health indicators.</li>
+<li>Relationship between product price and sales.</li>
+<li>Relationship between service waiting time and customer satisfaction.</li>
+</ul>
+<p class="out"><strong>Important limitation:</strong> A correlation coefficient is not proof of a causal relationship. Students must not interpret association as cause and effect.</p>
+<h3 id="2-3-root-cause-analysis-rca">2.3 Root Cause Analysis (RCA)</h3>
+<p><strong>Problem to encounter:</strong> Comparative analysis shows where differences occur, and association analysis identifies variables that move together. But these results do not automatically explain the underlying problem. Students now need to investigate possible contributing factors systematically.</p>
+<p><strong>Focus:</strong> Organize and examine possible causes of an observed problem using evidence and structured reasoning.</p>
+<p>Explore:</p>
+<ul>
+<li>What exactly is the problem that needs explanation?</li>
+<li>What factors could contribute to irrigation delays or unequal access?</li>
+<li>Could infrastructure, water availability, electricity, cost, labour, distance, maintenance, or coordination be involved?</li>
+<li>Could several factors interact?</li>
+<li>Which factors are directly observed, reported by farmers, supported by published research, or only suspected?</li>
+<li>What evidence would support or challenge each proposed factor?</li>
+<li>Are there alternative explanations?</li>
+<li>What information is missing before a factor can be considered a well-supported explanation?</li>
+</ul>
+<p class="lbl">Basic RCA techniques:</p>
+<p class="lbl">A. Five Whys</p>
+<ul>
+<li>Start with a clearly described problem.</li>
+<li>Ask why it may have occurred.</li>
+<li>Continue exploring the reasoning behind each answer.</li>
+<li>Ask what evidence supports each answer.</li>
+<li>Do not treat an unverified answer as an established cause.</li>
+</ul>
+<p class="lbl">B. Fishbone (Ishikawa) diagram</p>
+<ul>
+<li>Put the observed problem at the head of the diagram.</li>
+<li>Organize possible contributing factors into relevant categories.</li>
+<li>Adapt categories to the actual agricultural context.</li>
+<li>Distinguish evidence-backed factors from assumptions or questions requiring investigation.</li>
+</ul>
+<p class="lbl">C. Cause-and-effect analysis</p>
+<ul>
+<li>Define the problem and its context.</li>
+<li>List possible contributing factors.</li>
+<li>Describe how each factor might relate to the problem.</li>
+<li>Record evidence for and against each explanation.</li>
+<li>Identify missing information and alternative explanations.</li>
+</ul>
+<p class="lbl">Student investigation task:</p>
+<p>Use one observed Smart Irrigation problem, such as long irrigation waiting times. Develop a Five Whys analysis or Fishbone diagram. For each important candidate factor, record what is known, what evidence is available, what is only assumed, and what additional evidence is needed.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that RCA helps organize possible explanations and investigate the structure of a problem. A Five Whys sequence or Fishbone diagram does not independently prove a cause. Proposed causes must be checked against evidence.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Investigate why a hospital service is delayed.</li>
+<li>Investigate why a software system repeatedly fails.</li>
+<li>Investigate why students are not completing assignments.</li>
+<li>Investigate why a supply chain experiences delivery delays.</li>
+</ul>
+<hr />
+<h2 id="3-learning-progression-encounter-understand-generalize">3. Learning progression: encounter, understand, generalize</h2>
+<p>The teaching sequence for each basic component must move from a specific instance to a general concept.</p>
+<h3 id="stage-1-encounter-the-instance">Stage 1 — Encounter the instance</h3>
+<p>Present students with an actual or clearly identified case, observation, dataset, or finding from the Smart Irrigation problem.</p>
+<p>Students should first ask:</p>
+<ul>
+<li>What is happening?</li>
+<li>What is different?</li>
+<li>What needs further explanation?</li>
+<li>What information is available?</li>
+</ul>
+<h3 id="stage-2-recognize-the-analytical-need">Stage 2 — Recognize the analytical need</h3>
+<p>Students identify why the descriptive finding is not sufficient and what kind of investigation is needed.</p>
+<p>Examples:</p>
+<ul>
+<li>Differences between farmers create a need for comparative analysis.</li>
+<li>Questions about two variables moving together create a need for correlation or association analysis.</li>
+<li>Several possible contributing factors create a need for structured RCA.</li>
+</ul>
+<h3 id="stage-3-understand-the-concept">Stage 3 — Understand the concept</h3>
+<p>Introduce the relevant technique after students have encountered the problem.</p>
+<p>Students should understand:</p>
+<ul>
+<li>What the technique does.</li>
+<li>What question it can answer.</li>
+<li>What information or data it requires.</li>
+<li>How to apply or interpret it.</li>
+<li>What it cannot establish.</li>
+</ul>
+<h3 id="stage-4-apply-to-the-agricultural-problem">Stage 4 — Apply to the agricultural problem</h3>
+<p>Students use suitable data, observations, interviews, or published evidence to investigate their own selected question.</p>
+<h3 id="stage-5-generalize-the-concept">Stage 5 — Generalize the concept</h3>
+<p>Ask students to explain the underlying analytical principle without relying on the irrigation example.</p>
+<p>They should identify:</p>
+<ul>
+<li>The general problem type the technique helps investigate.</li>
+<li>When the technique is appropriate.</li>
+<li>What data or evidence it needs.</li>
+<li>Its assumptions and limitations.</li>
+<li>How it could be used in another domain.</li>
+</ul>
+<h3 id="stage-6-preserve-the-knowledge">Stage 6 — Preserve the knowledge</h3>
+<p>Students document both the agricultural instance and the generalized analytical concept. The resulting knowledge should be understandable and reusable by people and future AI systems.</p>
+<p class="lbl">Core learning principle:</p>
+<blockquote>
+<p>Instance → Analytical Need → Conceptual Understanding → Application → Generalization → Knowledge</p>
+</blockquote>
+<p>Do not teach the three components as isolated definitions or formulas before students encounter the problem that makes each component necessary.</p>
+<hr />
+<h2 id="4-advanced-diagnostic-techniques-future-facing-extensions">4. Advanced diagnostic techniques: future-facing extensions</h2>
+<p>The following techniques are important for more advanced analytical systems, Agentic AI, and future AI systems. Students should understand their purpose and potential use, but they are not part of the three basic competencies required for this module.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Advanced technique</th>
+<th>Purpose</th>
+<th>Possible Smart Irrigation application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypothesis testing and statistical inference</td>
+<td>Evaluate whether observed differences or relationships are supported by sample evidence</td>
+<td>Examine whether waiting-time differences between groups are statistically supported</td>
+</tr>
+<tr>
+<td>Regression analysis</td>
+<td>Examine relationships while accounting for multiple variables</td>
+<td>Examine how rainfall, pump access and farm characteristics relate to waiting time</td>
+</tr>
+<tr>
+<td>Causal diagrams and DAGs</td>
+<td>Represent proposed causal pathways and assumptions</td>
+<td>Represent possible links between electricity reliability, pump operation and water delivery</td>
+</tr>
+<tr>
+<td>Confounding analysis</td>
+<td>Identify variables that may influence both an explanatory variable and an outcome</td>
+<td>Examine whether location or farm size affects both pump access and waiting time</td>
+</tr>
+<tr>
+<td>Causal inference</td>
+<td>Estimate effects under explicit assumptions and suitable study designs</td>
+<td>Investigate whether improved pump access reduces waiting time</td>
+</tr>
+<tr>
+<td>Counterfactual reasoning</td>
+<td>Consider what might have happened under an alternative condition</td>
+<td>Ask what waiting time might have been if a farmer had reliable pump access</td>
+</tr>
+<tr>
+<td>Bayesian reasoning and Bayesian networks</td>
+<td>Update the plausibility of explanations as evidence is collected</td>
+<td>Revise the plausibility of possible explanations for irrigation delays</td>
+</tr>
+<tr>
+<td>Anomaly detection</td>
+<td>Identify unusual observations or deviations</td>
+<td>Identify unusually long waiting periods</td>
+</tr>
+<tr>
+<td>Process mining and event-sequence analysis</td>
+<td>Discover how a process operates from event records</td>
+<td>Examine the sequence from irrigation request to water delivery</td>
+</tr>
+<tr>
+<td>Causal discovery</td>
+<td>Explore candidate causal structures from data under assumptions</td>
+<td>Generate possible relationships for further investigation</td>
+</tr>
+</tbody>
+</table></div>
+<p>These techniques should be introduced as extensions, not as a long list of compulsory calculations. Automated analysis does not remove the need for suitable data, domain understanding, assumptions, validation, and critical interpretation.</p>
+<hr />
+<h2 id="5-student-investigation-method">5. Student investigation method</h2>
+<p>Use the Module 2 descriptive findings as the starting point. Students should not restart the project or choose a new problem without a clear reason.</p>
+<ol>
+<li><strong>Revisit the problem:</strong> Review the Module 1 problem statement and Module 2 descriptive findings.</li>
+<li><strong>Select an observation:</strong> Identify one important difference, relationship, or pattern that needs explanation.</li>
+<li><strong>Formulate a diagnostic question:</strong> State exactly what students want to investigate.</li>
+<li><strong>Identify relevant information:</strong> Determine the variables, groups, location, period, and evidence required.</li>
+<li><strong>Select a basic component:</strong> Decide whether comparative analysis, correlation/association analysis, or RCA is appropriate.</li>
+<li><strong>Investigate:</strong> Apply the selected technique using available data, observations, interviews, or credible research.</li>
+<li><strong>Interpret:</strong> Explain what the result shows and what it does not show.</li>
+<li><strong>Check alternatives:</strong> Identify other possible explanations, missing information, and limitations.</li>
+<li><strong>Generalize:</strong> Explain the analytical concept using an example from another domain.</li>
+<li><strong>Document:</strong> Record the instance, method, interpretation, general concept, and evidence in Markdown artifacts.</li>
+</ol>
+<p>Use more than one source where practical. Distinguish measured data, published findings, stakeholder reports, student interpretations, assumptions, and unknowns.</p>
+<hr />
+<h2 id="6-diagnostic-knowledge-base">6. Diagnostic knowledge base</h2>
+<p>The main output of Module 3 is a structured diagnostic knowledge base. It should preserve the investigation process, not just a final statement about a cause.</p>
+<p>Suggested repository structure:</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Module-3-Diagnostic-Analytics/
+│
+├── README.md
+├── Diagnostic_Problem.md
+├── Diagnostic_Questions.md
+├── Module2_Findings_Selected.md
+│
+├── 01_Comparative_Analysis/
+│   ├── Problem_Instance.md
+│   ├── Group_Definitions.md
+│   ├── Comparative_Analysis.md
+│   ├── Interpretation.md
+│   └── Generalized_Concept.md
+│
+├── 02_Correlation_Association/
+│   ├── Problem_Instance.md
+│   ├── Variables_and_Relationship.md
+│   ├── Correlation_Analysis.md
+│   ├── Interpretation_and_Limitations.md
+│   └── Generalized_Concept.md
+│
+├── 03_Root_Cause_Analysis/
+│   ├── Problem_Instance.md
+│   ├── Five_Whys.md
+│   ├── Fishbone_Diagram.md
+│   ├── Candidate_Factors.md
+│   ├── Evidence_for_Candidate_Factors.md
+│   └── Generalized_Concept.md
+│
+├── Diagnostic_Findings/
+│   ├── Evidence_Supported_Findings.md
+│   ├── Alternative_Explanations.md
+│   ├── Uncertainty_and_Limitations.md
+│   └── Knowledge_Gaps.md
+│
+├── Diagnostic_Knowledge_Base/
+│   ├── README.md
+│   ├── Agricultural_Diagnostic_Knowledge.md
+│   └── General_Diagnostic_Concepts.md
+│
+└── References.md
+</code></pre></div>
+<h3 id="6-1-minimum-content-for-each-analytical-component">6.1 Minimum content for each analytical component</h3>
+<p>For each of the three basic components, students should document:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Element</th>
+<th>What students should record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem instance</td>
+<td>The specific Smart Irrigation observation or question</td>
+</tr>
+<tr>
+<td>Analytical need</td>
+<td>Why further diagnostic investigation is necessary</td>
+</tr>
+<tr>
+<td>Data and evidence</td>
+<td>Variables, observations, sources, location, period and sample size where known</td>
+</tr>
+<tr>
+<td>Technique</td>
+<td>The method selected and why it is appropriate</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>How the method was used</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>What the findings indicate</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>What cannot be concluded and what remains uncertain</td>
+</tr>
+<tr>
+<td>Generalized concept</td>
+<td>The underlying technique explained independently of agriculture</td>
+</tr>
+<tr>
+<td>Transfer example</td>
+<td>How the same technique applies to another domain</td>
+</tr>
+</tbody>
+</table></div>
+<p>The generalized concept must be the students' own explanation, not simply a copied definition.</p>
+<hr />
+<h2 id="7-student-activities">7. Student activities</h2>
+<h3 id="activity-1-discover-comparative-analysis">Activity 1 — Discover comparative analysis</h3>
+<ul>
+<li>Review a Module 2 finding about irrigation waiting time or water-source use.</li>
+<li>Decide which groups could meaningfully be compared.</li>
+<li>Compare the groups using suitable summaries.</li>
+<li>Explain the differences and identify what they do not explain.</li>
+<li>Give an example of the same comparison approach in education, healthcare, or business.</li>
+</ul>
+<h3 id="activity-2-discover-correlation-and-association">Activity 2 — Discover correlation and association</h3>
+<ul>
+<li>Select two variables relevant to irrigation access or waiting time.</li>
+<li>Explain why the variables might be related.</li>
+<li>Explore the relationship using an appropriate table, chart, or statistical measure.</li>
+<li>Interpret the direction and strength of the relationship where measurable.</li>
+<li>Explain why the result does not automatically establish causation.</li>
+<li>Give an example from another domain.</li>
+</ul>
+<h3 id="activity-3-discover-root-cause-analysis">Activity 3 — Discover Root Cause Analysis</h3>
+<ul>
+<li>Select one clearly described irrigation problem.</li>
+<li>Use Five Whys or a Fishbone diagram to organize possible contributing factors.</li>
+<li>Identify which factors have evidence and which are assumptions.</li>
+<li>Identify alternative explanations and missing evidence.</li>
+<li>Apply the same RCA approach to a non-agricultural problem.</li>
+</ul>
+<h3 id="activity-4-from-instance-to-generalization">Activity 4 — From instance to generalization</h3>
+<p>For each basic component, complete the following:</p>
+<ol>
+<li>What was the specific problem instance?</li>
+<li>Why did the problem require this analytical technique?</li>
+<li>What did the technique help us understand?</li>
+<li>What are the general steps of the technique?</li>
+<li>When should this technique be used?</li>
+<li>What are its limitations?</li>
+<li>Where else can this technique be applied?</li>
+</ol>
+<hr />
+<h2 id="8-required-student-artifacts">8. Required student artifacts</h2>
+<p>Each group should produce:</p>
+<ul>
+<li><code>Diagnostic_Problem.md</code></li>
+<li><code>Diagnostic_Questions.md</code></li>
+<li><code>Module2_Findings_Selected.md</code></li>
+<li><code>01_Comparative_Analysis/</code></li>
+<li><code>02_Correlation_Association/</code></li>
+<li><code>03_Root_Cause_Analysis/</code></li>
+<li><code>Diagnostic_Findings/</code></li>
+<li><code>Diagnostic_Knowledge_Base/</code></li>
+<li><code>References.md</code></li>
+</ul>
+<p>Each component folder must contain both the agricultural application and a generalized explanation.</p>
+<hr />
+<h2 id="9-completion-criteria">9. Completion criteria</h2>
+<p>Module 3 is complete when the group can demonstrate that it has:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>Selected a meaningful diagnostic question from Module 2 findings.</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Applied comparative and stratified analysis to a relevant agricultural instance.</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Explained the differences observed between groups and the limitations of the comparison.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Examined a relevant relationship using correlation or association analysis.</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Correctly distinguished association from causation.</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Applied Five Whys or Fishbone analysis to organize possible contributing factors.</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Distinguished evidence-supported factors from assumptions and hypotheses.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Identified alternative explanations and missing evidence.</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>Explained each of the three basic components in generalized terms.</span></label></li>
+<li><label><input type="checkbox" id="c10"><span>Provided at least one non-agricultural transfer example for each component.</span></label></li>
+<li><label><input type="checkbox" id="c11"><span>Produced a traceable diagnostic knowledge base.</span></label></li>
+</ul>
+<p class="out"><strong>Gate to Module 4:</strong> Students have identified and documented relevant patterns, differences, associations, and possible contributing factors. They understand the limits of the evidence and have a defensible basis for selecting outcomes and explanatory variables for predictive analytics. Diagnostic associations must not automatically be treated as causal mechanisms or validated predictive features.</p>
+<hr />
+<h2 id="10-connection-to-the-remaining-modules">10. Connection to the remaining modules</h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Module</th>
+<th>Main question</th>
+<th>Main learning contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 — Agriculture Understanding</td>
+<td>What is the agricultural system and problem?</td>
+<td>Domain understanding</td>
+</tr>
+<tr>
+<td>M2 — Descriptive Statistics</td>
+<td>What is happening in the available data?</td>
+<td>Statistical description and descriptive knowledge</td>
+</tr>
+<tr>
+<td>M3 — Diagnostic Analytics</td>
+<td>Why might it be happening?</td>
+<td>Comparative thinking, relationship analysis and root cause investigation</td>
+</tr>
+<tr>
+<td>M4 — Predictive Analytics</td>
+<td>What is likely to happen?</td>
+<td>Prediction, forecasting and model evaluation</td>
+</tr>
+<tr>
+<td>M5 — RAG</td>
+<td>How can an AI system retrieve and use reliable domain knowledge?</td>
+<td>Grounded retrieval over curated knowledge</td>
+</tr>
+<tr>
+<td>M6 — Agentic AI Implementation</td>
+<td>How can an AI system plan, use tools, investigate and act under appropriate constraints?</td>
+<td>Integrated Agentic AI prototype</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-starter-references-and-learning-resources">11. Starter references and learning resources</h2>
+<p>These are starting points. Students should identify resources appropriate to their selected variables, data, and study design.</p>
+<h3 id="comparative-analysis-correlation-and-statistics">Comparative analysis, correlation and statistics</h3>
+<ul>
+<li><a href="https://openstax.org/details/books/introductory-statistics" target="_blank" rel="noopener">OpenStax — Introductory Statistics</a></li>
+<li><a href="https://online.stat.psu.edu/stat200/" target="_blank" rel="noopener">Penn State — STAT 200</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/" target="_blank" rel="noopener">NIST/SEMATECH — e-Handbook of Statistical Methods</a></li>
+</ul>
+<h3 id="root-cause-analysis">Root Cause Analysis</h3>
+<ul>
+<li><a href="https://asq.org/quality-resources/root-cause-analysis" target="_blank" rel="noopener">ASQ — Root Cause Analysis</a></li>
+<li><a href="https://www.nist.gov/baldrige" target="_blank" rel="noopener">NIST — Baldrige Excellence Framework and resources</a></li>
+</ul>
+<h3 id="agricultural-context-and-evidence">Agricultural context and evidence</h3>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7077347/" target="_blank" rel="noopener">Urfels et al. (2020) — Drivers of groundwater utilization in water-limited rice production systems in Nepal</a></li>
+<li><a href="https://www.dhm.gov.np/" target="_blank" rel="noopener">Department of Hydrology and Meteorology, Nepal</a></li>
+<li><a href="https://moald.gov.np/" target="_blank" rel="noopener">Ministry of Agriculture and Livestock Development, Nepal</a></li>
+<li><a href="https://dwri.gov.np/" target="_blank" rel="noopener">Department of Water Resources and Irrigation, Nepal</a></li>
+</ul>
+<hr />
+<h2 id="12-final-teaching-principle">12. Final teaching principle</h2>
+<p><strong>Diagnostic Analytics is the disciplined investigation of differences, relationships, and possible contributing factors.</strong></p>
+<p>Students should not begin by memorizing statistical methods. They should encounter a real problem, recognize the need to investigate it, understand the relevant analytical technique, apply it to the agricultural instance, and then generalize the concept.</p>
+<p>The desired progression is:</p>
+<p><strong>Specific instance → Analytical investigation → Conceptual understanding → Generalization → Transfer to another domain.</strong></p>
+<p>The goal is to develop learners who can reason diagnostically and direct AI agents intelligently—not merely ask an AI tool to produce a comparison, correlation coefficient, or root-cause diagram.</p></article>
+<aside>
+<div class="card"><h4>Completion checklist</h4><p>Tick items as your group can explain them. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 11</div>
+<p style="margin-top:10px"><a href="#9-completion-criteria">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>Gate to Module 4</h4><p>Students have identified and documented relevant patterns, differences, associations, and possible contributing factors. They understand the limits of the evidence and have a defensible basis for selecting outcomes and explanatory variables for predictive analytics. Diagnostic associations must not automatically be treated as causal mechanisms or validated predictive features.</p></div>
+
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 3 of 6</span><span><a href="Module1.html">Module 1</a> · <a href="Module2.html">Module 2</a> · <a href="Module4.html">Module 4</a> · <a href="Module5.html">Module 5</a> · <a href="Module6.html">Module 6</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>

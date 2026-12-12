@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 Agriculture understanding</title>
+<meta name="claude:search" content="A student guide for Module 1 of a Smart Irrigation course on rice farming in Nepal's Terai. It explains the agricultural system, guiding questions, investigation dimensions, required Markdown deliverables, references and a completion checklist. It opens with a labelled cross-section of a paddy field and its irrigation pathway. Also a syllabus, course module or learning brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="1">
+<header class="band"><div class="wrap">
+<div><p class="kick">Smart Irrigation for rice farming in Nepal's Terai</p><h1>Module 1: Agriculture understanding</h1><p class="lead">Understand the rice-farming system well enough to explain the irrigation problem from an agricultural perspective, before any sensors, models or code.</p>
+<p class="q"><b>The problem to investigate</b>How do rice farmers in the selected Terai locality decide when to irrigate, obtain irrigation water, and manage delays when monsoon rainfall is insufficient?</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Cross-section of a Terai rice field showing rain, a tubewell and pump, a field channel, a bund, standing water, puddled soil, groundwater and a canal">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f8f"/><stop offset="1" stop-color="#a9c2c4"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3c4"/><stop offset="1" stop-color="#4f8aa0"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f86"/><stop offset="1" stop-color="#2b5266"/></linearGradient>
+</defs>
+<rect width="600" height="190" fill="url(#sky)"/>
+<g fill="#e9eef0"><ellipse cx="150" cy="48" rx="70" ry="22"/><ellipse cx="200" cy="40" rx="50" ry="24"/><ellipse cx="420" cy="55" rx="80" ry="22"/><ellipse cx="470" cy="45" rx="45" ry="20"/></g>
+<g stroke="#e9eef0" stroke-width="2" stroke-linecap="round" opacity=".8">
+<line x1="130" y1="78" x2="122" y2="98"/><line x1="160" y1="80" x2="152" y2="100"/><line x1="190" y1="76" x2="182" y2="96"/><line x1="220" y1="80" x2="212" y2="100"/>
+<line x1="400" y1="85" x2="392" y2="105"/><line x1="440" y1="82" x2="432" y2="102"/><line x1="480" y1="84" x2="472" y2="104"/></g>
+<text x="235" y="64" class="lb">Monsoon rain</text>
+<path d="M0 170 Q300 160 600 172 V190 H0Z" fill="#7a9a5c"/>
+<rect y="190" width="600" height="60" fill="#8a6a45"/>
+<rect y="250" width="600" height="45" fill="#6e5236"/>
+<rect y="295" width="600" height="65" fill="url(#gw)"/>
+<path d="M0 295 Q150 288 300 296 T600 294" stroke="#9fc6d6" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+<rect x="150" y="182" width="330" height="14" fill="url(#wat)"/>
+<path d="M138 196 Q144 172 156 176 L156 196Z M474 196 L474 176 Q486 172 492 196Z" fill="#9b7a50"/>
+<g stroke="#4f8a3a" stroke-width="2.4" stroke-linecap="round" fill="none">
+<path d="M176 188 Q170 160 164 146"/><path d="M176 188 Q178 156 180 140"/><path d="M176 188 Q184 162 192 150"/><path d="M202 188 Q196 160 190 146"/><path d="M202 188 Q204 156 206 140"/><path d="M202 188 Q210 162 218 150"/><path d="M228 188 Q222 160 216 146"/><path d="M228 188 Q230 156 232 140"/><path d="M228 188 Q236 162 244 150"/><path d="M254 188 Q248 160 242 146"/><path d="M254 188 Q256 156 258 140"/><path d="M254 188 Q262 162 270 150"/><path d="M280 188 Q274 160 268 146"/><path d="M280 188 Q282 156 284 140"/><path d="M280 188 Q288 162 296 150"/><path d="M306 188 Q300 160 294 146"/><path d="M306 188 Q308 156 310 140"/><path d="M306 188 Q314 162 322 150"/><path d="M332 188 Q326 160 320 146"/><path d="M332 188 Q334 156 336 140"/><path d="M332 188 Q340 162 348 150"/><path d="M358 188 Q352 160 346 146"/><path d="M358 188 Q360 156 362 140"/><path d="M358 188 Q366 162 374 150"/><path d="M384 188 Q378 160 372 146"/><path d="M384 188 Q386 156 388 140"/><path d="M384 188 Q392 162 400 150"/><path d="M410 188 Q404 160 398 146"/><path d="M410 188 Q412 156 414 140"/><path d="M410 188 Q418 162 426 150"/><path d="M436 188 Q430 160 424 146"/><path d="M436 188 Q438 156 440 140"/><path d="M436 188 Q444 162 452 150"/><path d="M462 188 Q456 160 450 146"/><path d="M462 188 Q464 156 466 140"/><path d="M462 188 Q470 162 478 150"/></g>
+<g><rect x="40" y="128" width="54" height="40" fill="#c9b38a"/><path d="M34 130 L67 108 L100 130Z" fill="#7b4a2e"/>
+<rect x="60" y="150" width="16" height="18" fill="#3a2a1c"/>
+<rect x="64" y="168" width="8" height="150" fill="#5a6066"/><rect x="62" y="310" width="12" height="16" fill="#3e4448"/>
+<path d="M94 160 H118 V188 H150" stroke="#5a6066" stroke-width="7" fill="none"/>
+<path d="M150 188 h8" stroke="#7fb3c4" stroke-width="5"/></g>
+<path d="M500 184 Q540 196 600 184 V200 H500Z" fill="url(#wat)"/>
+<path d="M496 184 L500 200" stroke="#6e5236" stroke-width="4"/>
+<g class="lb">
+<text x="18" y="84">Shallow tubewell</text><text x="18" y="100">and pump</text>
+<text x="96" y="214">Field channel</text>
+<text x="300" y="126">Standing water</text>
+<text x="420" y="224">Bund</text>
+<text x="230" y="226">Puddled soil</text>
+<text x="230" y="276">Subsoil</text>
+<text x="380" y="330">Groundwater</text>
+<text x="520" y="222">Canal</text>
+</g>
+<path d="M352 132 L352 184" stroke="#fff" stroke-width="1.2"/><path d="M462 210 L480 192" stroke="#fff" stroke-width="1.2"/>
+</svg><figcaption>From water source to rice field: the system students must map first.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li class="on" aria-current="step"><b>M1</b>Agriculture understanding</li><li><a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener"><b>M2</b>Descriptive statistics</a></li><li><a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener"><b>M3</b>Diagnostic analytics</a></li><li><a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener"><b>M4</b>Predictive analytics</a></li><li><a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener"><b>M5</b>Agentic AI</a></li><li><a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener"><b>M6</b>RAG</a></li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#1-problem-statement">Problem</a><a href="#2-goal-of-module-1">Goal of Module 1</a><a href="#3-understand-the-agricultural-system-behind-the-problem">Understand the agricultural system behind the problem</a><a href="#4-investigate-the-problem-in-the-selected-locality">Investigate the problem in the selected locality</a><a href="#5-suggested-student-investigation-activities">Suggested student investigation activities</a><a href="#6-required-student-markdown-artifacts">Required student Markdown artifacts</a><a href="#7-starter-references-and-learning-resources">Starter references and learning resources</a><a href="#8-module-1-completion-criteria">Module 1 completion criteria</a></div></nav>
+<main class="band"><div class="wrap">
+<article><h2 id="1-problem-statement">1. Problem statement</h2>
+<p>Research in Nepal's Terai has documented delays in supplementary irrigation for monsoon-season rice. Farmers can face delays after deciding to irrigate because of limited pump or tubewell availability, queues, rental costs, maintenance, electricity supply, and coordination with other water users. When monsoon rainfall is insufficient, delayed irrigation can expose rice crops to water stress and affect productivity.</p>
+<p><strong>The problem to investigate:</strong> How do rice farmers in the selected Terai locality decide when to irrigate, obtain irrigation water, and manage delays when monsoon rainfall is insufficient?</p>
+<p>This documented challenge provides the starting point for the project. Students must investigate how it applies to their selected locality rather than assume that all farmers experience the same conditions.</p>
+<h2 id="2-goal-of-module-1">2. Goal of Module 1</h2>
+<p>Understand the rice-farming system in Nepal's Terai well enough to explain the irrigation problem from an agricultural perspective.</p>
+<p>By the end of this module, students should be able to:</p>
+<ul>
+<li>Explain how rice is cultivated in their selected locality.</li>
+<li>Describe rice growth stages and how crop water needs change.</li>
+<li>Explain how soil, water, rainfall, and the rice plant interact.</li>
+<li>Trace how irrigation water reaches the field.</li>
+<li>Describe how farmers decide when and how much to irrigate.</li>
+<li>Identify the people, resources, practices, and constraints involved.</li>
+<li>Investigate the local irrigation challenge using evidence.</li>
+<li>Formulate a specific problem for further analysis.</li>
+</ul>
+<p><strong>This is an agriculture-learning module, not an AI or programming module.</strong> Do not begin by selecting sensors, machine-learning models, LLMs, dashboards, or automation equipment. First understand the farming system and the actual agricultural need.</p>
+<hr />
+<h2 id="3-understand-the-agricultural-system-behind-the-problem">3. Understand the agricultural system behind the problem</h2>
+<p>To investigate irrigation delays meaningfully, first understand the rice crop, its growing environment, and the way farming and irrigation operate in the selected Terai locality.</p>
+<h3 id="3-1-rice-farming-in-nepal-s-terai">3.1 Rice farming in Nepal's Terai</h3>
+<p>Explore the agricultural setting in which the problem occurs.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>Where is the selected Terai district or locality, and what are its main agricultural characteristics?</li>
+<li>Why is rice an important crop in this area?</li>
+<li>What are the main rice-growing seasons?</li>
+<li>What is the local crop calendar: land preparation, nursery, transplanting or direct seeding, crop growth, and harvesting?</li>
+<li>Which rice varieties are grown?</li>
+<li>What are the typical weather and rainfall patterns during the rice season?</li>
+<li>What types of farms and farming practices are common?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A short profile of rice farming in the selected locality, including a crop calendar.</p>
+<h3 id="3-2-rice-plant-and-growth-stages">3.2 Rice plant and growth stages</h3>
+<p>Understand how rice develops and how its needs change during the growing season.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>What are the main growth stages of rice?</li>
+<li>What happens during germination, seedling development, tillering, panicle initiation, flowering, grain filling, and maturity?</li>
+<li>At which stages is water particularly important?</li>
+<li>How can water shortage affect plant growth, flowering, grain formation, and yield?</li>
+<li>Can excessive or stagnant water also create problems?</li>
+<li>Do different rice varieties or growth stages have different water-management needs?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A simple rice growth-stage diagram or table explaining the stages and relevant water-management considerations. Use credible agricultural sources; do not invent thresholds.</p>
+<h3 id="3-3-soil-water-and-the-crop">3.3 Soil, water, and the crop</h3>
+<p>Understand how soil conditions and water movement affect rice growth and field water availability.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>What soil types are found in the selected study area?</li>
+<li>What do soil texture and soil structure mean?</li>
+<li>How do sandy, loamy, and clayey soils differ in water retention and drainage?</li>
+<li>What are infiltration, percolation, drainage, and water-holding capacity?</li>
+<li>What is the difference between soil moisture and standing water in a rice field?</li>
+<li>How do field level, bunds, cracks, and drainage affect water retention?</li>
+<li>How do rainfall, evaporation, and soil conditions influence water availability to the crop?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A simple explanation or diagram showing the relationship between soil, water, and rice plants in a paddy field.</p>
+<h3 id="3-4-irrigation-sources-and-infrastructure">3.4 Irrigation sources and infrastructure</h3>
+<p>Understand how water reaches a rice field and how irrigation is organised.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>What are the sources of irrigation water in the selected locality: rainfall, rivers, canals, shallow tubewells, deep tubewells, ponds, or other sources?</li>
+<li>What is the difference between surface-water and groundwater irrigation?</li>
+<li>How do canals, pumps, tubewells, pipes, and field channels work?</li>
+<li>How is water lifted, transported, shared, and distributed?</li>
+<li>What irrigation methods are used?</li>
+<li>Who owns, operates, rents, or maintains irrigation equipment?</li>
+<li>How are irrigation turns and water-sharing arrangements organised?</li>
+<li>What costs and practical constraints are involved?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A diagram showing the local irrigation pathway, from water source to rice field, including people and infrastructure.</p>
+<h3 id="3-5-farmer-irrigation-practices-and-decisions">3.5 Farmer irrigation practices and decisions</h3>
+<p>Understand how farmers recognise crop water needs and decide what to do.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>How do farmers recognise that their rice fields need water?</li>
+<li>Do they consider rainfall, soil condition, field water level, crop appearance, growth stage, or experience?</li>
+<li>How do they decide when to irrigate?</li>
+<li>How do they decide how much water to apply and how long to irrigate?</li>
+<li>How do farmers respond when monsoon rainfall is delayed or stops temporarily?</li>
+<li>What happens if water is not available when needed?</li>
+<li>How do pump rental, fuel, electricity, labour, maintenance, and water-sharing affect decisions?</li>
+<li>What traditional knowledge and local practices help farmers manage water?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A description or flowchart of how a farmer makes and carries out an irrigation decision.</p>
+<h3 id="3-6-the-wider-rice-farming-system">3.6 The wider rice-farming system</h3>
+<p>Understand how irrigation interacts with the other parts of agricultural production.</p>
+<p class="lbl">Guiding questions</p>
+<ul>
+<li>How are land preparation, seeds, fertiliser, weeds, pests, diseases, irrigation, and harvesting related?</li>
+<li>How can water management affect nutrient availability and crop health?</li>
+<li>How do labour, farm size, land ownership, costs, and access to equipment influence farm management?</li>
+<li>Who participates in rice production and irrigation management?</li>
+<li>How do farmers, pump owners, water-user groups, cooperatives, agricultural technicians, and local authorities interact?</li>
+<li>What happens to the farm when irrigation is delayed, insufficient, or excessive?</li>
+</ul>
+<p class="out"><strong>Expected student output:</strong> A simple agricultural-system map showing the crop, soil, water, weather, farm activities, resources, and stakeholders and how they interact.</p>
+<hr />
+<h2 id="4-investigate-the-problem-in-the-selected-locality">4. Investigate the problem in the selected locality</h2>
+<p>After understanding the agricultural system, investigate the documented irrigation challenge in a specific place. Use the eight dimensions below to organise research, field observation, farmer interviews, and document review.</p>
+<h3 id="4-1-agricultural-context">4.1 Agricultural context</h3>
+<ul>
+<li>Which district, municipality, and farming community are being studied?</li>
+<li>Which rice season and varieties are relevant?</li>
+<li>What are the local crop calendar, rainfall pattern, and farming conditions?</li>
+<li>What local features influence rice cultivation and irrigation?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Local agricultural context profile.</p>
+<h3 id="4-2-agricultural-system">4.2 Agricultural system</h3>
+<ul>
+<li>How is rice cultivated in the selected locality?</li>
+<li>What are the stages of production?</li>
+<li>What are the water sources and irrigation methods?</li>
+<li>How does water reach and move through the fields?</li>
+<li>What land, labour, equipment, and other resources are required?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Local rice-farming and irrigation system map.</p>
+<h3 id="4-3-problem-characteristics">4.3 Problem characteristics</h3>
+<ul>
+<li>What specific irrigation difficulty is experienced?</li>
+<li>Does it concern irrigation timing, water access, water quantity, distribution, or cost?</li>
+<li>When and where does it occur?</li>
+<li>Which farmers and crop stages are affected?</li>
+<li>What are the observed consequences?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Evidence-based description of the problem.</p>
+<h3 id="4-4-causes-and-contributing-factors">4.4 Causes and contributing factors</h3>
+<p>Investigate possible influences:</p>
+<ul>
+<li>Rainfall and weather variability.</li>
+<li>Soil type, water retention, and drainage.</li>
+<li>Crop variety and growth stage.</li>
+<li>Water-source availability.</li>
+<li>Canal, pump, and tubewell access.</li>
+<li>Electricity, fuel, rental, and maintenance costs.</li>
+<li>Labour, farm size, and coordination among water users.</li>
+</ul>
+<p>Which factors are supported by evidence, and which remain hypotheses?</p>
+<p class="out"><strong>Expected output:</strong> Cause-and-factor table showing evidence and uncertainty. Do not infer causation from correlation alone.</p>
+<h3 id="4-5-stakeholders">4.5 Stakeholders</h3>
+<ul>
+<li>Who makes irrigation decisions?</li>
+<li>Who owns, rents, operates, or maintains pumps and tubewells?</li>
+<li>Who manages canal or shared water?</li>
+<li>What roles do farmers' groups, water-user associations, cooperatives, extension workers, and local authorities play?</li>
+<li>Who experiences the greatest difficulties and costs?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Stakeholder map with roles, needs, and constraints.</p>
+<h3 id="4-6-existing-practices">4.6 Existing practices</h3>
+<ul>
+<li>How do farmers currently decide when and how much to irrigate?</li>
+<li>What traditional knowledge and methods do they use?</li>
+<li>How do they arrange water and equipment?</li>
+<li>What works well?</li>
+<li>What limitations do they experience?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Description of current irrigation practices, strengths, and limitations.</p>
+<h3 id="4-7-evidence-and-data">4.7 Evidence and data</h3>
+<ul>
+<li>What local studies, reports, statistics, observations, or farmer records are available?</li>
+<li>Is there information about rainfall, irrigation frequency, waiting time, water use, soil, crop condition, yield, or cost?</li>
+<li>Who collected the information, where, and when?</li>
+<li>What are its limitations and gaps?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Evidence and data inventory, with source, location, period, relevance, and limitations.</p>
+<h3 id="4-8-knowledge-gaps">4.8 Knowledge gaps</h3>
+<ul>
+<li>What is still unknown about local rice farming and irrigation?</li>
+<li>What information is missing about crop water needs, soil, rainfall, and water access?</li>
+<li>What further questions should be asked of farmers and agricultural experts?</li>
+<li>What needs to be observed or measured?</li>
+</ul>
+<p class="out"><strong>Expected output:</strong> Prioritised knowledge-gap register.</p>
+<hr />
+<h2 id="5-suggested-student-investigation-activities">5. Suggested student investigation activities</h2>
+<ol>
+<li>Select a specific rice-growing locality in Nepal's Terai.</li>
+<li>Study the rice crop calendar and growth stages.</li>
+<li>Learn about local soil, rainfall, water sources, and irrigation methods.</li>
+<li>Draw the rice-farming and irrigation system.</li>
+<li>Review Nepal-specific research and official agricultural information.</li>
+<li>Where feasible, observe a farm and speak with farmers or agricultural experts.</li>
+<li>Record examples of irrigation decisions, water access, and delays.</li>
+<li>Compare local findings with published evidence.</li>
+<li>Separate verified facts, stakeholder reports, hypotheses, assumptions, and unknowns.</li>
+<li>Formulate a specific local problem based on the investigation.</li>
+</ol>
+<h3 id="suggested-farmer-and-expert-interview-questions">Suggested farmer and expert interview questions</h3>
+<ul>
+<li>What rice varieties do you grow, and when do you plant and harvest them?</li>
+<li>How do you know when your rice field needs water?</li>
+<li>What are your sources of irrigation water?</li>
+<li>How does water reach your field?</li>
+<li>Do you own, rent, or share a pump or tubewell?</li>
+<li>What happens when rainfall stops or irrigation water is unavailable?</li>
+<li>What causes delays in getting water?</li>
+<li>How do irrigation costs, labour, and maintenance affect your decisions?</li>
+<li>What happens to the crop when irrigation is delayed?</li>
+<li>What knowledge or information would help you manage irrigation?</li>
+</ul>
+<p>Ask neutral questions. Obtain consent, protect personal information, and do not treat one interview as representative of all farmers.</p>
+<hr />
+<h2 id="6-required-student-markdown-artifacts">6. Required student Markdown artifacts</h2>
+<p>Create these files in the group's repository:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>File</th>
+<th>Expected content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Problem_Statement.md</code></td>
+<td>Documented challenge, selected locality, affected farmers, evidence, significance, and scope.</td>
+</tr>
+<tr>
+<td><code>Agricultural_Context.md</code></td>
+<td>Terai location, rice season, crop calendar, and farming context.</td>
+</tr>
+<tr>
+<td><code>Rice_Growth_Stages.md</code></td>
+<td>Rice development stages and changing crop needs.</td>
+</tr>
+<tr>
+<td><code>Soil_Water_Crop.md</code></td>
+<td>Soil properties, water movement, and crop-water relationships.</td>
+</tr>
+<tr>
+<td><code>Irrigation_System.md</code></td>
+<td>Water sources, infrastructure, irrigation methods, and water distribution.</td>
+</tr>
+<tr>
+<td><code>Farmer_Irrigation_Practices.md</code></td>
+<td>How farmers decide, schedule, and carry out irrigation.</td>
+</tr>
+<tr>
+<td><code>Agricultural_System_Map.md</code></td>
+<td>Relationships among crop, soil, water, weather, farm activities, and stakeholders.</td>
+</tr>
+<tr>
+<td><code>Problem_Characteristics.md</code></td>
+<td>Where, when, how, and for whom the problem occurs.</td>
+</tr>
+<tr>
+<td><code>Causes_and_Factors.md</code></td>
+<td>Possible causes, supporting evidence, and uncertainty.</td>
+</tr>
+<tr>
+<td><code>Stakeholder_Analysis.md</code></td>
+<td>Stakeholders, roles, needs, and constraints.</td>
+</tr>
+<tr>
+<td><code>Existing_Practices.md</code></td>
+<td>Current practices, strengths, and limitations.</td>
+</tr>
+<tr>
+<td><code>Evidence_and_Data.md</code></td>
+<td>Research, observations, reports, data sources, and limitations.</td>
+</tr>
+<tr>
+<td><code>Knowledge_Gaps.md</code></td>
+<td>Unanswered questions and further investigation required.</td>
+</tr>
+<tr>
+<td><code>References.md</code></td>
+<td>Traceable references and working links.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use clear headings, concise explanations, diagrams or tables where useful, and citations close to the claims they support. Do not invent observations, measurements, or references.</p>
+<hr />
+<h2 id="7-starter-references-and-learning-resources">7. Starter references and learning resources</h2>
+<h3 id="nepal-specific-research-and-reports">Nepal-specific research and reports</h3>
+<ol>
+<li>
+<p><strong>Urfels, A. et al. (2020). Drivers of groundwater utilization in water-limited rice production systems in Nepal.</strong> <em>Water International</em>, 45(1), 39–59. Useful for understanding supplementary irrigation, tubewell access, pump rental, queues, maintenance, electricity, and farmer decisions in Rupandehi, Banke, and Kailali.
+   - https://pmc.ncbi.nlm.nih.gov/articles/PMC7077347/
+   - https://doi.org/10.1080/02508060.2019.1708172</p>
+</li>
+<li>
+<p><strong>World Bank (2022). Nepal Country Climate and Development Report.</strong> National context on climate, water, agriculture, and irrigation.
+   - https://www.climatenepal.org.np/sites/default/files/doc_resources/Country%20Climate%20and%20Development%20Report-WB-2022.pdf</p>
+</li>
+<li>
+<p><strong>Integrated assessment of irrigation and agriculture management challenges in Nepal (2024).</strong> Household-level irrigation and agricultural management challenges in selected irrigation systems.
+   - https://pmc.ncbi.nlm.nih.gov/articles/PMC11064071/</p>
+</li>
+<li>
+<p><strong>Alternate wetting and drying irrigation in lowland rice in Nepal.</strong> Research on irrigation management and water use in Nepalese rice systems.
+   - https://pubmed.ncbi.nlm.nih.gov/27610231/</p>
+</li>
+<li>
+<p><strong>Impact of irrigation pump ownership on farm productivity in rice-wheat cropping systems of Nepal Terai (2025).</strong>
+   - https://www.sciencedirect.com/science/article/pii/S221242842500009X</p>
+</li>
+</ol>
+<h3 id="agricultural-learning-references">Agricultural learning references</h3>
+<ul>
+<li><strong>FAO — Crop Evapotranspiration, Irrigation and Drainage Paper 56:</strong> Crop water requirements, crop growth stages, and evapotranspiration.</li>
+<li><a href="https://www.fao.org/4/X0490E/X0490E00.htm" target="_blank" rel="noopener">https://www.fao.org/4/X0490E/X0490E00.htm</a></li>
+<li><strong>FAO AQUASTAT:</strong> Water resources and irrigation information.</li>
+<li><a href="https://www.fao.org/aquastat/" target="_blank" rel="noopener">https://www.fao.org/aquastat/</a></li>
+<li><strong>FAO — Chapter 8: ETc under Soil Water Stress Conditions:</strong> Soil-water depletion and crop water stress.</li>
+<li><a href="https://www.fao.org/4/x0490e/x0490e0e.htm" target="_blank" rel="noopener">https://www.fao.org/4/x0490e/x0490e0e.htm</a></li>
+</ul>
+<h3 id="nepal-official-information-sources">Nepal official information sources</h3>
+<ul>
+<li>Ministry of Agriculture and Livestock Development: https://moald.gov.np/</li>
+<li>Department of Agriculture: https://doanepal.gov.np/</li>
+<li>Department of Hydrology and Meteorology: https://www.dhm.gov.np/</li>
+<li>Department of Water Resources and Irrigation: https://dwri.gov.np/</li>
+<li>National Statistics Office: https://nsonepal.gov.np/</li>
+</ul>
+<p>Students must seek crop- and locality-specific sources. National or international guidance provides context but does not replace local evidence.</p>
+<hr />
+<h2 id="8-module-1-completion-criteria">8. Module 1 completion criteria</h2>
+<p>By the end of Module 1, every student should be able to explain:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>How rice is cultivated in the selected Terai locality.</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>The main rice growth stages and how crop needs change.</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>How soil, water, rainfall, and the rice plant interact.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Where irrigation water comes from and how it reaches the field.</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>How farmers currently decide when and how much to irrigate.</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>The roles of pumps, tubewells, canals, costs, labour, and water sharing.</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>The stakeholders involved in rice farming and irrigation.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>The documented irrigation challenge in the selected locality.</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>What evidence supports the problem and what remains unknown.</span></label></li>
+</ul>
+<p class="out"><strong>Final Module 1 outcome:</strong> The group can explain and map the local rice-farming and irrigation system, describe the irrigation challenge in its agricultural context, and formulate a specific problem supported by credible references and local evidence where available.</p>
+<p class="out"><strong>Gate to Module 2:</strong> Students understand the agricultural system well enough to identify which information and measurements are needed to describe how irrigation currently works.
+<strong>Remember:</strong> Module 1 is successful when students understand the agriculture—not when they have selected an AI model, sensor, or software framework.</p></article>
+<aside>
+<div class="card"><h4>Completion checklist</h4><p>Tick items as your group can explain them. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 9</div>
+<p style="margin-top:10px"><a href="#8-module-1-completion-criteria">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>Gate to Module 2</h4><p>Students understand the agricultural system well enough to identify which information and measurements are needed to describe how irrigation currently works.</p></div>
+
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 1 of 6</span><span><a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener">Module 2</a> · <a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener">Module 3</a> · <a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener">Module 4</a> · <a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener">Module 5</a> · <a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener">Module 6</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 6 Retrieval-augmented generation</title>
+<meta name="claude:search" content="A student workshop guide for Module 6 of a Smart Irrigation course: building a retrieval-augmented generation (RAG) system over agricultural documents. Six tasks cover document loading, chunking, embeddings with Sentence Transformers, FAISS retrieval, connecting a language model and evaluating answers, with a suggested stack, a repository layout, a final demonstration and success criteria. It opens with a RAG pipeline diagram. Also a syllabus, lab or course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="6">
+<header class="band"><div class="wrap">
+<div><p class="kick">Workshop · Smart Irrigation in Nepal's Terai</p><h1>Module 6: Retrieval-augmented generation</h1><p class="lead">Build an agricultural RAG system: load your group's documents, chunk and embed them, retrieve relevant passages, and have a language model answer with supporting sources, ready to become a tool for your Smart Irrigation Agent.</p>
+<p class="q"><b>Your challenge</b>Build an AI assistant that can search your group's agricultural documents, retrieve relevant information, and use it to answer questions with supporting sources.</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Diagram of a RAG pipeline: documents are split into chunks, embedded and stored in a vector store; a user question is embedded, matching chunks are retrieved, and a language model writes an answer that cites its sources">
+<text x="40" y="32" class="lb">1. Build the knowledge base (once)</text>
+<g fill="#2c6a3e"><rect x="40" y="48" width="112" height="64" rx="8"/><rect x="176" y="48" width="112" height="64" rx="8"/><rect x="312" y="48" width="112" height="64" rx="8"/><rect x="448" y="48" width="112" height="64" rx="8"/></g>
+<g fill="#e6efe6"><path d="M56 60 h22 l8 8 v32 h-30Z"/><path d="M66 64 h22 l8 8 v32 h-30Z" opacity=".7"/></g>
+<g fill="#e6efe6"><rect x="196" y="60" width="30" height="10" rx="2"/><rect x="196" y="74" width="30" height="10" rx="2"/><rect x="196" y="88" width="30" height="10" rx="2"/></g>
+<g fill="#f2b705"><rect x="326" y="62" width="6" height="34"/><rect x="336" y="72" width="6" height="24"/><rect x="346" y="58" width="6" height="38"/><rect x="356" y="80" width="6" height="16"/></g>
+<g fill="#e6efe6"><ellipse cx="482" cy="64" rx="18" ry="6"/><path d="M464 64 v28 a18 6 0 0 0 36 0 v-28" opacity=".85"/></g>
+<g class="lb"><text x="110" y="76">Docs</text><text x="236" y="76">Chunks</text><text x="368" y="76">Vectors</text><text x="508" y="76">Store</text></g>
+<g class="lbs"><text x="110" y="96">.md, .txt</text><text x="236" y="96">+ source</text><text x="368" y="96">embed</text><text x="508" y="96">FAISS</text></g>
+<g stroke="#e6efe6" stroke-width="2" fill="#e6efe6"><path d="M154 80 h18"/><path d="M290 80 h18"/><path d="M426 80 h18"/></g>
+<path d="M504 114 V136 H300 V176" stroke="#f2b705" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+<text x="40" y="160" class="lb">2. Answer a question (every time)</text>
+<rect x="40" y="180" width="150" height="56" rx="8" fill="#e6efe6"/>
+<text x="54" y="204" class="lbd">User question</text><text x="54" y="224" fill="#14211a" style="font:italic 13px Figtree,sans-serif">“Why the delays?”</text>
+<path d="M192 208 h30" stroke="#e6efe6" stroke-width="2"/>
+<rect x="226" y="180" width="150" height="56" rx="8" fill="#2c6a3e"/>
+<text x="240" y="204" class="lb">Embed + search</text><text x="240" y="224" class="lbs">top matches</text>
+<path d="M378 208 h68" stroke="#f2b705" stroke-width="2.5"/>
+<text x="384" y="200" class="lbs">retrieved</text>
+<rect x="448" y="180" width="112" height="56" rx="8" fill="#2c6a3e"/>
+<text x="462" y="204" class="lb">Language</text><text x="462" y="222" class="lb">model</text>
+<path d="M504 238 v24" stroke="#e6efe6" stroke-width="2"/>
+<rect x="226" y="266" width="334" height="56" rx="8" fill="#f2b705"/>
+<text x="242" y="290" class="lbd">Grounded answer</text>
+<text x="242" y="310" fill="#14211a" style="font:600 13px Figtree,sans-serif">Sources: paper_notes.md · findings.md</text>
+<text x="40" y="290" class="lbs">or: “The documents</text><text x="40" y="308" class="lbs">do not say.”</text>
+<text x="40" y="348" class="lbs">Every answer should trace back to retrieved text. Illustration only</text>
+</svg><figcaption>Retrieve first, then generate: the answer must point back to its sources.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener"><b>M1</b>Agriculture understanding</a></li><li><a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener"><b>M2</b>Descriptive statistics</a></li><li><a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener"><b>M3</b>Diagnostic analytics</a></li><li><a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener"><b>M4</b>Predictive analytics</a></li><li><a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener"><b>M5</b>Agentic AI</a></li><li class="on" aria-current="step"><b>M6</b>RAG</li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#workshop-challenge">Workshop challenge</a><a href="#1-your-goal">Your goal</a><a href="#2-what-you-will-build">What you will build</a><a href="#3-workshop-implementation-tasks">Tasks</a><a href="#4-suggested-technology-stack">Tech stack</a><a href="#5-what-is-provided-and-what-you-must-implement">Provided vs. yours</a><a href="#6-final-workshop-demonstration">Final demo</a><a href="#7-expected-github-repository-structure">Repository</a><a href="#8-success-criteria">Success criteria</a><a href="#9-bringing-it-together-connect-rag-to-your-smart-irrigation-agent">Bringing it together</a></div></nav>
+<main class="band"><div class="wrap">
+<article><h2 id="workshop-challenge">Workshop challenge</h2>
+<p>In Module 4, you used data to estimate what may happen in an agricultural situation. In Module 5, you built a Smart Irrigation Agent that plans an irrigation assessment and uses tools built from your earlier work. But a prediction, or an agent that depends on knowledge written into its prompts, code, and predefined tools, may not answer the questions that farmers and agricultural extension officers ask.</p>
+<p>Imagine that your group's predictive model indicates a high risk of irrigation delay. An agricultural extension officer asks:</p>
+<ul>
+<li>What evidence do we have about irrigation delays in this area?</li>
+<li>What have previous studies found under similar conditions?</li>
+<li>Which agricultural factors are relevant?</li>
+<li>Which sources support the information in the answer?</li>
+<li>What should we not conclude from the available evidence?</li>
+</ul>
+<p>Your model's prediction does not automatically give an AI system access to your group's research papers, reports, field observations, and analytical findings.</p>
+<p><strong>Your challenge is to build an AI assistant that can search your group's agricultural documents, retrieve relevant information, and use that information to answer questions with supporting sources.</strong></p>
+<p>The 78% risk sometimes used in this activity is only a hypothetical example, not a real prediction or research finding.</p>
+<hr />
+<h2 id="1-your-goal">1. Your goal</h2>
+<p>Build and demonstrate a basic Retrieval-Augmented Generation (RAG) system for your group's agricultural problem.</p>
+<p>When a user asks a question, your system should:</p>
+<ol>
+<li>Read information from a collection of agricultural documents.</li>
+<li>Divide long documents into smaller text sections.</li>
+<li>Convert those sections into numerical embeddings.</li>
+<li>Store the embeddings so they can be searched.</li>
+<li>Retrieve relevant sections for a user's question.</li>
+<li>Provide the retrieved information to a language model.</li>
+<li>Generate an answer grounded in the retrieved information.</li>
+<li>Show the source documents used to produce the answer.</li>
+</ol>
+<p><strong>The objective is not simply to build a chatbot. It is to build a knowledge-grounded question-answering system.</strong></p>
+<h2 id="2-what-you-will-build">2. What you will build</h2>
+<p>Your RAG system will follow this pipeline:</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Agricultural Documents
+        |
+        v
+Document Loading
+        |
+        v
+Text Chunking
+        |
+        v
+Embedding Generation
+        |
+        v
+Vector Store
+        |
+        v
+User Question
+        |
+        v
+Question Embedding
+        |
+        v
+Similarity Search / Retrieval
+        |
+        v
+Retrieved Text + User Question
+        |
+        v
+Language Model
+        |
+        v
+Grounded Answer + Source References
+</code></pre></div>
+<hr />
+<h2 id="3-workshop-implementation-tasks">3. Workshop implementation tasks</h2>
+<p>Complete the tasks in sequence. Each task has an implementation checkpoint. Demonstrate that the checkpoint works before moving to the next task.</p>
+<h3 id="task-1-load-agricultural-documents">Task 1 — Load agricultural documents</h3>
+<p><strong>Problem:</strong> Your group has useful agricultural knowledge in different files. How can a Python program read these documents?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Create a folder named <code>documents/</code>.</li>
+<li>Add at least five relevant documents. Use your group's Markdown files, research summaries, reports, or text documents.</li>
+<li>Write a Python program to load Markdown and text files.</li>
+<li>Extract the text from each document.</li>
+<li>Retain the document name and other useful source information.</li>
+</ol>
+<p><strong>Implementation file:</strong> <code>load_documents.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>Your program finds the documents.</li>
+<li>It extracts and displays their text.</li>
+<li>It identifies which document each text came from.</li>
+</ul>
+<p><strong>Record your work in:</strong> <code>Task1_Document_Loading.md</code></p>
+<h3 id="task-2-split-documents-into-chunks">Task 2 — Split documents into chunks</h3>
+<p><strong>Problem:</strong> A research paper or long report may contain more information than is useful to retrieve as one piece. How can you divide it into manageable sections without losing important context?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Take the text extracted in Task 1.</li>
+<li>Divide it into smaller text sections called <em>chunks</em>.</li>
+<li>Experiment with different chunk sizes.</li>
+<li>Try overlapping chunks.</li>
+<li>Preserve the original document name and source information for every chunk.</li>
+</ol>
+<p><strong>Implementation file:</strong> <code>chunk_documents.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>Your program produces multiple chunks from a document.</li>
+<li>You can display at least five chunks.</li>
+<li>Every chunk can be traced to its source document.</li>
+<li>You can compare the results of different chunk sizes.</li>
+</ul>
+<p><strong>Record your work in:</strong> <code>Task2_Chunking.md</code></p>
+<h3 id="task-3-generate-embeddings">Task 3 — Generate embeddings</h3>
+<p><strong>Problem:</strong> A user may ask a question using different words from those used in a document. How can a computer find text with a similar meaning?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Select a pretrained text-embedding model.</li>
+<li>Convert each chunk into a numerical vector.</li>
+<li>Convert a sample user question into a vector.</li>
+<li>Inspect the dimensions of the generated vectors.</li>
+<li>Compare the similarity of related and unrelated text.</li>
+</ol>
+<p><strong>Suggested starting model:</strong> <code>sentence-transformers/all-MiniLM-L6-v2</code></p>
+<p><strong>Implementation file:</strong> <code>create_embeddings.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>Your program generates embeddings for document chunks.</li>
+<li>It generates an embedding for a question.</li>
+<li>It compares at least two text examples and discusses the similarity results.</li>
+</ul>
+<p><strong>Record your work in:</strong> <code>Task3_Embeddings.md</code></p>
+<h3 id="task-4-store-and-retrieve-relevant-information">Task 4 — Store and retrieve relevant information</h3>
+<p><strong>Problem:</strong> Your documents are now represented by vectors. How can the system find the most relevant information when a user asks a question?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Select a vector store, such as FAISS.</li>
+<li>Store the document embeddings.</li>
+<li>Store or associate each vector with its original text and source metadata.</li>
+<li>Convert a user's question into an embedding.</li>
+<li>Search for the most relevant chunks.</li>
+<li>Display the retrieved text and its source.</li>
+</ol>
+<p><strong>Implementation file:</strong> <code>retrieve_documents.py</code></p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>Your system stores and searches document embeddings.</li>
+<li>You can ask at least three different questions.</li>
+<li>It retrieves relevant passages and displays their source documents.</li>
+<li>You can inspect the retrieved passages before generating an answer.</li>
+</ul>
+<p><strong>Record your work in:</strong> <code>Task4_Retrieval.md</code></p>
+<h3 id="task-5-connect-the-language-model-and-complete-the-rag-pipeline">Task 5 — Connect the language model and complete the RAG pipeline</h3>
+<p><strong>Problem:</strong> Your system can retrieve relevant information, but how can it use that information to answer the user's question?</p>
+<p class="lbl">Your work:</p>
+<ol>
+<li>Connect to an available language model.</li>
+<li>Construct a prompt containing the user's question and the retrieved text.</li>
+<li>Instruct the model to answer using the supplied context.</li>
+<li>Ask it to acknowledge when the retrieved information is insufficient.</li>
+<li>Require source references in the answer.</li>
+<li>Display the answer and its supporting sources.</li>
+</ol>
+<p><strong>Implementation file:</strong> <code>rag_pipeline.py</code></p>
+<p><strong>Suggested LLM options:</strong> An available Ollama model running locally, or an approved hosted language-model API.</p>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>A user can enter an agricultural question.</li>
+<li>Your system retrieves relevant passages.</li>
+<li>The language model receives those passages as context.</li>
+<li>The generated answer is supported by the retrieved information.</li>
+<li>The answer identifies its source documents.</li>
+</ul>
+<p><strong>Record your work in:</strong> <code>Task5_RAG_Pipeline.md</code></p>
+<h3 id="task-6-test-and-evaluate-your-rag-system">Task 6 — Test and evaluate your RAG system</h3>
+<p><strong>Problem:</strong> A system that produces fluent answers is not necessarily retrieving the right information or answering correctly.</p>
+<p>Test your system using these question types:</p>
+<ol>
+<li><strong>Direct question:</strong> The answer is clearly available in one document.</li>
+<li><strong>Multi-document question:</strong> The answer requires information from more than one document.</li>
+<li><strong>Different wording:</strong> The question uses different words from the source.</li>
+<li><strong>Missing information:</strong> The knowledge base does not contain the answer.</li>
+<li><strong>False assumption:</strong> The question includes an assumption that the documents do not support.</li>
+<li><strong>Specific evidence:</strong> The question asks for a number, date, location, or comparison.</li>
+</ol>
+<p>For each test, record:</p>
+<ul>
+<li>User question.</li>
+<li>Retrieved passages.</li>
+<li>Retrieved source documents.</li>
+<li>Generated answer.</li>
+<li>Whether the retrieved information was relevant.</li>
+<li>Whether the answer was supported by the sources.</li>
+<li>Errors or limitations observed.</li>
+</ul>
+<p class="lbl">Implementation / evaluation files:</p>
+<ul>
+<li><code>rag_evaluation.csv</code></li>
+<li><code>Task6_Evaluation_Findings.md</code></li>
+</ul>
+<p class="lbl">Checkpoint — demonstrate that:</p>
+<ul>
+<li>The system can retrieve relevant evidence for answerable questions.</li>
+<li>It does not invent unsupported numbers or findings.</li>
+<li>It acknowledges when information is missing or insufficient.</li>
+<li>You can identify at least one retrieval or answer-generation limitation.</li>
+</ul>
+<hr />
+<h2 id="4-suggested-technology-stack">4. Suggested technology stack</h2>
+<p>Use a simple stack so that you can focus on implementing and understanding the RAG pipeline.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Component</th>
+<th>Suggested technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programming language</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>Initial document formats</td>
+<td>Markdown and TXT</td>
+</tr>
+<tr>
+<td>Embedding model</td>
+<td>Sentence Transformers — <code>all-MiniLM-L6-v2</code></td>
+</tr>
+<tr>
+<td>Vector store</td>
+<td>FAISS</td>
+</tr>
+<tr>
+<td>Language model</td>
+<td>Ollama local model or an approved API</td>
+</tr>
+<tr>
+<td>Initial interface</td>
+<td>Python command line</td>
+</tr>
+</tbody>
+</table></div>
+<p>You may use a framework such as LangChain if it helps, but you must be able to explain and demonstrate each stage of the pipeline. Do not hide the complete implementation inside a single prebuilt RAG function.</p>
+<hr />
+<h2 id="5-what-is-provided-and-what-you-must-implement">5. What is provided and what you must implement?</h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Provided guidance or resources</th>
+<th>Your implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agricultural problem and project documents</td>
+<td>Document loading</td>
+</tr>
+<tr>
+<td>Development environment instructions</td>
+<td>Text chunking</td>
+</tr>
+<tr>
+<td>Suggested embedding model</td>
+<td>Embedding generation</td>
+</tr>
+<tr>
+<td>Suggested vector store</td>
+<td>Vector storage and similarity search</td>
+</tr>
+<tr>
+<td>Example questions</td>
+<td>Retrieval</td>
+</tr>
+<tr>
+<td>LLM connection guidance</td>
+<td>Prompt construction and generation</td>
+</tr>
+<tr>
+<td>Evaluation criteria</td>
+<td>Testing and evaluation</td>
+</tr>
+</tbody>
+</table></div>
+<p>You may receive help with installation and troubleshooting. However, your group must implement the pipeline and understand what each component does.</p>
+<hr />
+<h2 id="6-final-workshop-demonstration">6. Final workshop demonstration</h2>
+<p>Present your working system as an agricultural knowledge assistant for an extension officer.</p>
+<p>Demonstrate this interaction:</p>
+<p class="lbl">User question</p>
+<blockquote>
+<p>What evidence do we have about irrigation delays in the districts investigated by our group?</p>
+</blockquote>
+<p class="lbl">Your system should show:</p>
+<ol>
+<li>The question entered by the user.</li>
+<li>The passages retrieved from the knowledge base.</li>
+<li>The source documents for those passages.</li>
+<li>The generated answer.</li>
+<li>The evidence supporting the answer.</li>
+</ol>
+<p>Also demonstrate one question that your knowledge base cannot answer. The system should acknowledge the limitation rather than invent an answer.</p>
+<p class="out"><strong>Final deliverable:</strong> A working RAG application, its source code, a small knowledge base, and an evaluation record.</p>
+<hr />
+<h2 id="7-expected-github-repository-structure">7. Expected GitHub repository structure</h2>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Module6_RAG/
+├── README.md
+├── documents/
+│   ├── agricultural_context.md
+│   ├── descriptive_findings.md
+│   ├── diagnostic_findings.md
+│   └── research_paper_notes.md
+├── load_documents.py
+├── chunk_documents.py
+├── create_embeddings.py
+├── retrieve_documents.py
+├── rag_pipeline.py
+├── rag_evaluation.csv
+├── Task1_Document_Loading.md
+├── Task2_Chunking.md
+├── Task3_Embeddings.md
+├── Task4_Retrieval.md
+├── Task5_RAG_Pipeline.md
+└── Task6_Evaluation_Findings.md
+</code></pre></div>
+<p>Adapt the file names and structure when necessary. Do not include private credentials, API keys, or secrets in your repository.</p>
+<p>Keep verified source documents separate from simulated examples and AI-generated material. Clearly label any simulated data. Preserve the original source details for research findings.</p>
+<hr />
+<h2 id="8-success-criteria">8. Success criteria</h2>
+<p>Your group has completed the workshop when you can demonstrate:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>The program loads agricultural documents.</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>The documents are divided into traceable chunks.</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>The system generates embeddings.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>The embeddings are stored and searched in a vector store.</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>A user question retrieves relevant passages.</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>An LLM generates an answer using retrieved context.</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>The answer includes supporting source references.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>The system acknowledges when evidence is insufficient.</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>Your group has tested and documented its limitations.</span></label></li>
+</ul>
+<p>A chatbot that simply answers questions is not the expected outcome. Your system must demonstrate the complete retrieval-and-generation process.</p>
+<hr />
+<h2 id="9-bringing-it-together-connect-rag-to-your-smart-irrigation-agent">9. Bringing it together — connect RAG to your Smart Irrigation Agent</h2>
+<p>Your RAG system can now retrieve traceable evidence from your group's documents. In Module 5, your Smart Irrigation Agent planned tasks and used tools, but it could only draw on the knowledge included in its prompts, code, or predefined tools.</p>
+<p>To bring the two together, expose your retrieval pipeline as one more tool the agent can call, for example <code>search_knowledge_base(question)</code>, which returns the retrieved passages and their source documents. The agent can then check relevant research, guidelines, and project findings before it recommends an irrigation step, and cite those sources in its recommendation.</p>
+<p>The same rules still apply: the agent must not invent evidence, must say when the knowledge base cannot answer a question, and must request human approval before any consequential action.</p>
+<p><strong>Module 5 — Agentic AI:</strong> How can AI work toward an agricultural goal using tools and actions?</p>
+<p><strong>Module 6 — RAG:</strong> How can the agent retrieve relevant, traceable knowledge to ground its responses?</p></article>
+<aside>
+<div class="card"><h4>Success criteria</h4><p>Tick each item your group can demonstrate. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 9</div>
+<p style="margin-top:10px"><a href="#8-success-criteria">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>Bringing it together</h4><p>Expose your retrieval pipeline as a tool, such as <code>search_knowledge_base(question)</code>, so your Module 5 agent can cite sources before it recommends an irrigation step.</p></div>
+<div class="card"><h4>Tasks</h4><ol class="subs"><li><a href="#task-1-load-agricultural-documents">Load agricultural documents</a></li><li><a href="#task-2-split-documents-into-chunks">Split documents into chunks</a></li><li><a href="#task-3-generate-embeddings">Generate embeddings</a></li><li><a href="#task-4-store-and-retrieve-relevant-information">Store and retrieve relevant information</a></li><li><a href="#task-5-connect-the-language-model-and-complete-the-rag-pipeline">Connect the language model and complete the RAG pipeline</a></li><li><a href="#task-6-test-and-evaluate-your-rag-system">Test and evaluate your RAG system</a></li></ol></div>
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 6 of 6</span><span><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener">Module 1</a> · <a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener">Module 2</a> · <a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener">Module 3</a> · <a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener">Module 4</a> · <a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener">Module 5</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>

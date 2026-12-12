@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 4 Predictive analytics</title>
+<meta name="claude:search" content="A student guide for Module 4 of a Smart Irrigation course: predictive analytics through regression, classification and time-series forecasting for irrigation requirements and water stress. It covers prediction targets, features, baselines, train and test splits, evaluation, the predictive knowledge base, required deliverables and a completion checklist. It opens with an annotated forecast chart with an uncertainty band. Also a syllabus or course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="4">
+<header class="band"><div class="wrap">
+<div><p class="kick">Smart Irrigation in Nepal's Terai</p><h1>Module 4: Predictive analytics</h1><p class="lead">Formulate prediction problems for irrigation requirements and water-stress conditions, choose regression, classification or time-series forecasting, and evaluate predictions on data the model has not seen.</p>
+<p class="q"><b>The problem to investigate</b>How can available historical and current agricultural information be used to predict future irrigation requirements or identify the likelihood of water-stress conditions in the selected study area?</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Illustration of a forecast: observed values up to the prediction time, then a forecast line inside an uncertainty band that widens further ahead, with training and test periods marked below">
+<text x="40" y="32" class="lb">Field water need over time</text>
+<line x1="40" y1="250" x2="570" y2="250" stroke="#e6efe6" stroke-width="1.5"/>
+<path d="M360 150 C400 140 440 120 480 128 S550 150 570 140 L570 238 C540 232 510 214 480 206 S400 182 360 160Z" fill="#f2b705" opacity=".25"/>
+<path d="M360 150 C400 140 440 120 480 128 S550 150 570 140" stroke="#f2b705" stroke-width="1.2" fill="none" opacity=".7"/>
+<path d="M40 190 C70 170 90 200 120 182 S170 140 200 160 S250 205 280 180 S330 140 360 155" stroke="#e6efe6" stroke-width="3" fill="none"/>
+<circle cx="40" cy="190" r="3.5" fill="#e6efe6"/><circle cx="80" cy="180" r="3.5" fill="#e6efe6"/><circle cx="120" cy="182" r="3.5" fill="#e6efe6"/><circle cx="160" cy="150" r="3.5" fill="#e6efe6"/><circle cx="200" cy="160" r="3.5" fill="#e6efe6"/><circle cx="240" cy="192" r="3.5" fill="#e6efe6"/><circle cx="280" cy="180" r="3.5" fill="#e6efe6"/><circle cx="320" cy="150" r="3.5" fill="#e6efe6"/><circle cx="360" cy="155" r="3.5" fill="#e6efe6"/>
+<path d="M360 155 C400 168 440 168 480 166 S550 180 570 188" stroke="#f2b705" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+<line x1="360" y1="60" x2="360" y2="268" stroke="#e6efe6" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g class="lb">
+<text x="130" y="120">Observed</text>
+<text x="368" y="76">Prediction time</text>
+<text x="470" y="108" class="lbh">Forecast</text>
+<text x="420" y="232">Uncertainty grows</text>
+</g>
+<rect x="40" y="288" width="240" height="20" rx="4" fill="#2c6a3e"/>
+<rect x="284" y="288" width="76" height="20" rx="4" fill="#f2b705"/>
+<g class="lb"><text x="50" y="303">Training data (earlier)</text><text x="292" y="303" class="lbd">Test</text></g>
+<text x="40" y="336" class="lbs">Keep time order: test on later data. Illustration only, not real data</text>
+</svg><figcaption>A forecast is made at a fixed moment, with only the information known then.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener"><b>M1</b>Agriculture understanding</a></li><li><a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener"><b>M2</b>Descriptive statistics</a></li><li><a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener"><b>M3</b>Diagnostic analytics</a></li><li class="on" aria-current="step"><b>M4</b>Predictive analytics</li><li><a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener"><b>M5</b>Agentic AI</a></li><li><a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener"><b>M6</b>RAG</a></li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#1-problem-brief">Problem</a><a href="#2-learning-progression-encounter-understand-generalize">Learning progression</a><a href="#3-student-investigation-method">Student investigation method</a><a href="#4-guided-exploration-three-basic-components">Guided exploration</a><a href="#5-from-instance-to-generalization">From instance to generalization</a><a href="#6-advanced-predictive-techniques-future-facing-extensions">Advanced predictive techniques</a><a href="#7-predictive-knowledge-base">Predictive knowledge base</a><a href="#8-required-student-artifacts">Required student artifacts</a><a href="#9-completion-criteria">Completion criteria</a><a href="#10-connection-to-the-remaining-modules">Connection to the remaining modules</a><a href="#11-starter-references-and-learning-resources">Starter references and learning resources</a><a href="#12-final-teaching-principle">Final teaching principle</a></div></nav>
+<main class="band"><div class="wrap">
+<article><hr />
+<h2 id="1-problem-brief">1. Problem brief</h2>
+<h3 id="1-1-initial-problem-statement-to-investigate">1.1 Initial problem statement to investigate</h3>
+<p>Farmers in the selected study area need to decide when irrigation may be required and how much water may be needed. These decisions are influenced by changing weather conditions, rainfall, soil moisture, crop growth stages, field characteristics, and water availability.</p>
+<p>However, future irrigation requirements and potential water-stress conditions are not always known with certainty when decisions must be made.</p>
+<p class="lbl">The problem to investigate:</p>
+<p>How can available historical and current agricultural information be used to predict future irrigation requirements or identify the likelihood of water-stress conditions in the selected study area?</p>
+<p>Students must investigate whether the available data is suitable for the prediction question they select. They must not assume that a prediction is possible simply because a machine-learning technique is available. They must identify what is being predicted, when it is being predicted, which information is available at prediction time, and how the prediction can be evaluated.</p>
+<h3 id="1-2-goal-of-module-4">1.2 Goal of Module 4</h3>
+<p>Develop students' ability to formulate prediction problems, select suitable predictive approaches, use historical data to build or examine prediction models, evaluate prediction performance, and interpret predictions in the context of agricultural decisions.</p>
+<p>The three basic components of this module are:</p>
+<ol>
+<li><strong>Regression</strong> — Predict a numerical value.</li>
+<li><strong>Classification</strong> — Predict a category or class.</li>
+<li><strong>Time-series forecasting</strong> — Predict future values or patterns using observations recorded over time.</li>
+</ol>
+<p>Students will encounter these components through the Smart Irrigation problem, understand why and how they are used, apply them where suitable data is available, and generalize the underlying predictive reasoning to other domains.</p>
+<h3 id="1-3-scope-and-boundary">1.3 Scope and boundary</h3>
+<p>This module focuses on the foundations of predictive analytics. Students are not expected to master every machine-learning algorithm or build a production-ready agricultural prediction system.</p>
+<p>The purpose is to understand:</p>
+<ul>
+<li>What exactly needs to be predicted.</li>
+<li>Which information may help predict it.</li>
+<li>Whether the available data is suitable for the prediction task.</li>
+<li>Which basic predictive approach is appropriate.</li>
+<li>How to train or examine a model using historical data.</li>
+<li>How to evaluate predictions on data not used for model training.</li>
+<li>How prediction errors and uncertainty affect interpretation.</li>
+<li>How a prediction may inform, but should not automatically determine, an irrigation decision.</li>
+</ul>
+<p>Advanced techniques are introduced as extensions for future AI applications. They are not required for basic mastery.</p>
+<hr />
+<h2 id="2-learning-progression-encounter-understand-generalize">2. Learning progression: encounter, understand, generalize</h2>
+<p>The teaching sequence for each basic component must move from a specific instance to a general concept.</p>
+<h3 id="stage-1-encounter-the-instance">Stage 1 — Encounter the instance</h3>
+<p>Present students with an actual or clearly identified Smart Irrigation problem, observation, dataset, or finding.</p>
+<p>Students should first ask:</p>
+<ul>
+<li>What future condition would be useful to estimate?</li>
+<li>What exactly needs to be predicted?</li>
+<li>When would the prediction be needed?</li>
+<li>What information is available now?</li>
+<li>What historical observations are available for learning from the past?</li>
+</ul>
+<h3 id="stage-2-recognize-the-predictive-need">Stage 2 — Recognize the predictive need</h3>
+<p>Students identify why describing existing data or investigating past relationships is not sufficient for the selected decision.</p>
+<p>Examples:</p>
+<ul>
+<li>Estimating a future numerical soil-moisture value creates a need for regression.</li>
+<li>Predicting whether irrigation may be required creates a need for classification.</li>
+<li>Estimating future rainfall, soil moisture, or irrigation demand from observations over time creates a need for time-series forecasting.</li>
+</ul>
+<h3 id="stage-3-understand-the-concept">Stage 3 — Understand the concept</h3>
+<p>Introduce the relevant predictive approach after students have encountered the problem.</p>
+<p>Students should understand:</p>
+<ul>
+<li>What the approach predicts.</li>
+<li>What type of target it requires.</li>
+<li>What input information it uses.</li>
+<li>What data is needed to develop and evaluate it.</li>
+<li>How predictions are generated and interpreted.</li>
+<li>How prediction performance is evaluated.</li>
+<li>What the approach cannot establish.</li>
+</ul>
+<h3 id="stage-4-apply-to-the-agricultural-problem">Stage 4 — Apply to the agricultural problem</h3>
+<p>Students use suitable historical data, observations, or credible datasets to investigate their selected prediction question.</p>
+<p>They should define the prediction target, input features, prediction time, and forecast horizon where relevant. They should establish a simple baseline and evaluate the model on data that was not used for training.</p>
+<h3 id="stage-5-generalize-the-concept">Stage 5 — Generalize the concept</h3>
+<p>Ask students to explain the underlying predictive approach without relying on the irrigation example.</p>
+<p>They should identify:</p>
+<ul>
+<li>The general problem type the approach helps address.</li>
+<li>When the approach is appropriate.</li>
+<li>What target and input information it needs.</li>
+<li>How its predictions should be evaluated.</li>
+<li>Its assumptions and limitations.</li>
+<li>How it could be used in another domain.</li>
+</ul>
+<h3 id="stage-6-preserve-the-knowledge">Stage 6 — Preserve the knowledge</h3>
+<p>Students document both the agricultural prediction problem and the generalized predictive concept. The resulting knowledge should be understandable and reusable by people and future AI systems.</p>
+<p class="lbl">Core learning principle:</p>
+<blockquote>
+<p>Prediction Problem → Analytical Need → Conceptual Understanding → Model Application → Evaluation → Generalization → Knowledge</p>
+</blockquote>
+<p>Do not teach predictive algorithms as isolated definitions or code examples before students encounter the problem that makes prediction necessary.</p>
+<hr />
+<h2 id="3-student-investigation-method">3. Student investigation method</h2>
+<p>Use the problem understanding and evidence developed in Modules 1–3 as the starting point. Students should not restart the project or select a prediction target without explaining its relevance to the agricultural problem.</p>
+<ol>
+<li><strong>Revisit the problem:</strong> Review the Module 1 problem statement and the descriptive and diagnostic findings from Modules 2 and 3.</li>
+<li><strong>Identify a future question:</strong> Determine what future condition or outcome would help address the irrigation problem.</li>
+<li><strong>Define the prediction target:</strong> Specify exactly what is to be predicted, including its meaning, unit or class definition, and prediction time.</li>
+<li><strong>Identify relevant information:</strong> Determine the input variables, data sources, location, time period, and historical observations required.</li>
+<li><strong>Check data suitability:</strong> Examine data quality, missing values, measurement consistency, sample size, class balance where relevant, and whether inputs are available at prediction time.</li>
+<li><strong>Select a basic component:</strong> Decide whether regression, classification, or time-series forecasting is appropriate.</li>
+<li><strong>Establish a baseline:</strong> Create a simple reference prediction against which a model can be compared.</li>
+<li><strong>Develop or examine a model:</strong> Apply an appropriate introductory technique when the data permits.</li>
+<li><strong>Evaluate:</strong> Compare predictions with actual observations using suitable evaluation measures and data not used for model training.</li>
+<li><strong>Interpret:</strong> Explain what the predictions and evaluation results indicate, including their uncertainty and limitations.</li>
+<li><strong>Generalize:</strong> Explain the predictive concept using an example from another domain.</li>
+<li><strong>Document:</strong> Record the prediction problem, data, method, evaluation, interpretation, general concept, and evidence in Markdown artifacts.</li>
+</ol>
+<p>Use more than one source where practical. Distinguish measured data, published findings, stakeholder reports, model predictions, student interpretations, assumptions, and unknowns.</p>
+<p class="lbl">Important data and evaluation principles:</p>
+<ul>
+<li>Do not use information that would not be available at the time the prediction is supposed to be made.</li>
+<li>Keep training and testing data separate.</li>
+<li>For time-series forecasting, preserve chronological order; evaluate on later observations.</li>
+<li>Do not report training performance as evidence of performance on new data.</li>
+<li>Compare a model with a simple baseline.</li>
+<li>Select evaluation measures appropriate to the target and the decision context.</li>
+<li>Document prediction errors and the consequences of incorrect predictions.</li>
+<li>Do not treat a prediction as a recommendation or an automated irrigation action.</li>
+</ul>
+<hr />
+<h2 id="4-guided-exploration-three-basic-components">4. Guided exploration: three basic components</h2>
+<p>Students should encounter the need for each component through a specific question arising from the Smart Irrigation problem and the findings from Modules 1–3. The questions below guide investigation; they are not answers to copy.</p>
+<h3 id="4-1-regression-predicting-numerical-values">4.1 Regression — Predicting numerical values</h3>
+<p><strong>Problem to encounter:</strong> Farmers may need an estimate of a future numerical condition, such as soil moisture, irrigation water requirement, or expected water demand. How can historical observations and relevant input variables be used to estimate a numerical value?</p>
+<p><strong>Focus:</strong> Predict a numerical outcome using relevant information about the field, crop, weather, soil, or irrigation conditions.</p>
+<p>Explore:</p>
+<ul>
+<li>What numerical value would be useful to predict for the selected irrigation problem?</li>
+<li>Is the intended prediction soil moisture, irrigation water requirement, water demand, or another measurable quantity?</li>
+<li>How is the target value measured, and in what unit?</li>
+<li>Which variables might help estimate the target value?</li>
+<li>Are historical observations available for both the target and the proposed input variables?</li>
+<li>Are the input variables available at the time the prediction would need to be made?</li>
+<li>Does the relationship between the inputs and target appear consistent across locations, crop stages, or periods?</li>
+<li>How close are predicted values to actual observed values?</li>
+<li>What happens when the model predicts values that are much higher or lower than the observed values?</li>
+</ul>
+<p class="lbl">Concepts and techniques to encounter:</p>
+<ul>
+<li>Prediction target and input features.</li>
+<li>Numerical target variables.</li>
+<li>Training data and testing data.</li>
+<li>Simple baseline prediction.</li>
+<li>Linear regression as an introductory predictive model.</li>
+<li>Multiple input variables and multiple linear regression.</li>
+<li>Predicted values versus actual values.</li>
+<li>Prediction errors and residuals.</li>
+<li>Mean Absolute Error (MAE), Mean Squared Error (MSE), and Root Mean Squared Error (RMSE), as appropriate.</li>
+<li>Limits of prediction and uncertainty.</li>
+</ul>
+<p class="lbl">Student investigation task:</p>
+<p>Select one numerical outcome relevant to Smart Irrigation. Define the target variable, its unit, prediction time, and possible input features. Examine whether suitable historical data is available. Establish a simple baseline and, where the data permits, apply an introductory regression model. Compare predicted values with actual observations and explain the prediction errors.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that regression estimates a numerical value from input information. A model can produce a prediction even when it is inaccurate. Its usefulness must be assessed by comparing predictions with actual values on data not used to train the model.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Predict student examination scores from relevant learning indicators.</li>
+<li>Predict hospital patient waiting time.</li>
+<li>Predict product demand or monthly sales.</li>
+<li>Predict electricity consumption from historical usage and weather.</li>
+</ul>
+<p class="out"><strong>Important limitation:</strong> A numerical prediction is an estimate, not a guaranteed future measurement. Good performance on training data does not establish that a model will perform well on new data.</p>
+<h4>Activity 1 — Discover regression</h4>
+<ul>
+<li>Review the Smart Irrigation problem and identify a useful numerical outcome to predict.</li>
+<li>Define the prediction target, unit, and time at which the prediction is needed.</li>
+<li>Identify possible input features and check whether historical data is available.</li>
+<li>Establish a simple baseline prediction.</li>
+<li>Apply an introductory regression approach where the data permits.</li>
+<li>Compare predicted and actual values using suitable evaluation measures.</li>
+<li>Explain prediction errors and limitations.</li>
+<li>Give an example of regression in another domain.</li>
+</ul>
+<h3 id="4-2-classification-predicting-categories">4.2 Classification — Predicting categories</h3>
+<p><strong>Problem to encounter:</strong> Some irrigation decisions are not about predicting an exact numerical value. Farmers may need to know whether a field is likely to experience water stress or whether irrigation may be required within a defined period. How can available information be used to predict a category?</p>
+<p><strong>Focus:</strong> Predict a defined class or category from relevant input information.</p>
+<p>Explore:</p>
+<ul>
+<li>What category or condition would be useful to predict?</li>
+<li>Could the target be defined as irrigation required/not required, or low/moderate/high water-stress risk?</li>
+<li>How should each category be defined using measurable criteria or a credible source?</li>
+<li>Are the categories mutually exclusive and sufficiently clear?</li>
+<li>Which input variables may help distinguish the categories?</li>
+<li>Are examples available for each category?</li>
+<li>Are some categories much more common than others?</li>
+<li>What are the consequences of a false warning or a missed warning?</li>
+<li>How can students assess whether the predicted categories are reliable?</li>
+</ul>
+<p class="lbl">Concepts and techniques to encounter:</p>
+<ul>
+<li>Classification problem and class labels.</li>
+<li>Binary and multi-class classification.</li>
+<li>Features and target labels.</li>
+<li>Training and testing data.</li>
+<li>Simple baseline classifier.</li>
+<li>Decision tree classification as an introductory model.</li>
+<li>Predicted class and predicted probability.</li>
+<li>Confusion matrix.</li>
+<li>Accuracy, precision, recall, and F1-score, where appropriate.</li>
+<li>False positives and false negatives.</li>
+<li>Class imbalance and its effect on evaluation.</li>
+</ul>
+<p class="lbl">Student investigation task:</p>
+<p>Define a meaningful irrigation-related category that can be supported by available evidence. Explain how each class is determined and identify the input features that may help predict it. Examine the distribution of the classes, establish a baseline, and, where suitable data is available, apply an introductory classification model. Evaluate the results and discuss the consequences of different types of prediction errors.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that classification predicts a category rather than an exact numerical value. Evaluation must consider more than overall accuracy, especially when some classes are uncommon or when different prediction errors have different consequences.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Predict whether a student may need additional academic support.</li>
+<li>Classify a medical screening result into defined risk categories.</li>
+<li>Predict whether a customer may leave a service.</li>
+<li>Classify a software transaction as normal or potentially fraudulent.</li>
+</ul>
+<p class="out"><strong>Important limitation:</strong> A predicted class or probability is not a confirmed condition. Class definitions, data quality, class balance, and the consequences of errors must be considered.</p>
+<h4>Activity 2 — Discover classification</h4>
+<ul>
+<li>Identify a useful irrigation-related condition that can be represented as categories.</li>
+<li>Define the classes using clear and defensible criteria.</li>
+<li>Identify possible input features and available labelled observations.</li>
+<li>Examine the distribution of the classes.</li>
+<li>Establish a simple baseline classifier.</li>
+<li>Apply an introductory classification approach where the data permits.</li>
+<li>Examine the confusion matrix and suitable evaluation measures.</li>
+<li>Explain false positives, false negatives, and limitations.</li>
+<li>Give an example of classification in another domain.</li>
+</ul>
+<h3 id="4-3-time-series-forecasting-predicting-future-values-over-time">4.3 Time-series forecasting — Predicting future values over time</h3>
+<p><strong>Problem to encounter:</strong> Rainfall, soil moisture, temperature, and irrigation demand change over time. A single observation may not be enough to understand what could happen in the coming days or weeks. How can a sequence of past observations help estimate future values?</p>
+<p><strong>Focus:</strong> Use observations recorded over time to forecast future values or patterns.</p>
+<p>Explore:</p>
+<ul>
+<li>Which irrigation-related variable changes over time and would be useful to forecast?</li>
+<li>What is the time interval of the observations: hourly, daily, weekly, or seasonal?</li>
+<li>Are the observations recorded at consistent intervals?</li>
+<li>Are there missing periods, irregular measurements, or changes in measurement methods?</li>
+<li>Do the observations show a trend, seasonality, repeated patterns, or irregular variation?</li>
+<li>How far into the future does the forecast need to extend?</li>
+<li>Does a simple forecast based on recent observations provide a useful baseline?</li>
+<li>How do forecast errors change as the forecast horizon becomes longer?</li>
+<li>Are rainfall, temperature, crop stage, or other external variables relevant to the forecast?</li>
+<li>Does the model perform differently across seasons or locations?</li>
+</ul>
+<p class="lbl">Concepts and techniques to encounter:</p>
+<ul>
+<li>Time-series observations and time intervals.</li>
+<li>Time ordering and chronological data.</li>
+<li>Trend and seasonality.</li>
+<li>Lagged observations.</li>
+<li>Forecast horizon.</li>
+<li>Naive and seasonal-naive baseline forecasts.</li>
+<li>Moving averages as a simple forecasting approach.</li>
+<li>Train-test split based on time order.</li>
+<li>Forecast versus actual value.</li>
+<li>MAE and RMSE for forecast evaluation.</li>
+<li>Forecast errors and uncertainty.</li>
+</ul>
+<p class="lbl">Student investigation task:</p>
+<p>Select one time-dependent variable relevant to Smart Irrigation, such as rainfall, soil moisture, or irrigation demand. Inspect its historical observations and document the time interval, missing periods, trend, and possible seasonal patterns. Define a forecast horizon, establish a simple baseline forecast, and compare it with an appropriate introductory forecasting approach where the data permits. Evaluate the forecast on a later time period that was not used to develop the model.</p>
+<p class="lbl">Expected understanding:</p>
+<p>Students should understand that time-series forecasting uses the order and historical pattern of observations to estimate future values. Randomly mixing past and future observations can produce misleading evaluation. Forecasts should be tested on later observations, and uncertainty generally increases as the forecast horizon extends.</p>
+<p class="lbl">Generalization beyond agriculture:</p>
+<ul>
+<li>Forecast hospital patient arrivals.</li>
+<li>Forecast daily electricity demand.</li>
+<li>Forecast monthly product sales.</li>
+<li>Forecast website traffic or software service requests.</li>
+</ul>
+<p class="out"><strong>Important limitation:</strong> Past patterns may change because of unusual weather, new practices, infrastructure changes, or other events. A forecast based on historical patterns may become unreliable when conditions change.</p>
+<h4>Activity 3 — Discover time-series forecasting</h4>
+<ul>
+<li>Select a time-dependent variable relevant to Smart Irrigation.</li>
+<li>Inspect the historical observations and document their time interval and quality.</li>
+<li>Explore trend, seasonality, missing periods, and possible changes over time.</li>
+<li>Define a forecast horizon.</li>
+<li>Establish a simple baseline forecast.</li>
+<li>Apply an introductory forecasting approach where the data permits.</li>
+<li>Evaluate forecasts against later observations.</li>
+<li>Explain forecast errors and limitations.</li>
+<li>Give an example of forecasting in another domain.</li>
+</ul>
+<hr />
+<h2 id="5-from-instance-to-generalization">5. From instance to generalization</h2>
+<p>For each basic component, complete the following:</p>
+<ol>
+<li>What was the specific prediction problem?</li>
+<li>Why did the problem require this predictive approach?</li>
+<li>What target and input information were needed?</li>
+<li>How did the approach generate a prediction?</li>
+<li>How was the prediction evaluated?</li>
+<li>What do the evaluation results tell us?</li>
+<li>What are the limitations and possible consequences of prediction errors?</li>
+<li>Where else can this approach be applied?</li>
+</ol>
+<hr />
+<h2 id="6-advanced-predictive-techniques-future-facing-extensions">6. Advanced predictive techniques: future-facing extensions</h2>
+<p>The following techniques are important for more advanced predictive systems, Agentic AI, and future AI applications. Students should understand their purpose and potential use, but they are not part of the three basic competencies required for this module.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Advanced technique</th>
+<th>Purpose</th>
+<th>Possible Smart Irrigation application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random Forest and ensemble models</td>
+<td>Combine multiple models or decision structures to improve predictive performance</td>
+<td>Predict irrigation demand using weather, soil, crop, and farm characteristics</td>
+</tr>
+<tr>
+<td>Gradient boosting</td>
+<td>Build predictive models sequentially to improve performance</td>
+<td>Predict water-stress risk from multiple interacting variables</td>
+</tr>
+<tr>
+<td>Support Vector Machines</td>
+<td>Learn decision boundaries or regression functions from data</td>
+<td>Classify potential water-stress conditions</td>
+</tr>
+<tr>
+<td>Neural networks and deep learning</td>
+<td>Learn complex patterns from larger or more complex datasets</td>
+<td>Predict soil moisture from sensor and weather sequences</td>
+</tr>
+<tr>
+<td>LSTM and other recurrent neural networks</td>
+<td>Model sequential dependencies in time-series data</td>
+<td>Forecast soil moisture or irrigation demand from historical sequences</td>
+</tr>
+<tr>
+<td>Transformer-based time-series models</td>
+<td>Learn relationships across longer sequences and multiple variables</td>
+<td>Forecast irrigation demand from multivariate agricultural time series</td>
+</tr>
+<tr>
+<td>Probabilistic forecasting</td>
+<td>Represent a range of possible future outcomes rather than one estimate</td>
+<td>Estimate a range of likely irrigation requirements</td>
+</tr>
+<tr>
+<td>Quantile regression</td>
+<td>Predict conditional quantiles of a target variable</td>
+<td>Estimate lower, typical, and upper irrigation-demand values</td>
+</tr>
+<tr>
+<td>Spatiotemporal prediction</td>
+<td>Model patterns that vary across both locations and time</td>
+<td>Forecast soil moisture or water demand across multiple fields</td>
+</tr>
+<tr>
+<td>Hybrid physical and data-driven models</td>
+<td>Combine domain or physical knowledge with data-driven prediction</td>
+<td>Combine crop-water relationships with learned soil-moisture predictions</td>
+</tr>
+<tr>
+<td>Transfer learning and domain adaptation</td>
+<td>Adapt a model developed in one context to another</td>
+<td>Adapt a model trained in one irrigation area to another area with limited data</td>
+</tr>
+<tr>
+<td>Online and continual learning</td>
+<td>Update models as new observations become available</td>
+<td>Update irrigation predictions as new sensor and weather observations arrive</td>
+</tr>
+</tbody>
+</table></div>
+<p>These techniques should be introduced as extensions, not as a long list of compulsory implementations. More complex models do not automatically provide better or more reliable predictions. Data suitability, baseline performance, validation, interpretability, uncertainty, and changing conditions remain important.</p>
+<hr />
+<h2 id="7-predictive-knowledge-base">7. Predictive knowledge base</h2>
+<p>The main output of Module 4 is a structured predictive knowledge base. It should preserve the prediction problem, data requirements, model approach, evaluation, and interpretation—not just a model file or a performance score.</p>
+<p>Suggested repository structure:</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Module-4-Predictive-Analytics/
+│
+├── README.md
+├── Predictive_Problem.md
+├── Prediction_Questions.md
+├── Module2_Descriptive_Findings.md
+├── Module3_Diagnostic_Findings.md
+│
+├── 01_Regression/
+│   ├── Problem_Instance.md
+│   ├── Prediction_Target.md
+│   ├── Input_Features.md
+│   ├── Data_Requirements.md
+│   ├── Regression_Model.md
+│   ├── Prediction_Evaluation.md
+│   ├── Interpretation_and_Limitations.md
+│   └── Generalized_Concept.md
+│
+├── 02_Classification/
+│   ├── Problem_Instance.md
+│   ├── Class_Definitions.md
+│   ├── Input_Features.md
+│   ├── Data_Requirements.md
+│   ├── Classification_Model.md
+│   ├── Confusion_Matrix.md
+│   ├── Classification_Evaluation.md
+│   ├── Interpretation_and_Limitations.md
+│   └── Generalized_Concept.md
+│
+├── 03_Time_Series_Forecasting/
+│   ├── Problem_Instance.md
+│   ├── Forecast_Target_and_Horizon.md
+│   ├── Time_Series_Data.md
+│   ├── Trend_and_Seasonality.md
+│   ├── Baseline_Forecast.md
+│   ├── Forecasting_Model.md
+│   ├── Forecast_Evaluation.md
+│   ├── Interpretation_and_Limitations.md
+│   └── Generalized_Concept.md
+│
+├── Predictive_Findings/
+│   ├── Model_Comparison.md
+│   ├── Prediction_Results.md
+│   ├── Prediction_Errors.md
+│   ├── Uncertainty_and_Limitations.md
+│   └── Knowledge_Gaps.md
+│
+├── Predictive_Knowledge_Base/
+│   ├── README.md
+│   ├── Agricultural_Prediction_Knowledge.md
+│   └── General_Predictive_Concepts.md
+│
+└── References.md
+</code></pre></div>
+<h3 id="7-1-minimum-content-for-each-predictive-component">7.1 Minimum content for each predictive component</h3>
+<p>For each of the three basic components, students should document:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Element</th>
+<th>What students should record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem instance</td>
+<td>The specific Smart Irrigation prediction question</td>
+</tr>
+<tr>
+<td>Prediction target</td>
+<td>What is being predicted, its definition, unit or class, and prediction time</td>
+</tr>
+<tr>
+<td>Input features</td>
+<td>Variables used as inputs and why they may be relevant</td>
+</tr>
+<tr>
+<td>Data and evidence</td>
+<td>Data sources, observations, location, period, sample size, and quality</td>
+</tr>
+<tr>
+<td>Technique</td>
+<td>The predictive approach selected and why it is appropriate</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>The simple reference prediction used for comparison</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>How the model or forecasting method was applied</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Evaluation data, metrics, and results</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>What the predictions and evaluation indicate</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>Errors, uncertainty, assumptions, and what cannot be concluded</td>
+</tr>
+<tr>
+<td>Generalized concept</td>
+<td>The predictive approach explained independently of agriculture</td>
+</tr>
+<tr>
+<td>Transfer example</td>
+<td>How the same approach applies to another domain</td>
+</tr>
+</tbody>
+</table></div>
+<p>The generalized concept must be the students' own explanation, not simply a copied definition.</p>
+<hr />
+<h2 id="8-required-student-artifacts">8. Required student artifacts</h2>
+<p>Each group should produce:</p>
+<ul>
+<li><code>Predictive_Problem.md</code></li>
+<li><code>Prediction_Questions.md</code></li>
+<li><code>Module2_Descriptive_Findings.md</code></li>
+<li><code>Module3_Diagnostic_Findings.md</code></li>
+<li><code>01_Regression/</code></li>
+<li><code>02_Classification/</code></li>
+<li><code>03_Time_Series_Forecasting/</code></li>
+<li><code>Predictive_Findings/</code></li>
+<li><code>Predictive_Knowledge_Base/</code></li>
+<li><code>References.md</code></li>
+</ul>
+<p>Each component folder must contain both the agricultural application and a generalized explanation.</p>
+<p>Groups may include notebooks, scripts, datasets, model files, or visualizations as supporting artifacts. The Markdown documents must explain the prediction problem, data, approach, evaluation, and interpretation; code or model files alone are not the deliverable.</p>
+<hr />
+<h2 id="9-completion-criteria">9. Completion criteria</h2>
+<p>Module 4 is complete when the group can demonstrate that it has:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>Formulated a meaningful prediction question connected to the Smart Irrigation problem.</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Defined a prediction target, its meaning, unit or class, and prediction time.</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Identified relevant input features and explained their selection.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Examined data suitability, quality, and availability at prediction time.</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Explained the difference between regression, classification, and time-series forecasting.</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Selected an appropriate basic predictive component for its question.</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Established a simple baseline prediction.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Applied an introductory predictive approach where suitable data is available.</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>Kept training and testing data separate.</span></label></li>
+<li><label><input type="checkbox" id="c10"><span>Preserved chronological order when evaluating a time-series forecast.</span></label></li>
+<li><label><input type="checkbox" id="c11"><span>Selected suitable evaluation measures and interpreted the results.</span></label></li>
+<li><label><input type="checkbox" id="c12"><span>Explained prediction errors, uncertainty, and limitations.</span></label></li>
+<li><label><input type="checkbox" id="c13"><span>Explained each of the three basic components in generalized terms.</span></label></li>
+<li><label><input type="checkbox" id="c14"><span>Provided at least one non-agricultural transfer example for each component.</span></label></li>
+<li><label><input type="checkbox" id="c15"><span>Produced a traceable predictive knowledge base.</span></label></li>
+</ul>
+<p class="out"><strong>Gate to Module 5 — RAG:</strong> Students have documented the agricultural context, descriptive findings, diagnostic investigation, prediction problems, predictive approaches, evaluation results, and limitations in a structured knowledge base. The knowledge is sufficiently sourced and organized to be retrieved and used as context by a future AI system. A model prediction must remain distinguishable from an observed fact, a source-reported finding, or a verified agricultural recommendation.</p>
+<hr />
+<h2 id="10-connection-to-the-remaining-modules">10. Connection to the remaining modules</h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Module</th>
+<th>Main question</th>
+<th>Main learning contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 — Agriculture Understanding</td>
+<td>What is the agricultural system and problem?</td>
+<td>Domain understanding</td>
+</tr>
+<tr>
+<td>M2 — Descriptive Statistics</td>
+<td>What is happening in the available data?</td>
+<td>Statistical description and descriptive knowledge</td>
+</tr>
+<tr>
+<td>M3 — Diagnostic Analytics</td>
+<td>Why might it be happening?</td>
+<td>Comparative thinking, relationship analysis, and root cause investigation</td>
+</tr>
+<tr>
+<td>M4 — Predictive Analytics</td>
+<td>What is likely to happen?</td>
+<td>Prediction, forecasting, and model evaluation</td>
+</tr>
+<tr>
+<td>M5 — RAG</td>
+<td>How can an AI system retrieve and use reliable domain knowledge?</td>
+<td>Grounded retrieval over curated knowledge</td>
+</tr>
+<tr>
+<td>M6 — Agentic AI Implementation</td>
+<td>How can an AI system plan, use tools, investigate, and act under appropriate constraints?</td>
+<td>Integrated Agentic AI prototype</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-starter-references-and-learning-resources">11. Starter references and learning resources</h2>
+<p>These are starting points. Students should identify resources appropriate to their selected prediction target, variables, data, and study design.</p>
+<h3 id="regression-and-predictive-modelling">Regression and predictive modelling</h3>
+<ol>
+<li>
+<p><strong>Google — Machine Learning Crash Course.</strong> Introductory learning material on supervised learning, regression, classification, model evaluation, and data preparation.
+   - https://developers.google.com/machine-learning/crash-course</p>
+</li>
+<li>
+<p><strong>scikit-learn — Supervised Learning.</strong> Practical explanations and examples of regression and classification approaches.
+   - https://scikit-learn.org/stable/supervised_learning.html</p>
+</li>
+<li>
+<p><strong>OpenIntro — Introduction to Statistics.</strong> Supporting material for understanding data, relationships, and statistical reasoning.
+   - https://www.openintro.org/book/os/</p>
+</li>
+</ol>
+<h3 id="classification-and-model-evaluation">Classification and model evaluation</h3>
+<ol start="4">
+<li>
+<p><strong>Google — Classification: Accuracy, Precision, Recall, and Related Metrics.</strong> Introductory explanations of classification evaluation.
+   - https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall</p>
+</li>
+<li>
+<p><strong>scikit-learn — Model Evaluation.</strong> Reference for evaluation measures, confusion matrices, and model assessment.
+   - https://scikit-learn.org/stable/modules/model_evaluation.html</p>
+</li>
+</ol>
+<h3 id="time-series-forecasting">Time-series forecasting</h3>
+<ol start="6">
+<li>
+<p><strong>Forecasting: Principles and Practice (Hyndman and Athanasopoulos).</strong> Freely accessible textbook covering time-series patterns, forecasting methods, and forecast evaluation.
+   - https://otexts.com/fpp3/</p>
+</li>
+<li>
+<p><strong>scikit-learn — Time-related Feature Engineering.</strong> Supporting examples for working with time-related data and forecasting-oriented feature construction.
+   - https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html</p>
+</li>
+</ol>
+<h3 id="agricultural-context-and-evidence">Agricultural context and evidence</h3>
+<ol start="8">
+<li>
+<p><strong>Urfels et al. (2020) — Drivers of groundwater utilization in water-limited rice production systems in Nepal.</strong> Useful for understanding irrigation decisions, water access, and contextual variables that may inform prediction questions.
+   - https://pmc.ncbi.nlm.nih.gov/articles/PMC7077347/</p>
+</li>
+<li>
+<p><strong>Department of Hydrology and Meteorology, Nepal.</strong> Potential source of rainfall and weather observations. Check station coverage, periods, units, and access conditions.
+   - https://www.dhm.gov.np/</p>
+</li>
+<li>
+<p><strong>Ministry of Agriculture and Livestock Development, Nepal.</strong> Potential source of agricultural information and reports.</p>
+<ul>
+<li><a href="https://moald.gov.np/" target="_blank" rel="noopener">https://moald.gov.np/</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Department of Water Resources and Irrigation, Nepal.</strong> Potential source of irrigation-system and water-resource information.</p>
+<ul>
+<li><a href="https://dwri.gov.np/" target="_blank" rel="noopener">https://dwri.gov.np/</a></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="12-final-teaching-principle">12. Final teaching principle</h2>
+<p><strong>Predictive Analytics is the disciplined use of available data to estimate future or unknown outcomes and evaluate how reliable those estimates are.</strong></p>
+<p>Students should not begin by memorizing machine-learning algorithms or writing model code. They should encounter a real prediction problem, recognize what needs to be predicted and why, understand the relevant predictive approach, apply it to the agricultural instance, evaluate its performance, and then generalize the concept.</p>
+<p>The desired progression is:</p>
+<p><strong>Prediction Problem → Analytical Need → Conceptual Understanding → Model Application → Evaluation → Generalization → Transfer to another domain.</strong></p>
+<p>The goal is to develop learners who can formulate meaningful prediction problems, select and evaluate appropriate approaches, interpret model outputs critically, and direct AI agents intelligently—not merely ask an AI tool to train a model or produce a prediction.</p></article>
+<aside>
+<div class="card"><h4>Completion checklist</h4><p>Tick items as your group can explain them. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 15</div>
+<p style="margin-top:10px"><a href="#9-completion-criteria">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>Gate to Module 5</h4><p>Students have documented the agricultural context, descriptive findings, diagnostic investigation, prediction problems, predictive approaches, evaluation results, and limitations in a structured knowledge base. The knowledge is sufficiently sourced and organized to be retrieved and used as context by a future AI system. A model prediction must remain distinguishable from an observed fact, a source-reported finding, or a verified agricultural recommendation.</p></div>
+
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 4 of 6</span><span><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener">Module 1</a> · <a href="https://claude.ai/artifact/7AQ9eiHqpjf6vGwZNyovZJ" target="_blank" rel="noopener">Module 2</a> · <a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener">Module 3</a> · <a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener">Module 5</a> · <a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener">Module 6</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 2 Descriptive analytics</title>
+<meta name="claude:search" content="A student investigation guide for Module 2 of a Smart Irrigation course, framed as an irrigation mystery. Groups work from one research paper on rice irrigation in three Terai districts through six challenges: the problem, trusting the numbers, what a typical delay hides, district differences, change over time and a briefing for a planning team. It includes a statistics toolbox, a small repository layout and a finish-line checklist, and opens with a timeline diagram of irrigation delays.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14211a,#e4ede5);--mut:light-dark(#4b5c52,#a7b8ac);
+--band:light-dark(#1d4a2c,#11301c);--leaf:light-dark(#eef5e9,#18281d);--line:light-dark(#d5e0d3,#2a3d2f);--acc:#f2b705;--link:light-dark(#1d6b3a,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f1f6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{margin:0 0 10px;color:#c9dcc8;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;margin:0 0 20px;color:#e2ece0;max-width:60ch}
+.q{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-size:17px;max-width:60ch}
+.q b{display:block;color:var(--acc);font-size:14px;font-weight:600}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:#163d24}
+figcaption{font-size:14px;color:#c9dcc8;margin-top:8px}
+.lb{fill:#f1f6ef;font:600 14px Figtree,sans-serif}.lbd{fill:#14211a;font:700 15px Figtree,sans-serif}
+.lbh{fill:#f2b705;font:700 15px Figtree,sans-serif}.lbs{fill:#c9dcc8;font:italic 13px Figtree,sans-serif}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:28px 0 0}
+ol.steps li{flex:1 1 140px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.3}
+ol.steps li b{display:block;font-size:13px;color:#c9dcc8}
+ol.steps li.on{background:var(--acc);color:#14211a}ol.steps li.on b{color:#14211a}
+ol.steps a{color:inherit;text-decoration:none}ol.steps a:hover{text-decoration:underline}
+nav.toc{background:var(--leaf);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+article{max-width:76ch}
+article h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article hr{display:none}
+article h4{font-size:17px;margin:24px 0 6px;color:var(--link)}
+article h3{font-size:20px;line-height:1.25;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+p.out{background:var(--leaf);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0}
+p.lbl{margin:16px 0 4px;font-weight:700;color:var(--mut);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td code{font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--leaf);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pre{position:relative}
+pre{overflow-x:auto;background:var(--leaf);padding:16px;border-radius:8px;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+ul.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d6b3a;flex:none}
+aside{position:sticky;top:76px;display:grid;gap:16px}
+@media(max-width:1000px){aside{position:static}}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.big{font-size:36px;font-weight:700;line-height:1}
+ol.subs{margin:8px 0 0;padding-left:1.4em;font-size:15px}ol.subs li{padding:4px 0}
+.gate{background:var(--band);color:#f1f6ef;border:0}.gate p{color:#dfe9dd}.gate h4{color:var(--acc)}.gate p+p{margin-top:8px}
+footer{background:var(--band);color:#c9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1f6ef}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-m="2">
+<header class="band"><div class="wrap">
+<div><p class="kick">The irrigation mystery: what is really happening to rice farmers in Nepal's Terai?</p><h1>Module 2: Descriptive analytics</h1><p class="lead">You are the investigation team. Work through six challenges with one research paper, find out what the evidence actually shows, and turn it into a small, clear Agricultural Evidence Report.</p>
+<p class="q"><b>The planning team asks</b>We understand that irrigation delays can happen. But how common are they, how long do farmers wait, and do the experiences differ across districts? Show us what the evidence tells us.</p></div>
+<figure><svg viewBox="0 0 600 360" role="img" aria-label="Timeline of an irrigation decision: last rainfall, the farmer deciding to irrigate, and water reaching the field, with two different intervals marked and the delay factors reported in the paper">
+<text x="40" y="34" class="lb">Two intervals the paper reports. Do not confuse them.</text>
+<g stroke="#e6efe6" stroke-width="2" fill="none"><path d="M80 112 V100 H520 V112"/></g>
+<path d="M300 152 V140 H520 V152" stroke="#f2b705" stroke-width="3" fill="none"/>
+<text x="300" y="92" class="lb" text-anchor="middle">Interval since the last rainfall event</text>
+<text x="410" y="132" class="lbh" text-anchor="middle">Delay after deciding to irrigate</text>
+<line x1="40" y1="200" x2="560" y2="200" stroke="#e6efe6" stroke-width="2"/>
+<g fill="#e9eef0"><ellipse cx="72" cy="168" rx="22" ry="11"/><ellipse cx="90" cy="162" rx="16" ry="12"/></g>
+<g stroke="#9fc6d6" stroke-width="2" stroke-linecap="round"><line x1="70" y1="182" x2="67" y2="190"/><line x1="82" y1="182" x2="79" y2="190"/><line x1="94" y1="182" x2="91" y2="190"/></g>
+<rect x="278" y="172" width="44" height="22" rx="3" fill="#8a6a45"/>
+<path d="M286 172 l5 8 -4 6 5 8 M304 172 l-3 7 5 6 -3 9 M316 176 l-4 6 3 6" stroke="#3a2a1c" stroke-width="1.6" fill="none"/>
+<rect x="500" y="170" width="18" height="26" fill="#5a6066"/><path d="M518 178 H534 V186" stroke="#5a6066" stroke-width="5" fill="none"/>
+<path d="M534 188 q-5 8 0 10 q5 -2 0 -10Z" fill="#7fb3c4"/>
+<g fill="#e6efe6"><circle cx="80" cy="200" r="6"/><circle cx="300" cy="200" r="6"/><circle cx="520" cy="200" r="6"/></g>
+<g class="lb" text-anchor="middle"><text x="80" y="226">Last rainfall</text><text x="300" y="226">Farmer decides to irrigate</text><text x="520" y="226">Water reaches field</text></g>
+<text x="300" y="246" class="lbs" text-anchor="middle">cues such as soil cracks, crop, weather, neighbours</text>
+<text x="40" y="289" class="lb">Reported</text><text x="40" y="307" class="lb">delay factors</text>
+<rect x="200" y="272" width="64" height="24" rx="12" fill="#2c6a3e"/><text x="232" y="289" class="lb" text-anchor="middle">queues</text><rect x="272" y="272" width="182" height="24" rx="12" fill="#2c6a3e"/><text x="363" y="289" class="lb" text-anchor="middle">pump and tubewell access</text><rect x="200" y="302" width="88" height="24" rx="12" fill="#2c6a3e"/><text x="244" y="319" class="lb" text-anchor="middle">electricity</text><rect x="296" y="302" width="100" height="24" rx="12" fill="#2c6a3e"/><text x="346" y="319" class="lb" text-anchor="middle">maintenance</text><rect x="404" y="302" width="124" height="24" rx="12" fill="#2c6a3e"/><text x="466" y="319" class="lb" text-anchor="middle">cash constraints</text>
+<text x="40" y="352" class="lbs">Themes from Urfels et al. (2020), Rupandehi, Banke and Kailali. Verify each one in the paper.</text>
+</svg><figcaption>Clues 2 and 3 from the case file: two different delay measures.</figcaption></figure>
+</div><div class="wrap" style="display:block"><ol class="steps" aria-label="Course modules"><li><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener"><b>M1</b>Agriculture understanding</a></li><li class="on" aria-current="step"><b>M2</b>Descriptive statistics</li><li><a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener"><b>M3</b>Diagnostic analytics</a></li><li><a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener"><b>M4</b>Predictive analytics</a></li><li><a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener"><b>M5</b>Agentic AI</a></li><li><a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener"><b>M6</b>RAG</a></li></ol></div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#from-understanding-agriculture-to-measuring-an-agricultural-problem">From understanding to measuring</a><a href="#your-mission">Your mission</a><a href="#the-case-file">The case file</a><a href="#six-investigation-challenges">Six investigation challenges</a><a href="#your-statistics-toolbox">Your statistics toolbox</a><a href="#keep-your-work-simple">Keep your work simple</a><a href="#the-finish-line">The finish line</a><a href="#need-help">Need help?</a></div></nav>
+<main class="band"><div class="wrap">
+<article><h2 id="from-understanding-agriculture-to-measuring-an-agricultural-problem">From understanding agriculture to measuring an agricultural problem</h2>
+<p>In the previous module, you explored how an agricultural system works.</p>
+<p>You investigated the crop, farmers, soil, water, weather, irrigation practices, resources, and the people involved. You began to understand the agricultural situation and how its different parts connect.</p>
+<p>But understanding how a system works does not automatically tell us <strong>how big a problem is, how often it happens, how long it lasts, or how much it differs from one place to another.</strong></p>
+<p>For example, we may understand that farmers sometimes struggle to get irrigation water. But important questions remain:</p>
+<ul>
+<li>How many farmers experience a delay?</li>
+<li>How long do they wait?</li>
+<li>Is the delay similar across locations?</li>
+<li>Are some farmers or districts affected more than others?</li>
+<li>How much variation is hidden behind an average?</li>
+</ul>
+<p>These are questions about <strong>measurement and evidence</strong>.</p>
+<p>Agricultural understanding helps us describe the system and its context. Descriptive analytics helps us examine the available evidence in numbers: counts, percentages, averages, variation, distributions, and comparisons.</p>
+<p>The two are connected. We need to understand what is being measured before we can interpret the numbers correctly.</p>
+<h2 id="your-mission">Your mission</h2>
+<p>Imagine that an agriculture planning team asks your group for help:</p>
+<blockquote>
+<p><strong>“We understand that irrigation delays can happen. But how common are they, how long do farmers wait, and do the experiences differ across districts? Show us what the evidence tells us.”</strong></p>
+</blockquote>
+<p>You are the investigation team. Your job is not to guess the causes or propose solutions yet. First, find out what the available evidence shows—and what it cannot tell us.</p>
+<p>By the end, you will turn research evidence into a small, clear <strong>Agricultural Evidence Report</strong> that another person—or a future AI system—can understand and reuse.</p>
+<hr />
+<h2 id="the-case-file">The case file</h2>
+<p>Your starting point is this research paper:</p>
+<p><strong>Urfels, A., McDonald, A. J., Krupnik, T. J., &amp; van Oel, P. R. (2020). <em>Drivers of groundwater utilization in water-limited rice production systems in Nepal.</em> Water International, 45(1), 39–59.</strong></p>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7077347/" target="_blank" rel="noopener">Open the research paper</a></li>
+<li><a href="https://doi.org/10.1080/02508060.2019.1708172" target="_blank" rel="noopener">DOI</a></li>
+</ul>
+<p>The study examines rice irrigation in <strong>Banke, Rupandehi, and Kailali</strong>. It discusses farmers' irrigation decisions, soil and crop cues, groundwater, pumps, tubewells, queues, electricity, maintenance, and financial constraints.</p>
+<p>Here are three clues from the paper. Verify each one before using it:</p>
+<ul>
+<li>The reported proportion of farmers waiting for large soil cracks was <strong>47% in Banke, 68% in Rupandehi, and 71% in Kailali</strong>.</li>
+<li>The paper reports an average delay of roughly <strong>one week after a farmer decides to irrigate</strong>.</li>
+<li>The paper also discusses the time between the last rainfall and irrigation. <strong>That is a different measure.</strong></li>
+</ul>
+<p>These are findings reported by the researchers—not data collected by your group. Always check the paper for the exact definition, sample, period, and source figure or table.</p>
+<hr />
+<h2 id="six-investigation-challenges">Six investigation challenges</h2>
+<p>Work through the challenges in order. Each one begins with a question. Discuss what you think might be happening, then use the evidence to check your ideas.</p>
+<h3 id="challenge-1-what-is-the-irrigation-problem">Challenge 1 — What is the irrigation problem?</h3>
+<p class="out"><strong>Curiosity question:</strong> If a farmer decides that the rice field needs water, does that mean water is available immediately?</p>
+<p>The planning team has heard about irrigation delays but does not understand the situation studied by the researchers.</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Read the paper's abstract, study area, methods, and conclusion.</li>
+<li>Find out where the study took place, what rice-irrigation situation it examined, and what evidence the researchers collected.</li>
+<li>Identify what the paper tells us—and what it does not tell us.</li>
+</ol>
+<p class="out"><strong>Create:</strong> <code>Case_Context.md</code></p>
+<p>Keep it to one page. Explain the problem, study locations, period, and main topics.</p>
+<h3 id="challenge-2-can-we-trust-and-understand-these-numbers">Challenge 2 — Can we trust and understand these numbers?</h3>
+<p class="out"><strong>Curiosity question:</strong> Is “7 days” enough information to understand an irrigation delay?</p>
+<p>A number without a definition can be misleading. Seven days from when? For whom? In which location and period?</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Find five to ten useful facts, values, or findings in the paper.</li>
+<li>For each one, record what it measures, its unit, location, period, sample or denominator (if given), and where it appears in the paper.</li>
+<li>Identify whether it is an individual observation, a published summary, or a qualitative finding.</li>
+<li>Note missing information and any limits to comparison.</li>
+</ol>
+<p class="lbl">Create:</p>
+<ul>
+<li><code>Evidence_Table.csv</code> — one row per verified finding.</li>
+<li><code>Data_Dictionary.md</code> — short definitions of the fields and measures.</li>
+<li><code>Evidence_Check.md</code> — what is clear, unclear, or unavailable.</li>
+</ul>
+<p>Do not invent farmer-level records from published percentages or averages.</p>
+<h3 id="challenge-3-what-does-a-typical-delay-hide">Challenge 3 — What does a “typical” delay hide?</h3>
+<p class="out"><strong>Curiosity question:</strong> If the average delay is about a week, does every farmer wait about a week?</p>
+<p>A single average may hide very different experiences. The planning team wants to know what “typical” means and how much farmers' experiences vary.</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Verify exactly what the reported delay measures.</li>
+<li>Check whether the paper provides individual delay observations or only a summary.</li>
+<li>If suitable observations are available, calculate and compare mean, median, range, quartiles, IQR, and standard deviation.</li>
+<li>If only a published average is available, explain what it tells us and what it cannot tell us.</li>
+<li>If you need more observations to practise, use a separate <strong>simulated practice CSV</strong> and label it clearly.</li>
+</ol>
+<p class="out"><strong>Create:</strong> <code>Delay_Analysis.md</code> and, where appropriate, a chart.</p>
+<p class="out"><strong>Think about:</strong> Would the mean and median tell the same story? What would a very long delay do to the average?</p>
+<h3 id="challenge-4-why-do-the-districts-look-different">Challenge 4 — Why do the districts look different?</h3>
+<p class="out"><strong>Curiosity question:</strong> Banke is reported at 47%, Rupandehi at 68%, and Kailali at 71% for waiting for large soil cracks. What does that difference actually mean?</p>
+<p>The planning team wants a fair comparison—not just a league table.</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Verify what the three percentages measure and find their source in the paper.</li>
+<li>Put them in a small table and create a bar chart.</li>
+<li>Calculate the percentage-point differences.</li>
+<li>Compare other district findings only when definitions and evidence allow.</li>
+<li>State what the comparison shows. Do not claim that a difference proves its cause.</li>
+</ol>
+<p class="out"><strong>Create:</strong> <code>District_Comparison.md</code> and one clear chart.</p>
+<p class="out"><strong>Think about:</strong> Are the sample sizes known? Are the districts being compared in the same way?</p>
+<h3 id="challenge-5-what-changed-over-time">Challenge 5 — What changed over time?</h3>
+<p class="out"><strong>Curiosity question:</strong> Can two points in time prove that something changed steadily every year?</p>
+<p>The paper describes historical changes in groundwater and surface-water irrigation.</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Find the time-based values and record the measure, unit, start and end years, and geographic scope.</li>
+<li>Enter verified values in a CSV.</li>
+<li>Calculate absolute or percentage change only when the values are comparable.</li>
+<li>Decide whether the evidence shows a trend or only a difference between two time points.</li>
+</ol>
+<p class="out"><strong>Create:</strong> <code>Time_Change.md</code>, a source-based CSV, and a chart if the data supports one.</p>
+<p>Do not invent missing years or intermediate values.</p>
+<h3 id="challenge-6-can-you-brief-the-planning-team">Challenge 6 — Can you brief the planning team?</h3>
+<p class="out"><strong>Curiosity question:</strong> If the planning team has only two minutes, what should it understand about irrigation in these study areas?</p>
+<p>Bring your strongest evidence together.</p>
+<p class="lbl">Your challenge</p>
+<ol>
+<li>Select three to five important findings from your investigation.</li>
+<li>Present them in a short dashboard or one-page visual report.</li>
+<li>For every finding, show its meaning, value, unit, location, period, and source.</li>
+<li>Include one important limitation or unanswered question.</li>
+<li>Ask another group to review your report: could they misunderstand any number?</li>
+</ol>
+<p class="lbl">Create:</p>
+<ul>
+<li><code>Findings.md</code></li>
+<li><code>Dashboard/dashboard.html</code> (or an agreed one-page visual report)</li>
+<li><code>Knowledge_Base/README.md</code> with links to your verified findings.</li>
+</ul>
+<p>Your final report must distinguish source-reported findings from calculations and simulated practice.</p>
+<hr />
+<h2 id="your-statistics-toolbox">Your statistics toolbox</h2>
+<p>You do not need to calculate every statistic in every challenge. Choose a method that answers the question and that your data can support.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>What you want to understand</th>
+<th>Skills and methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How often does something happen?</td>
+<td>Counts, frequencies, proportions, percentages, contingency tables</td>
+</tr>
+<tr>
+<td>What is typical?</td>
+<td>Mean, median, mode; weighted or trimmed mean when justified</td>
+</tr>
+<tr>
+<td>How different are the observations?</td>
+<td>Minimum, maximum, range, quartiles, percentiles, IQR, variance, standard deviation, CV, MAD</td>
+</tr>
+<tr>
+<td>What does the distribution look like?</td>
+<td>Histogram, box plot, skewness; kurtosis, modality, and long tails when enough data exist</td>
+</tr>
+<tr>
+<td>Are two things associated?</td>
+<td>Crosstabs, scatter plots, covariance, Pearson, Spearman, Kendall; association is not causation</td>
+</tr>
+<tr>
+<td>Are the data suitable?</td>
+<td>Missing values, duplicates, cardinality, class imbalance, outlier checks using IQR fences or z-scores</td>
+</tr>
+<tr>
+<td>How can we compare or summarise groups?</td>
+<td>Group-by summaries, pivot tables, bar charts, heatmaps</td>
+</tr>
+<tr>
+<td>How does something change over time?</td>
+<td>Time grouping, absolute and percentage change, rolling averages when frequent time-series data exist</td>
+</tr>
+<tr>
+<td>How certain is the estimate?</td>
+<td>Sample-size awareness, standard error, confidence intervals, bootstrap estimates when the data and sampling design support them</td>
+</tr>
+<tr>
+<td>How can we show the evidence?</td>
+<td>Bar chart, histogram, box plot, violin plot, ECDF, scatter plot, heatmap</td>
+</tr>
+</tbody>
+</table></div>
+<p class="out"><strong>Important:</strong> The research paper may provide summary values rather than raw observations. You cannot calculate a median, standard deviation, correlation, or confidence interval from a published average alone. If you use simulated data to practise a method, label it <strong>SIMULATED — NOT REAL FARMER DATA</strong> and keep it separate from the research evidence.</p>
+<hr />
+<h2 id="keep-your-work-simple">Keep your work simple</h2>
+<p>Use two file types:</p>
+<ul>
+<li><strong>CSV:</strong> the verified values you will inspect, calculate, and visualise.</li>
+<li><strong>Markdown:</strong> the problem, definitions, methods, findings, sources, and limitations.</li>
+</ul>
+<p>A small, useful repository is better than many empty files:</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre><code class="language-text">Module2/
+├── README.md
+├── Case_Context.md
+├── Evidence_Table.csv
+├── Data_Dictionary.md
+├── Evidence_Check.md
+├── Delay_Analysis.md
+├── District_Comparison.md
+├── Time_Change.md
+├── Findings.md
+├── References.md
+├── Dashboard/
+│   └── dashboard.html
+└── Knowledge_Base/
+    └── README.md
+</code></pre></div>
+<p>Add a separate <code>practice_data.csv</code> only if you need simulated data to practise a method that the research paper cannot support.</p>
+<hr />
+<h2 id="the-finish-line">The finish line</h2>
+<p>Your group is ready for the next module when it can answer:</p>
+<ul class="check">
+<li><label><input type="checkbox" id="c1"><span>What does the evidence tell us about rice irrigation in these study areas?</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>What differences can we see between the districts?</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>How reliable are these comparisons?</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>What do we still not know?</span></label></li>
+</ul>
+<h3 id="the-rule-to-remember">The rule to remember</h3>
+<p><strong>Describe what the evidence shows before trying to explain why it happens.</strong></p>
+<p>Module 3 — Diagnostic Analytics — will investigate the next question:</p>
+<p class="lbl">Why might these patterns and differences exist?</p>
+<hr />
+<h2 id="need-help">Need help?</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7077347/" target="_blank" rel="noopener">Urfels et al. (2020) — Research paper</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/eda.htm" target="_blank" rel="noopener">NIST/SEMATECH — Exploratory Data Analysis</a></li>
+<li><a href="https://openstax.org/details/books/introductory-statistics" target="_blank" rel="noopener">OpenStax — Introductory Statistics</a></li>
+<li><a href="https://online.stat.psu.edu/stat200/" target="_blank" rel="noopener">Penn State — Elementary Statistics</a></li>
+</ul></article>
+<aside>
+<div class="card"><h4>The finish line</h4><p>Tick each question your group can answer. Saved in this browser only.</p>
+<div class="meter"><i id="meter"></i></div><div class="big" id="count">0 of 4</div>
+<p style="margin-top:10px"><a href="#the-finish-line">Go to the checklist</a> · <button id="reset" type="button" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;min-height:0">Clear</button></p></div>
+<div class="card gate"><h4>The rule to remember</h4><p><strong>Describe what the evidence shows before trying to explain why it happens.</strong></p><p>Module 3, Diagnostic Analytics, investigates the next question: why might these patterns and differences exist?</p></div>
+<div class="card"><h4>Challenges</h4><ol class="subs"><li><a href="#challenge-1-what-is-the-irrigation-problem">What is the irrigation problem?</a></li><li><a href="#challenge-2-can-we-trust-and-understand-these-numbers">Can we trust and understand these numbers?</a></li><li><a href="#challenge-3-what-does-a-typical-delay-hide">What does a “typical” delay hide?</a></li><li><a href="#challenge-4-why-do-the-districts-look-different">Why do the districts look different?</a></li><li><a href="#challenge-5-what-changed-over-time">What changed over time?</a></li><li><a href="#challenge-6-can-you-brief-the-planning-team">Can you brief the planning team?</a></li></ol></div>
+</aside>
+</div></main>
+<footer class="band"><div class="wrap"><span>Smart Irrigation in Nepal's Terai · Module 2 of 6</span><span><a href="https://claude.ai/artifact/289ZkXhGaCdCM9wvjPmpPB" target="_blank" rel="noopener">Module 1</a> · <a href="https://claude.ai/artifact/C19hvArGDMGT7honUJH4cE" target="_blank" rel="noopener">Module 3</a> · <a href="https://claude.ai/artifact/CxEFA2qKXqu5MfJP71wU9X" target="_blank" rel="noopener">Module 4</a> · <a href="https://claude.ai/artifact/7zsLfsASKfQrkR8vpeUEWe" target="_blank" rel="noopener">Module 5</a> · <a href="https://claude.ai/artifact/YZJg23gaCZ5gK7mGCQqN2J" target="_blank" rel="noopener">Module 6</a></span></div></footer>
+<script>{
+const key='uniglobe-module-'+document.body.dataset.m+'-checklist';
+const boxes=[...document.querySelectorAll('ul.check input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const meter=document.getElementById('meter'),count=document.getElementById('count');
+const show=()=>{const n=boxes.filter(b=>b.checked).length;
+ if(count)count.textContent=n+' of '+boxes.length;if(meter)meter.style.width=(boxes.length?100*n/boxes.length:0)+'%'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}show()})});
+show();
+document.getElementById('reset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};
+ try{localStorage.removeItem(key)}catch(e){}show()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}));
+}</script>
+</body></html>
