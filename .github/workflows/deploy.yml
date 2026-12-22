@@ -2,7 +2,9 @@ name: Fetch GitHub activity and deploy dashboard
 
 on:
   schedule:
-    - cron: "15 3 * * *"   # 03:15 UTC = 09:00 Asia/Kathmandu
+    # Every 10 minutes (offset from :00, when GitHub's scheduler is busiest).
+    # GitHub may still start a scheduled run a few minutes late.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch: {}
   push:
     branches: [main]

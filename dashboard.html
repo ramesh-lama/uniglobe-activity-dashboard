@@ -499,7 +499,17 @@
           if (j.ok) location.reload(); else { $('refresh-msg').textContent = 'Refresh failed: ' + (j.error || j.log || res.status); btn.disabled = false; }
         } catch (e) { $('refresh-msg').textContent = 'Refresh failed: ' + e.message; btn.disabled = false; }
       };
+      // Auto-refresh on open when the data is more than 10 minutes old
+      // (the age check stops the reload after a refresh from looping).
+      const ageMin = (Date.now() - new Date(D.generated_at).getTime()) / 60000;
+      if (!s.refreshing && !(ageMin < 10)) btn.onclick();
     }).catch(() => {});
+  }
+
+  // On the public site (GitHub Pages, no serve.py) the data is rebuilt every
+  // 10 minutes: reload an open tab every 5 minutes, but only while it is visible.
+  if (location.hostname.endsWith('github.io')) {
+    setInterval(() => { if (document.visibilityState === 'visible') location.reload(); }, 5 * 60 * 1000);
   }
 
   render();
