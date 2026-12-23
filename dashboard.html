@@ -67,6 +67,7 @@
   .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
   .v-meets { --v: #2e7d4f; } .v-mostly { --v: #8a6d00; } .v-partial { --v: #c0602a; } .v-none { --v: var(--muted); }
   @media (prefers-color-scheme: dark) { .v-meets { --v: #5fbf86; } .v-mostly { --v: #d9b64a; } .v-partial { --v: #ec955f; } }
+  .flag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #e3b341; color: #1f1e1c; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .verdict { color: var(--v); font-weight: 600; white-space: nowrap; }
   .bar i { background: var(--v); }
   table.matrix th.rot { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: 6px 4px; font-weight: 500; text-align: left; }
@@ -105,7 +106,7 @@
       <h2>Ranking against the theme-assignment criteria</h2>
       <p class="note">Score = points earned out of 32: the 12 required report sections from the brief (slide 10) and 4 quality rules (slides 9, 13 and 16), each rated 2 = met, 1 = partly, 0 = missing.</p>
       <div class="scroll"><table>
-        <thead><tr><th class="num">Rank</th><th>Group</th><th>Theme</th><th>Repository</th><th class="num">Words</th><th>Score</th><th>Verdict</th></tr></thead>
+        <thead><tr><th class="num">Rank</th><th>Group</th><th>Theme</th><th>Repository</th><th class="num">Words</th><th>Score</th><th>Verdict</th><th>Assessment status</th></tr></thead>
         <tbody id="r-rank"></tbody>
       </table></div>
     </section>
@@ -180,8 +181,10 @@
   </div>
 </div>
 
+<script src="data/data.js"></script>
 <script>
-// ---------- Report assessment page (static; assessed 22 Dec 2026 from each repo's main branch) ----------
+// ---------- Report assessment page (hand-scored; groups 1, 2, 5, 6, 10 re-assessed 23 Dec 2026, others 22 Dec.
+// The "changed since assessment" flag is live: baselines are in report_baselines.json) ----------
 (() => {
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
@@ -196,20 +199,23 @@
   const s = (vals, why = {}) => ({...Z, ...Object.fromEntries(CRITERIA.map(([k], i) => [k, vals[i] ?? 0])), why});
 
   const GROUPS = [
-    {g: 2, theme: 'Supply Chain', repo: 'hanshaj001/Demand-And-Supply', file: 'Demand_and_supply.md + Supply_Chain_Research_Report.md', words: 9115, prev: 88,
+    {g: 2, theme: 'Supply Chain', repo: 'hanshaj001/Demand-And-Supply', file: '2 reports + 4 Session 4 files', words: 12888, prev: 88, prev22: 91,
       sc: s([2,2,2,2,2,2,2,2,2,2,2,0, 2,2,2,1], {ai: 'No disclosure of AI use', q_md: 'Path diagram is still empty in the first report'}),
       good: ['The new research report draws the full farm-to-consumer path and splits the 25% loss by stage (farm 2%, collection 8%, wholesale 9%, retail 6%)',
         'Goes back to the gaps named in the first report and answers them one by one with Nepali studies',
         'Labels every dataset as synthetic practice data, real market data or published research',
-        '12 references, most with authors, year and journal'],
+        '12 references, most with authors, year and journal',
+        'New Session 4 work shows the village matters as well as load size, and refuses to merge two files because 8 of 20 farmers “sold” more than they transported'],
       fix: ['Add the “Use of generative AI” section', 'Put the new path diagram into the first report, where the space is still empty', 'List the group members',
-        'Merge the two reports into one', 'The three member files and the lead’s file in Session4 are empty']},
-    {g: 1, theme: 'Market Intelligence A', repo: 'Prali7/Market-Intelligence-A-', file: 'README.md + Project/report.md', words: 4389, prev: 75,
+        'Merge the two reports into one', 'Bring the Session 4 findings into the main report, still labelled as synthetic data']},
+    {g: 1, theme: 'Market Intelligence A', repo: 'Prali7/Market-Intelligence-A-', file: 'README.md + Project/report.md + price interpretations', words: 5246, prev: 75, prev22: 84,
       sc: s([2,2,2,2,2,2,2,2,2,2,1,0, 1,2,2,1], {refs: 'Three sources in the new report; the README still has no list, and HVAP has no year or link', ai: 'No disclosure of AI use', q_src: 'Context and causes sections carry no sources', q_md: 'README images still at the end; title block repeated; methodology still reads as the handout'}),
       good: ['Audits its own data: 14 real Kalimati price records kept apart from 1,110 synthetic ones',
         'Says exactly what a one-day price snapshot can and cannot show', 'Theme, problem and goal stated exactly as assigned, with group members listed',
         'Follows the eight dimensions one by one, with long question lists for farmers, traders and experts'],
-      fix: ['Add one full reference list with years and links', 'Use the brief’s own evidence: 7 layers of middlemen, July 2026 tomato dumping at Rs 8–12/kg',
+      fix: ['Correct the price-variability table in the new interpretations file: French bean and tomato percentages do not follow from the means and deviations beside them (August French bean is 15.8%, not 24.61%), so “tomato is the most stable” needs rechecking',
+        'Say which dataset the 60 price records come from and whether it is synthetic; keep one copy of the file, not two',
+        'Add one full reference list with years and links', 'Use the brief’s own evidence: 7 layers of middlemen, July 2026 tomato dumping at Rs 8–12/kg',
         'Replace the README’s sample price table with the real Kalimati records', 'Rewrite the README methodology as what the group did, not “what your group should do”',
         'Place the images in their sections; add the “Use of generative AI” section']},
     {g: 3, theme: 'Crop Disease', repo: 'Piya00/BCSIT-Yellowing-and-Death-of-Rice-Plants', file: 'Agricultural_Research_Documentation_Final_Expanded.md', words: 10347, prev: 78,
@@ -228,29 +234,35 @@
         'Refuses to blame a buyer on a low collection rate alone, and lists the evidence needed first'],
       fix: ['Connect the case to the assigned problem: falling collection and more rejected milk', 'Give evidence for each cause', 'Upload the missing images folder',
         'Label the prediction system as later work; add the “Use of generative AI” section', 'List the group members']},
-    {g: 5, theme: 'Soil & Nutrient', repo: 'AishwaryaPrashant/SoilandNutrient', file: 'Document.md + soil_nutrient_report.md', words: 3216, prev: 0,
+    {g: 5, theme: 'Soil & Nutrient', repo: 'AishwaryaPrashant/SoilandNutrient', file: 'Document.md + soil_nutrient_report.md', words: 3216, prev: 0, prev22: 59,
       sc: s([2,2,1,1,1,1,1,1,1,2,1,0, 0,2,2,1], {context: 'Hill terraces in general; no district, season or climate', system: 'Short list of inputs and labour', problem: 'What happens is listed; not where, when or how often', causes: 'Seven causes explained, none with evidence', stake: 'Roles only; no needs or challenges', practice: 'Good list, little on limits and no sources', evidence: 'Synthetic data only; no published Nepal figures', refs: 'Names institutions, not actual publications', ai: 'No disclosure of AI use', q_src: 'No claim can be traced to a specific source', q_md: 'Tables in Document.md lost their formatting; README is empty'}),
       good: ['Covers all eight dimensions, then analyses eight datasets on yield, soil, fertiliser, cost and knowledge',
         'States on every result that the data is synthetic and proves nothing about real farms', 'Eight specific knowledge gaps', 'Warns that group differences do not prove a practice raised yield'],
-      fix: ['Choose a real district and describe its season, slope and climate', 'Cite real studies, starting with the brief’s: national maize yield of about 3.1 t/ha and nutrient mining in the hills',
+      fix: ['Score unchanged: the new correlation report is a PDF, and the scored Markdown files are the same as before',
+        'Say in the new PDF that its 60 fields are synthetic; it reads as if they were real', 'Choose a real district and describe its season, slope and climate', 'Cite real studies, starting with the brief’s: national maize yield of about 3.1 t/ha and nutrient mining in the hills',
         'Rebuild the tables in Document.md and fill in the README', 'Add the “Use of generative AI” section']},
-    {g: 10, theme: 'Market Intelligence B', repo: 'Laxmi40/Market_intelligence_B', file: 'Himalayan_Apple_Market_Intelligence_Project.ipynb', words: 2100, prev: 0,
-      sc: s([2,2,2,2,1,1,2,1,0,2,0,0, 0,2,1,1], {problem: 'No place, dates or frequency', causes: 'Eight causes explained, none with evidence', practice: 'Listed as practices “that should be investigated”', evidence: 'A plan for collecting data, but no findings yet', refs: 'No references; says they are to be added', ai: 'No disclosure of AI use', q_src: 'No sources cited', q_noai: 'Proposes a full market information system', q_md: 'Written as a notebook, not a Markdown report'}),
-      good: ['Theme, problem and goal stated up front', 'Clear value chain and a ten-group stakeholder table', 'Marks its example prices as illustrative, not real', 'Knowledge gaps each paired with the information needed'],
-      fix: ['Add real evidence, starting with the brief’s: Jumla apples at about Rs 50/kg on the farm and up to Rs 250/kg in Kathmandu', 'Add references and link each claim to one',
-        'Move the report into a Markdown file', 'Keep the proposed system for a later stage; add the “Use of generative AI” section']},
+    {g: 10, theme: 'Market Intelligence B', repo: 'Laxmi40/Market_intelligence_B', file: 'Project notebook + Report2 notebook', words: 4726, prev: 0, prev22: 59,
+      sc: s([2,2,2,2,1,1,2,1,1,2,0,0, 0,2,1,1], {problem: 'Districts, seasons and frequency come only from the supplied sales file', causes: 'Reasons for early selling are now counted, but only in the supplied sales file', practice: 'Listed as practices “that should be investigated”', evidence: '521 sales records analysed, but their origin is not stated and no published study is used', refs: 'No references; says they are to be added', ai: 'No disclosure of AI use', q_src: 'Numbers trace to the supplied sales file; background claims have no source', q_noai: 'Proposes a full market information system', q_md: 'Written as two notebooks, not one Markdown report'}),
+      good: ['New second report turns the plan into findings: prices, buyers, selling time, storage losses and net return across 521 sales',
+        'Shows that the highest price is not the best return: Kathmandu sales keep Rs 33.7/kg, district markets Rs 62.5/kg',
+        'Documents its data corrections, and never claims that early selling caused the lower prices', 'Theme, problem and goal stated up front', 'Clear value chain and a ten-group stakeholder table', 'Marks its example prices as illustrative, not real', 'Knowledge gaps each paired with the information needed'],
+      fix: ['State where the sales records came from and whether they are real or practice data', 'Sales within seven days are given as both 45.5% and 45.8%; 237 of 518 is 45.8%',
+        'Add real evidence, starting with the brief’s: Jumla apples at about Rs 50/kg on the farm and up to Rs 250/kg in Kathmandu', 'Add references and link each claim to one',
+        'Combine the two notebooks into one Markdown report', 'Keep the proposed system for a later stage; add the “Use of generative AI” section']},
     {g: 4, theme: 'Smart Greenhouse', repo: 'Lumineskz/naami-smart-greenhouse', file: '5 separate files', words: 2282, prev: 19,
       sc: s([1,0,1,1,1,1,1,1,1,1,0,0, 1,1,0,1], {theme: 'Plastic-tunnel farming named; theme and problem not stated as assigned', goal: 'Not stated', context: 'Crops and tunnel types covered; no location or confirmed season', system: 'Manual watering and ventilation only', problem: 'Symptoms listed; no where, when or how often', causes: 'Temperature, humidity and watering named, no evidence', stake: 'Generic list, not specific to tunnel farmers', practice: 'Generic traditional and modern lists', evidence: 'Synthetic data summaries only; no published study', gaps: '“Field verification needed” notes, but no section on gaps', refs: 'No references', ai: 'No disclosure of AI use', q_src: 'New files name their source, but mostly the course slides', q_fact: 'New files label synthetic data; older files state claims as fact', q_noai: 'Still ends with “Need for AI integration”', q_md: 'New files are clean; drafting notes and “stakeholder analysis.md.md” remain'}),
       good: ['New question-and-answer file covers crops, tunnel types, seasons and benefits, with what to verify in the field', 'Careful cautions: a symptom count is not a diagnosis, and watering frequency is not volume'],
       fix: ['Combine the five files into one report covering all twelve sections', 'State the theme and goal',
         'Temperature and cost data are marked “not uploaded”, but both files are in the Data folder', 'Cite real evidence, starting with the brief’s cucumber mosaic virus study',
         'Remove the drafting notes and the “Need for AI integration” section']},
-    {g: 6, theme: 'Smart Irrigation', repo: 'kishor-pandit/Smart-Irrigation', file: '12 Module 1 files + 9 Module 2 files', words: 8819, prev: 0,
-      sc: s([1,0,1,0,0,1,0,0,1,1,1,0, 0,2,2,1], {theme: 'Rice irrigation, but not the assigned tail-end canal problem', goal: 'Not stated', context: 'General notes on rice growth stages; locality not chosen', system: 'Template not filled in', problem: 'Template not filled in', causes: 'Eight possible factors, all marked “Unverified”', stake: 'Template: every cell says “To investigate”', practice: 'Template: every cell says “To investigate”', evidence: 'Synthetic irrigation records only', gaps: 'Six general gaps, including the locality itself', refs: 'Five starter references from the module', ai: 'No disclosure of AI use', q_src: 'No findings linked to a source', q_md: 'Well organised, but bracketed prompts remain throughout'}),
+    {g: 6, theme: 'Smart Irrigation', repo: 'kishor-pandit/Smart-Irrigation', file: 'Module 1–4 files + correlation analysis', words: 14995, prev: 0, prev22: 34,
+      sc: s([1,0,1,0,0,1,0,0,1,1,1,0, 0,2,2,1], {theme: 'Rice irrigation, but not the assigned tail-end canal problem', goal: 'Not stated', context: 'General notes on rice growth stages; locality not chosen', system: 'Template not filled in', problem: 'Template not filled in', causes: 'Fishbone and Five Whys added, but backed only by synthetic data', stake: 'Template: every cell says “To investigate”', practice: 'Template: every cell says “To investigate”', evidence: 'Synthetic irrigation records only', gaps: 'Six general gaps, including the locality itself', refs: 'New lists are mostly statistics and software guides; one Nepal irrigation study', ai: 'No disclosure of AI use', q_src: 'Numbers trace to the synthetic file; no farming claim is linked to a source', q_md: 'Well organised, but bracketed prompts remain throughout'}),
       good: ['Strong Module 2 work on 441 synthetic irrigation records, from questions to findings', 'Caught real data problems: a duplicate event, negative delays, and 100 records whose “delayed” flag contradicts the delay',
-        'Never presents an assumption as a finding'],
-      fix: ['Word count is misleading: most Module 1 files are still unfilled templates', 'Choose the locality first; everything else depends on it',
-        'Return to the assigned problem: tail-end canal farmers short of water at planting time', 'Fill in the irrigation system, stakeholders and farmer practices', 'Add the “Use of generative AI” section']},
+        'Never presents an assumption as a finding',
+        'New Module 3 compares delays by water source, ward, pump breakdown and queue, and calls the results patterns, not causes',
+        'New Module 4 declines to train a model because the delay data is not reliable enough, and explains what is needed first'],
+      fix: ['Score unchanged: Modules 3 and 4 are good, but the Module 1 exploration this page scores is still mostly unfilled templates', 'Choose the locality first; everything else depends on it',
+        'Return to the assigned problem: tail-end canal farmers short of water at planting time', 'Fill in the irrigation system, stakeholders and farmer practices', 'Repair the link to the deleted M2_Descriptive_Analytics folder; add the “Use of generative AI” section']},
     {g: 9, theme: 'Livestock Health', repo: 'Rabgyen/LiveStockHealth', file: 'livestock_early_health_identification.md + 2 analysis reports', words: 3113, prev: 0,
       sc: s([2,1,1,0,1,0,0,1,1,1,0,0, 0,1,0,2], {goal: 'Early identification is the topic, but no goal is stated', context: 'Global livestock overview; nothing on Nepal', system: 'Not described', problem: 'General list of diseases; no place, time or frequency', causes: 'Not covered', stake: 'Not covered', practice: 'Traditional checks and their limits, not from Nepal', evidence: 'Synthetic data only', gaps: 'Limits and questions for a vet, but only about the practice data', refs: 'No references', ai: 'No disclosure of AI use', q_src: 'Figures such as “40% of global output” have no citation', q_fact: 'Data reports are careful; the main report is not', q_noai: 'Mostly about sensors, AI, blockchain and drones'}),
       good: ['Data reports are honest and precise: results are labelled as simulated and never called causes', 'Found that two versions of the practice data disagree farm by farm, and asked which is official', 'Clean, readable Markdown'],
@@ -264,6 +276,17 @@
   GROUPS.sort((a, b) => b.pts - a.pts || a.g - b.g);
   const verdict = (x) => x.repo === null || x.words < 20 ? ['No report yet', 'v-none'] : x.pct >= 80 ? ['Meets criteria', 'v-meets']
     : x.pct >= 60 ? ['Mostly meets', 'v-mostly'] : x.pct >= 30 ? ['Partly meets', 'v-partial'] : ['Early draft', 'v-partial'];
+  // live flag: report files changed since the assessed commit (from fetch_github_activity.py)
+  const CH = window.GH_DATA?.report_changes || {};
+  const day = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  for (const x of GROUPS) { const c = x.repo && CH[x.repo]; x.assessed = c ? day(c.assessed) : null; x.changed = c && c.checked ? c.files : null; }
+  const flagText = (x) => `Changed since ${x.assessed} · ${x.changed.length} ${x.changed.length === 1 ? 'file' : 'files'}`;
+  const flagCell = (x) => { const c = el('td', {className: 'nowrap'});
+    if (!x.repo) c.textContent = '—';
+    else if (!x.changed) c.append(el('span', {className: 'sub', textContent: 'Could not check'}));
+    else if (x.changed.length) c.append(el('span', {className: 'flag', textContent: flagText(x), title: x.changed.map((f) => `${f.file} (${f.status})`).join('\n')}));
+    else c.append(el('span', {className: 'sub', textContent: `Up to date (${x.assessed})`}));
+    return c; };
   const repoCell = (x) => { const c = el('td'); if (x.repo) c.append(el('a', {href: `https://github.com/${x.repo}`, target: '_blank', rel: 'noopener', textContent: x.repo})); else c.textContent = '—';
     c.append(el('div', {className: 'sub', textContent: x.file})); return c; };
 
@@ -271,7 +294,7 @@
   const withReport = GROUPS.filter((x) => x.words >= 20);
   const meets = GROUPS.filter((x) => x.pct >= 80);
   const best = GROUPS[0];
-  $('r-lede').replaceChildren('Each group’s Agricultural Exploration Report as of 22 December 2026, checked against the theme-assignment brief. ',
+  $('r-lede').replaceChildren('Each group’s Agricultural Exploration Report as of 22–23 December 2026, checked against the theme-assignment brief. ',
     el('b', {textContent: `${withReport.length} of 10 groups`}), ' have a report; ', el('b', {textContent: `${meets.length}`}), meets.length === 1 ? ' meets the criteria. ' : ' meet the criteria. ',
     'The best match is ', el('b', {textContent: `Group ${best.g} (${best.theme}), ${best.pct}%`}), '. No group has disclosed its use of generative AI.');
   const tile = (h, big, sub) => el('div', {className: 'card'}, el('h3', {textContent: h}), el('span', {className: 'big', textContent: big}), el('p', {className: 'sub', textContent: sub}));
@@ -279,15 +302,16 @@
     tile('Best match', `Group ${best.g}`, `${best.theme} · ${best.pct}%`),
     tile('Reports submitted', `${withReport.length} / 10`, 'Groups with more than a title in their repo'),
     tile('Meet the criteria', `${meets.length}`, 'Score of 80% or more'),
+    tile('Changed since assessment', Object.keys(CH).length ? `${GROUPS.filter((x) => x.changed?.length).length}` : '—', 'Groups whose report files changed; scores may be out of date'),
     tile('Disclosed AI use', `0 / 10`, 'Required by the brief (slide 9)'));
 
   // ranking
   $('r-rank').replaceChildren(...GROUPS.map((x, i) => {
     const [v, cls] = verdict(x);
-    const sc = el('td', {className: 'nowrap ' + cls}, el('span', {className: 'bar'}, el('i', {style: `width:${x.pct}%`})), `${x.pct}%`, el('span', {className: 'sub', textContent: `  ${x.pts}/${MAX} · ${x.prev}% on 9 Dec`}));
+    const sc = el('td', {className: 'nowrap ' + cls}, el('span', {className: 'bar'}, el('i', {style: `width:${x.pct}%`})), `${x.pct}%`, el('div', {className: 'sub', textContent: `${x.pts}/${MAX} · ${x.prev22 !== undefined ? x.prev22 + '% on 22 Dec · ' : ''}${x.prev}% on 9 Dec`}));
     return el('tr', {}, el('td', {className: 'num', textContent: x.words >= 20 ? i + 1 : '—'}), el('td', {className: 'nowrap', textContent: `Group ${x.g}`}),
       el('td', {textContent: x.theme}), repoCell(x), el('td', {className: 'num', textContent: x.words.toLocaleString()}), sc,
-      el('td', {className: cls}, el('span', {className: 'verdict', textContent: v})));
+      el('td', {className: cls}, el('span', {className: 'verdict', textContent: v})), flagCell(x));
   }));
 
   // matrix
@@ -302,6 +326,8 @@
   $('r-cards').replaceChildren(...GROUPS.map((x) => {
     const [v, cls] = verdict(x);
     const card = el('div', {className: 'card ' + cls}, el('div', {className: 'head-row'}, el('h2', {textContent: `Group ${x.g} · ${x.theme}`}), el('span', {className: 'verdict', textContent: `${v} · ${x.pct}%`})));
+    if (x.changed?.length) card.append(el('p', {className: 'sub'}, el('span', {className: 'flag', textContent: flagText(x)}),
+      ' ' + x.changed.slice(0, 5).map((f) => f.file).join(', ') + (x.changed.length > 5 ? ` and ${x.changed.length - 5} more` : '')));
     if (x.good) card.append(el('h4', {textContent: 'Does well'}), el('ul', {}, ...x.good.map((t) => el('li', {textContent: t}))));
     card.append(el('h4', {textContent: x.good ? 'To fix' : 'Status'}), el('ul', {}, ...x.fix.map((t) => el('li', {textContent: t}))));
     return card;
@@ -309,9 +335,9 @@
 
   $('r-method').replaceChildren(...[
     'Criteria come from slides/Agricultural Problem Theme Assignment and Guided Exploration.md: the twelve report sections on slide 10, the source and AI rules on slide 9, and “do not jump to an AI solution” on slides 13 and 16.',
-    'Reports were read from the main branch of each repository in repo.md on 22 December 2026. No member branch held anything extra. “9 Dec” is the score from the first assessment.',
+    'Reports were read from the main branch of each repository in repo.md on 22 December 2026. Groups 1, 2, 5, 6 and 10 were read again on 23 December. Earlier scores are shown beside the current one.',
     'Only the students’ Markdown reports and notebook were scored, and Words counts those. Word documents were checked only for AI-use disclosure; course files uploaded by the instructor were left out.',
-    'This page is a snapshot written by hand. It does not change when you refresh the GitHub data; ask for a re-assessment after groups update their reports.',
+    'Scores are written by hand and do not change by themselves. “Changed since” updates with the GitHub data: it appears when a Markdown or notebook file on the main branch differs from the version that was assessed. Chatbot files, PDFs, Word documents and the instructor’s module guides do not trigger it.',
     'Scores judge how well a report fits the brief, not whether every fact in it is correct. Sources were not opened and checked one by one.',
   ].map((t) => el('li', {textContent: t})));
 
@@ -331,7 +357,6 @@
   show(new URLSearchParams(location.hash.slice(1)).get('view'));
 })();
 </script>
-<script src="data/data.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);

@@ -5,6 +5,7 @@ Uses the authenticated `gh` CLI. Writes github_activity.json next to this script
 Run:  python3 fetch_github_activity.py
 """
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -37,11 +38,34 @@ def is_collaborator(repo):
     return " 204" in res.stdout.splitlines()[0] if res.stdout else False
 
 
+# Report files whose changes make an assessment out of date: Markdown and notebooks,
+# except chatbot material and the module guides uploaded by the instructor.
+REPORT_FILE = re.compile(r"\.(md|ipynb)$", re.I)
+NOT_REPORT = re.compile(r"(^|/)([^/]*chatbot[^/]*|knowledge)/|^Instruct\w*/Module\d[\d.]*\.md$", re.I)
+
+
+def report_changes(repo, baseline):
+    """Report files changed on the default branch since the assessed commit."""
+    out = {"assessed": baseline["assessed"], "files": [], "checked": False}
+    cmp, err = gh(f"repos/{repo}/compare/{baseline['sha']}...HEAD", paginate=False)
+    if err or not cmp:
+        print(f"  could not compare with assessed commit: {err}", file=sys.stderr)
+        return out
+    out["checked"] = True
+    out["files"] = [{"file": f["filename"], "status": f["status"]} for f in cmp.get("files", [])
+                    if REPORT_FILE.search(f["filename"]) and not NOT_REPORT.search(f["filename"])]
+    return out
+
+
 def main():
     repos = [l.strip().replace("https://github.com/", "").rstrip("/")
              for l in (HERE / "repo.md").read_text().splitlines() if l.strip()]
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "collaborator": COLLABORATOR, "repos": [], "commits": [], "pushes": []}
+
+    baseline_file = HERE / "report_baselines.json"
+    baselines = json.loads(baseline_file.read_text()) if baseline_file.exists() else {}
+    changes = {}
 
     for repo in repos:
         print(f"→ {repo}", file=sys.stderr)
@@ -52,6 +76,8 @@ def main():
         collabs, _ = gh(f"repos/{repo}/collaborators?per_page=100")
         branches, _ = gh(f"repos/{repo}/branches?per_page=100")
         branches = [b["name"] for b in (branches or [])]
+        if repo in baselines:
+            changes[repo] = report_changes(repo, baselines[repo])
         out["repos"].append({
             "repo": repo,
             "private": bool(meta and meta.get("private")),
@@ -101,7 +127,7 @@ def main():
     # data.js lets dashboard.html load the data even when opened as a file (no server)
     (d / "data.js").write_text("window.GH_DATA = " + json.dumps(
         {"generated_at": out["generated_at"], "commits": out["commits"], "pushes": out["pushes"],
-         "repos": repos, "collaborators": collabs}) + ";\n")
+         "repos": repos, "collaborators": collabs, "report_changes": changes}) + ";\n")
     for name, rows in [("commits", out["commits"]), ("pushes", out["pushes"]),
                        ("repos", repos), ("collaborators", collabs)]:
         (d / f"{name}.json").write_text(json.dumps(
